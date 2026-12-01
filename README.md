@@ -223,3 +223,53 @@ No production systems or unauthorized third-party resources are targeted. Sensit
 ---
 
 *An enterprise-style cybersecurity portfolio project focused on detection engineering, security monitoring, and cloud security.*
+
+## Centralized Security Log Ingestion
+
+This lab implements centralized collection of
+Windows Security and Sysmon telemetry using
+Azure Monitor Agent, Data Collection Rules,
+Azure Log Analytics and Microsoft Sentinel.
+
+### Architecture
+
+Windows Server -> Azure Monitor Agent ->
+Azure Log Analytics -> Microsoft Sentinel
+
+Data Collection Rules define the telemetry
+sources, filters and destinations.
+
+### Deliverables
+
+- [Centralized Telemetry Documentation](docs/telemetry-checkpoint.md)
+- [Sanitized Screenshot Evidence](screenshots/ingestion-validation/)
+- [SIEM Architecture](architecture/siem-architecture.md)
+
+### Validation Status
+
+- [x] Azure Monitor Agent installed and verified
+- [x] Sysmon Data Collection Rule configured
+- [x] Windows Security connector configured
+- [x] DCR resource associations verified
+- [x] Heartbeat ingestion validated
+- [x] Sysmon ingestion validated
+- [x] Windows Security ingestion validated
+- [x] Successful logon telemetry validated
+- [x] Failed logon telemetry validated
+- [x] Live process telemetry validated
+- [x] Ingestion latency measured
+- [x] Screenshots sanitized and published
+- [x] Technical documentation completed
+
+### Skills Demonstrated Upon Completion
+
+- SIEM engineering
+- Centralized log management
+- Azure Monitor Agent
+- Data Collection Rules
+- Microsoft Sentinel
+- Azure Log Analytics
+- KQL
+- Telemetry troubleshooting
+- Security evidence collection
+- Technical documentation
