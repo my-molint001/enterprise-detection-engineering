@@ -1,43 +1,158 @@
-# SIEM Telemetry Ingestion Validation
+# Centralized Security Log Ingestion
 
-## Objective
+## 1. Project Objective
 
-Validate Windows Security and Sysmon event ingestion into Azure Log Analytics for Microsoft Sentinel security monitoring.
+Configure and validate centralized ingestion of Windows Security and Sysmon telemetry into Azure Log Analytics for Microsoft Sentinel detection engineering.
 
-## Lab Environment
+## 2. Lab Environment
 
-- Windows VM: SOC-DC01
-- Log Analytics Workspace: LAW-SOC
-- Collection Agent: Azure Monitor Agent
-- Collection Configuration: Data Collection Rules
-- SIEM: Microsoft Sentinel
+| Component | Configuration |
+|---|---|
+| Cloud Platform | Microsoft Azure |
+| Virtual Machine | SOC-DC01 |
+| Operating System | Windows Server 2025 |
+| Collection Agent | Azure Monitor Agent |
+| Log Analytics Workspace | LAW-SOC |
+| SIEM | Microsoft Sentinel |
+| Sysmon DCR | DCR-Sysmon-Windows |
+| Security DCR | DCR-Security-Windows |
 
-## Validation Results
+## 3. Architecture
 
-| Test ID | Test Description | Expected Result | Actual Result | Status |
+```mermaid
+flowchart TD
+    A[Windows Server] --> B[Windows Security Logs]
+    A --> C[Sysmon Operational Logs]
+    B --> D[Azure Monitor Agent]
+    C --> D
+    E[Security DCR] -. Configures .-> D
+    F[Sysmon DCR] -. Configures .-> D
+    D --> G[Log Analytics Workspace]
+    G --> H[SecurityEvent Table]
+    G --> I[Event Table]
+    G --> J[Heartbeat Table]
+    H --> K[Microsoft Sentinel]
+    I --> K
+```
+
+## 4. Data Collection Rules
+
+### DCR-Sysmon-Windows
+
+- Platform: Windows
+- Associated resource: SOC-DC01
+- Data source: Windows Event Logs
+- Event channel: Microsoft-Windows-Sysmon/Operational
+- Destination: LAW-SOC
+- Destination table: Event
+- Configuration status: Pending validation
+
+### DCR-Security-Windows
+
+- Connector: Windows Security Events via AMA
+- Associated resource: SOC-DC01
+- Event channel: Security
+- Destination: LAW-SOC
+- Destination table: SecurityEvent
+- Configuration status: Pending validation
+
+## 5. Ingestion Validation
+
+| Test ID | Test | Expected Result | Actual Result | Status |
 |---|---|---|---|---|
-| ING-001 | Agent heartbeat | Recent heartbeat received | Pending | Not tested |
-| ING-002 | Sysmon ingestion | Sysmon events received | Pending | Not tested |
-| ING-003 | Windows Security ingestion | Security events received | Pending | Not tested |
-| ING-004 | Live process creation | Notepad process event received | Pending | Not tested |
-| ING-005 | Ingestion latency | Latency metrics calculated | Pending | Not tested |
+| ING-001 | AMA installation | Provisioning succeeded | Pending | Not tested |
+| ING-002 | Sysmon DCR association | VM associated | Pending | Not tested |
+| ING-003 | Security DCR association | VM associated | Pending | Not tested |
+| ING-004 | Heartbeat validation | Recent heartbeat | Pending | Not tested |
+| ING-005 | Sysmon ingestion | Sysmon events received | Pending | Not tested |
+| ING-006 | Security ingestion | Security events received | Pending | Not tested |
+| ING-007 | Successful logon analysis | Event 4624 available | Pending | Not tested |
+| ING-008 | Failed logon analysis | Event 4625 available | Pending | Not tested |
+| ING-009 | Live process test | Notepad event received | Pending | Not tested |
+| ING-010 | Ingestion latency | Metrics calculated | Pending | Not tested |
 
-## Performance Metrics
+## 6. KQL Validation Queries
+
+### Agent Heartbeat
+
+```kusto
+Heartbeat
+| where TimeGenerated > ago(24h)
+| summarize LastSeen = max(TimeGenerated),
+    TotalHeartbeats = count()
+    by Computer
+```
+
+### Sysmon Event Ingestion
+
+```kusto
+Event
+| where TimeGenerated > ago(24h)
+| where EventLog == "Microsoft-Windows-Sysmon/Operational"
+| summarize TotalEvents = count()
+    by Computer, EventID
+```
+
+### Windows Security Ingestion
+
+```kusto
+SecurityEvent
+| where TimeGenerated > ago(24h)
+| summarize TotalEvents = count()
+    by Computer, EventID
+```
+
+## 7. Performance Metrics
 
 | Metric | Observed Result |
 |---|---|
+| Validated log sources | Pending |
 | Total Sysmon events | Pending |
-| Total Windows Security events | Pending |
+| Total Security events | Pending |
 | Average ingestion latency | Pending |
 | P95 ingestion latency | Pending |
-| Validated log sources | Pending |
+| Maximum ingestion latency | Pending |
+| Validation test pass rate | Pending |
 
-## Evidence
+## 8. Troubleshooting Record
 
-Sanitized screenshots will be stored in the `screenshots/ingestion-validation/` directory.
+| Issue | Root Cause | Resolution | Status |
+|---|---|---|---|
+| Pending | Pending | Pending | Pending |
 
-## Conclusion
+## 9. Screenshot Evidence
 
-The telemetry pipeline will be considered operational after agent connectivity, Windows Security event ingestion, Sysmon event ingestion and live event collection have been successfully validated.
+Sanitized evidence will be stored in:
 
-**Project Status:** In Progress.
+`../screenshots/ingestion-validation/`
+
+All screenshots must be reviewed for sensitive information before publication.
+
+## 10. Security and Cost Considerations
+
+- Use managed identities for agent authentication.
+- Restrict unnecessary network exposure.
+- Collect only relevant security telemetry.
+- Avoid duplicate event collection.
+- Review Azure ingestion and storage costs.
+- Redact sensitive identifiers from public evidence.
+
+## 11. Conclusion
+
+Centralized telemetry ingestion will be considered operational after successful verification of agent connectivity, Sysmon event collection, Windows Security event collection and live process telemetry.
+
+This pipeline provides the foundation for KQL detection development, analytics rules and security incident investigations.
+
+## 12. References
+
+- [Azure Monitor Agent](https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-overview)
+- [Windows Event Collection](https://learn.microsoft.com/en-us/azure/azure-monitor/vm/data-collection-windows-events)
+- [Microsoft Sentinel Windows Connectors](https://learn.microsoft.com/en-us/azure/sentinel/connect-services-windows-based)
+
+---
+
+**Project:** Enterprise Detection Engineering Lab
+
+**Phase:** Week 1 — Day 4
+
+**Validation Status:** Pending
