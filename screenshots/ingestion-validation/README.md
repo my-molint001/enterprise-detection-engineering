@@ -43,6 +43,65 @@ Log Analytics.
 | 13 | Live process validation | 13-live-process-validation.png | Pending |
 | 14 | Ingestion latency | 14-ingestion-latency.png | Pending |
 
+
+## Screenshot Evidence
+
+### 1. Log Analytics Workspace
+
+![Log Analytics Workspace](01-log-analytics-workspace.png)
+
+### 2. Microsoft Sentinel Workspace
+
+![Microsoft Sentinel Workspace](02-sentinel-workspace.png)
+
+### 3. Azure Monitor Agent
+
+![Azure Monitor Agent](03-azure-monitor-agent.png)
+
+### 4. Sysmon Data Collection Rule
+
+![Sysmon DCR Overview](04-sysmon-dcr-overview.png)
+
+### 5. Sysmon Data Source Configuration
+
+![Sysmon Data Source](05-sysmon-dcr-data-source.png)
+
+### 6. DCR Resource Association
+
+![DCR Resource Association](06-sysmon-dcr-resource-association.png)
+
+### 7. Windows Security Events Connector
+
+![Windows Security Connector](07-windows-security-connector.png)
+
+### 8. Heartbeat Validation
+
+![Heartbeat Validation](08-heartbeat-validation.png)
+
+### 9. Sysmon Ingestion Validation
+
+![Sysmon Ingestion](09-sysmon-ingestion.png)
+
+### 10. Windows Security Event Ingestion
+
+![Security Event Ingestion](10-security-event-ingestion.png)
+
+### 11. Successful Logon Analysis
+
+![Successful Logon Query](11-successful-logon-query.png)
+
+### 12. Failed Logon Analysis
+
+![Failed Logon Query](12-failed-logon-query.png)
+
+### 13. Live Process Validation
+
+![Live Process Validation](13-live-process-validation.png)
+
+### 14. Ingestion Latency Measurement
+
+![Ingestion Latency](14-ingestion-latency.png)
+
 ## Validation Objectives
 
 - [ ] Log Analytics workspace verified
@@ -58,7 +117,7 @@ Log Analytics.
 - [ ] Failed logon events validated
 - [ ] Live process telemetry validated
 - [ ] Ingestion latency measured
-- [ ] Screenshot evidence sanitized and published
+- [x] Screenshot evidence sanitized and published
 
 ## Evidence Sanitization
 
