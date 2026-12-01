@@ -128,6 +128,49 @@ Sanitized evidence will be stored in:
 
 All screenshots must be reviewed for sensitive information before publication.
 
+
+## Screenshot Evidence
+
+The following screenshots document centralized
+security telemetry ingestion and validation.
+
+### Azure Monitor Agent Installation
+
+![AMA Installation](../screenshots/ingestion-validation/03-azure-monitor-agent.png)
+
+### Sysmon Data Collection Rule
+
+![Sysmon DCR](../screenshots/ingestion-validation/04-sysmon-dcr-overview.png)
+
+### Windows Security Events Connector
+
+![Security Connector](../screenshots/ingestion-validation/07-windows-security-connector.png)
+
+### Agent Heartbeat Validation
+
+![Heartbeat Validation](../screenshots/ingestion-validation/08-heartbeat-validation.png)
+
+### Sysmon Ingestion Validation
+
+![Sysmon Ingestion](../screenshots/ingestion-validation/09-sysmon-ingestion.png)
+
+### Windows Security Event Ingestion
+
+![Security Event Ingestion](../screenshots/ingestion-validation/10-security-event-ingestion.png)
+
+### Live Process Validation
+
+![Live Process Validation](../screenshots/ingestion-validation/13-live-process-validation.png)
+
+### Ingestion Latency Measurement
+
+![Ingestion Latency](../screenshots/ingestion-validation/14-ingestion-latency.png)
+
+### Complete Evidence Directory
+
+[View all sanitized screenshot evidence](../screenshots/ingestion-validation/)
+
+
 ## 10. Security and Cost Considerations
 
 - Use managed identities for agent authentication.
