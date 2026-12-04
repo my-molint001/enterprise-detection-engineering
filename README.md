@@ -112,22 +112,22 @@ Tests will be marked as passed only after successful execution and evidence coll
 
 ### Phase 1 — SIEM Architecture and Telemetry
 
-- [ ] Design SIEM architecture
-- [ ] Configure Windows Server
-- [ ] Install and validate Sysmon
-- [ ] Configure Azure Monitor Agent
-- [ ] Configure Data Collection Rules
-- [ ] Validate log ingestion
-- [ ] Develop foundational KQL queries
+- [x] Design SIEM architecture
+- [x] Configure Windows Server
+- [x] Install and validate Sysmon
+- [x] Configure Azure Monitor Agent
+- [x] Configure Data Collection Rules
+- [x] Validate log ingestion
+- [x] Develop foundational KQL queries
 
 ### Phase 2 — Detection Engineering
 
-- [ ] Develop brute-force detection
-- [ ] Develop password-spray detection
-- [ ] Develop suspicious PowerShell detection
-- [ ] Develop account manipulation detection
-- [ ] Map detections to MITRE ATT&CK
-- [ ] Perform positive and negative testing
+- [x] Develop brute-force detection
+- [x] Develop password-spray detection
+- [x] Develop suspicious PowerShell detection
+- [x] Develop account manipulation detection
+- [x] Map detections to MITRE ATT&CK
+- [x] Perform positive and negative testing
 
 ### Phase 3 — Incident Investigation
 
@@ -273,3 +273,65 @@ sources, filters and destinations.
 - Telemetry troubleshooting
 - Security evidence collection
 - Technical documentation
+
+- 
+## Week 1 - Detection Engineering Foundations
+
+This phase establishes an enterprise-style
+security monitoring environment integrating
+Windows Security Events, Sysmon, Azure Monitor
+Agent, Azure Log Analytics and Microsoft Sentinel.
+
+The project includes KQL query development,
+authentication analysis, endpoint process
+monitoring, detection prototyping, synthetic
+testing and telemetry performance measurement.
+
+### Deliverables
+
+- [SIEM Architecture](architecture/siem-architecture.md)
+- [Windows Event Analysis](docs/windows-event-ids.md)
+- [Sysmon Validation](docs/sysmon-validation.md)
+- [Centralized Log Ingestion](docs/telemetry-checkpoint.md)
+- [KQL Query Library](queries/)
+- [Detection Prototypes](detections/)
+- [Detection Test Cases](tests/)
+- [Week 1 Validation Report](docs/week-01-validation-report.md)
+
+### Screenshot Evidence
+
+- [Windows Security Events](screenshots/windows-events/)
+- [Centralized Ingestion](screenshots/ingestion-validation/)
+- [KQL Fundamentals](screenshots/kql-fundamentals/)
+- [Detection Prototypes](screenshots/detection-prototypes/)
+- [Week 1 Validation](screenshots/week-01-validation/)
+
+### Validation Status
+
+- [x] Day 1 - SIEM architecture completed
+- [x] Day 2 - Windows event analysis completed
+- [x] Day 3 - Sysmon validation completed
+- [x] Day 4 - Centralized ingestion completed
+- [x] Day 5 - KQL fundamentals completed
+- [x] Day 6 - Detection prototype completed
+- [x] Day 7 - Weekly validation completed
+
+### Skills Demonstrated Upon Completion
+
+- SIEM architecture and engineering
+- Windows Security event analysis
+- Sysmon endpoint telemetry
+- Centralized log ingestion
+- Azure Monitor Agent
+- Data Collection Rules
+- Microsoft Sentinel
+- KQL query development
+- Authentication monitoring
+- Detection engineering
+- Detection hypothesis development
+- Synthetic detection testing
+- False-positive analysis
+- MITRE ATT&CK mapping
+- Telemetry performance measurement
+- GitHub technical documentation
+
