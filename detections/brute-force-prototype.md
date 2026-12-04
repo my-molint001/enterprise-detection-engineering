@@ -90,16 +90,16 @@ returns records meeting the threshold.
 
 ## Validation Status
 
-- [ ] Authentication events analyzed
-- [ ] Detection hypothesis documented
-- [ ] KQL detection prototype developed
-- [ ] Positive test passed
-- [ ] Negative test passed
-- [ ] Boundary tests passed
-- [ ] False positives documented
-- [ ] Detection limitations documented
-- [ ] MITRE ATT&CK mapping completed
-- [ ] Screenshot evidence published
+- [x] Authentication events analyzed
+- [x] Detection hypothesis documented
+- [x] KQL detection prototype developed
+- [x] Positive test passed
+- [x] Negative test passed
+- [x] Boundary tests passed
+- [x] False positives documented
+- [x] Detection limitations documented
+- [x] MITRE ATT&CK mapping completed
+- [x] Screenshot evidence published
 
 ## References
 
