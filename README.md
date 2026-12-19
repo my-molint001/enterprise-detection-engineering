@@ -1,2 +1,82 @@
 # enterprise-detection-engineering
 Enterprise detection engineering lab featuring Microsoft Sentinel, KQL, Sysmon, threat hunting, and incident investigation.
+
+
+# Enterprise Detection Engineering
+
+## Project Overview
+
+This project demonstrates the design and implementation
+of an enterprise-inspired Security Operations Center (SOC)
+using Microsoft Azure and Microsoft Sentinel.
+
+The laboratory focuses on security telemetry collection,
+KQL detection engineering, threat detection, incident
+investigation and security monitoring.
+
+## Project Objectives
+
+- Build a centralized SIEM architecture in Azure.
+- Configure Windows Security Event collection.
+- Implement Sysmon endpoint monitoring.
+- Configure Azure Monitor Agent and Data Collection Rules.
+- Develop custom KQL detection rules.
+- Map detections to MITRE ATT&CK.
+- Investigate and document security incidents.
+
+## Laboratory Environment
+
+| Component | Configuration |
+|---|---|
+| Cloud Platform | Microsoft Azure |
+| Resource Group | RG-SOC-LAB |
+| Virtual Network | SOC-VNET |
+| Windows Server | SOC-DC01 |
+| Operating System | Windows Server 2025 |
+| Log Analytics Workspace | LAW-SOC |
+| SIEM | Microsoft Sentinel |
+| Endpoint Monitoring | Sysmon |
+| Collection Agent | Azure Monitor Agent |
+| Query Language | KQL |
+
+## Architecture
+
+[View SIEM Architecture](architecture/siem-architecture.md)
+
+## Detection Engineering Roadmap
+
+| Detection ID | Detection Name | MITRE ATT&CK | Status |
+|---|---|---|---|
+| DET-001 | Brute Force Authentication | T1110.001 | Planned |
+| DET-002 | Password Spraying | T1110.003 | Planned |
+| DET-003 | Suspicious PowerShell | T1059.001 | Planned |
+| DET-004 | Privileged Group Changes | T1098 | Planned |
+
+## Project Progress
+
+- [x] Day 1 - Azure SIEM Infrastructure
+- [x] Day 2 - Windows Security Auditing
+- [x] Day 3 - Sysmon Installation
+- [x] Day 4 - Centralized Log Ingestion
+- [x] Day 5 - KQL Fundamentals
+- [x] Day 6 - Authentication Analysis
+- [x] Day 7 - Week 1 Validation
+- [x] Day 8 - Brute Force Detection
+- [x] Day 9 - Password Spray Detection
+- [x] Day 10 - Suspicious PowerShell Detection
+- [x] Day 11 - Privileged Group Detection
+- [x] Day 12 - Analytics Rule Deployment
+- [x] Day 13 - Detection Validation
+- [x] Day 14 - Incident Investigation
+
+## Technical Evidence
+
+[Day 1 Infrastructure Screenshots](screenshots/day-01/)
+
+## Author
+
+Aziz Ahmed Kamara
+
+Cybersecurity | Detection Engineering | Cloud Security
+
+[LinkedIn](https://www.linkedin.com/in/azizkamara1/)
