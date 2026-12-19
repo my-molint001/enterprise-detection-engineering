@@ -43,6 +43,26 @@ investigation and security monitoring.
 
 [View SIEM Architecture](architecture/siem-architecture.md)
 
+
+## SIEM Architecture
+
+![Enterprise SIEM Architecture](screenshots/day-01/07-siem-architecture.png)
+
+[View Detailed Architecture](architecture/siem-architecture.md)
+
+## Azure Infrastructure
+
+### Resource Group
+
+![Azure Resource Group](screenshots/day-01/01-azure-resource-group.png)
+
+### Microsoft Sentinel
+
+![Microsoft Sentinel](screenshots/day-01/06-sentinel-workspace.png)
+
+[View All Day 1 Infrastructure Evidence](screenshots/day-01/)
+
+
 ## Detection Engineering Roadmap
 
 | Detection ID | Detection Name | MITRE ATT&CK | Status |
