@@ -93,6 +93,39 @@ investigation and security monitoring.
 
 [Day 1 Infrastructure Screenshots](screenshots/day-01/)
 
+
+## Day 02 - Windows Security Auditing
+
+### Technical Implementation
+
+- Windows Advanced Audit Policy configuration
+- Successful and failed authentication auditing
+- Process creation and command-line auditing
+- Account and security group management monitoring
+- PowerShell-based security event validation
+- Foundational KQL monitoring queries
+
+### Documentation
+
+- [Windows Audit Policy](docs/windows-audit-policy.md)
+- [Windows Event ID Reference](docs/windows-event-ids.md)
+- [PowerShell Scripts](scripts/)
+- [KQL Query Library](queries/)
+- [Day 2 Evidence](screenshots/day-02/)
+
+### Security Audit Policy
+
+![Audit Policy](screenshots/day-02/04-audit-policy-after-configuration.png)
+
+### Process Creation Monitoring
+
+![Process Creation](screenshots/day-02/08-event-4688-process-creation.png)
+
+### Security Event Coverage
+
+![Event Coverage](screenshots/day-02/13-windows-security-event-coverage.png)
+
+
 ## Author
 
 Aziz Ahmed Kamara
