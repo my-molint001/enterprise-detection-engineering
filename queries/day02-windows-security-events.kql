@@ -1,0 +1,11 @@
+// Day 02 - Windows Security Event Monitoring
+// Purpose: Review Windows security telemetry
+
+SecurityEvent
+| where TimeGenerated > ago(24h)
+| project TimeGenerated,
+          Computer,
+          EventID,
+          Account,
+          Activity
+| order by TimeGenerated desc
