@@ -1,0 +1,15 @@
+Event
+| where TimeGenerated > ago(24h)
+| where EventLog == "Microsoft-Windows-Sysmon/Operational"
+| extend EventDescription = case(
+    EventID == 1, "Process Creation",
+    EventID == 3, "Network Connection",
+    EventID == 4, "Service State Change",
+    EventID == 11, "File Creation",
+    EventID == 16, "Configuration Change",
+    EventID == 22, "DNS Query",
+    "Other Sysmon Events"
+)
+| summarize TotalEvents = count()
+    by EventID, EventDescription
+| order by TotalEvents desc
