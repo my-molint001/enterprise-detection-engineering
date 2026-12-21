@@ -1,0 +1,23 @@
+Event
+| where TimeGenerated > ago(24h)
+| where EventLog == "Microsoft-Windows-Sysmon/Operational"
+| where EventID == 3
+| extend Image = extract(
+    @"(?m)^Image:[ \t]*([^\r\n]+)",
+    1, RenderedDescription)
+| extend SourceIP = extract(
+    @"(?m)^SourceIp:[ \t]*([^\r\n]+)",
+    1, RenderedDescription)
+| extend DestinationIP = extract(
+    @"(?m)^DestinationIp:[ \t]*([^\r\n]+)",
+    1, RenderedDescription)
+| extend DestinationPort = extract(
+    @"(?m)^DestinationPort:[ \t]*([^\r\n]+)",
+    1, RenderedDescription)
+| project TimeGenerated,
+          Computer,
+          Image,
+          SourceIP,
+          DestinationIP,
+          DestinationPort
+| order by TimeGenerated desc
