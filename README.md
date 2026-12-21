@@ -126,6 +126,49 @@ investigation and security monitoring.
 ![Event Coverage](screenshots/day-02/13-windows-security-event-coverage.png)
 
 
+## Day 03 - Sysmon Endpoint Security Monitoring
+
+### Technical Implementation
+
+- Microsoft Sysmon installation and configuration
+- Process creation monitoring
+- Network connection monitoring
+- File creation monitoring
+- DNS query monitoring
+- PowerShell execution analysis
+- Automated PowerShell telemetry validation
+- Foundational Sysmon KQL query development
+
+### Technical Documentation
+
+- [Sysmon Validation](docs/sysmon-validation.md)
+- [Sysmon Configuration](config/sysmon-config.xml)
+- [PowerShell Validation Script](scripts/validate-sysmon-events.ps1)
+- [CSV Validation Report](test-results/day03-sysmon-coverage.csv)
+- [Day 3 Evidence](screenshots/day-03/)
+
+### Process Creation Monitoring
+
+![Process Creation](screenshots/day-03/07-sysmon-event01-process-creation.png)
+
+### Network Connection Monitoring
+
+![Network Monitoring](screenshots/day-03/08-sysmon-event03-network-connection.png)
+
+### Suspicious PowerShell Analysis
+
+![PowerShell Analysis](screenshots/day-03/12-sysmon-suspicious-powershell.png)
+
+### Automated Telemetry Validation
+
+![Sysmon Coverage](screenshots/day-03/13-sysmon-event-coverage.png)
+
+### Centralized Ingestion Status
+
+Pending Day 4 Azure Monitor Agent and Data Collection
+Rule validation.
+
+
 ## Author
 
 Aziz Ahmed Kamara
