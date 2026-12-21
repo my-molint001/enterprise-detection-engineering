@@ -1,0 +1,15 @@
+Event
+| where TimeGenerated > ago(24h)
+| where EventLog == "Microsoft-Windows-Sysmon/Operational"
+| where EventID == 11
+| extend Image = extract(
+    @"(?m)^Image:[ \t]*([^\r\n]+)",
+    1, RenderedDescription)
+| extend TargetFilename = extract(
+    @"(?m)^TargetFilename:[ \t]*([^\r\n]+)",
+    1, RenderedDescription)
+| project TimeGenerated,
+          Computer,
+          Image,
+          TargetFilename
+| order by TimeGenerated desc
