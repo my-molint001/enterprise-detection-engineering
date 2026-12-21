@@ -1,0 +1,28 @@
+Event
+| where TimeGenerated > ago(24h)
+| where EventLog == "Microsoft-Windows-Sysmon/Operational"
+| where EventID == 1
+| extend Image = extract(
+    @"(?m)^Image:[ \t]*([^\r\n]+)",
+    1, RenderedDescription)
+| extend CommandLine = extract(
+    @"(?m)^CommandLine:[ \t]*([^\r\n]+)",
+    1, RenderedDescription)
+| extend ParentImage = extract(
+    @"(?m)^ParentImage:[ \t]*([^\r\n]+)",
+    1, RenderedDescription)
+| extend User = extract(
+    @"(?m)^User:[ \t]*([^\r\n]+)",
+    1, RenderedDescription)
+| where Image endswith @"\powershell.exe"
+    or Image endswith @"\pwsh.exe"
+| where CommandLine contains "-EncodedCommand"
+    or CommandLine contains "-WindowStyle Hidden"
+    or CommandLine contains "-ExecutionPolicy Bypass"
+| project TimeGenerated,
+          Computer,
+          User,
+          Image,
+          CommandLine,
+          ParentImage
+| order by TimeGenerated desc
