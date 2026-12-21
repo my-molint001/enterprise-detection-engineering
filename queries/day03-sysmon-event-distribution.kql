@@ -1,0 +1,7 @@
+Event
+| where TimeGenerated > ago(24h)
+| where EventLog == "Microsoft-Windows-Sysmon/Operational"
+| summarize TotalEvents = count()
+    by EventID
+| order by TotalEvents desc
+| render barchart
