@@ -165,8 +165,71 @@ investigation and security monitoring.
 
 ### Centralized Ingestion Status
 
-Pending Day 4 Azure Monitor Agent and Data Collection
-Rule validation.
+## Day 04 - Centralized Security Telemetry Ingestion
+
+### Technical Implementation
+
+- Azure Monitor Agent deployment
+- Managed identity authentication
+- Windows Security Events via AMA connector
+- Custom Windows Security Data Collection Rule
+- Custom Sysmon Data Collection Rule
+- Centralized Log Analytics ingestion
+- Agent heartbeat monitoring
+- Multi-source security telemetry analysis
+- Ingestion latency measurement
+- Billable data volume monitoring
+- KQL regression testing
+
+### Data Collection Rules
+
+- [Windows Security DCR](config/dcr-security-windows.md)
+- [Sysmon DCR](config/dcr-sysmon-windows.md)
+
+### Technical Documentation
+
+- [Telemetry Validation Report](docs/telemetry-checkpoint.md)
+- [SIEM Architecture](architecture/siem-architecture.md)
+- [KQL Query Library](queries/)
+- [Day 04 Screenshots](screenshots/day-04/)
+- [KQL Regression Testing](test-results/day04-kql-regression-testing.md)
+- [Ingestion Performance](test-results/day04-ingestion-performance.md)
+
+### Azure Monitor Agent
+
+![Azure Monitor Agent](screenshots/day-04/03-azure-monitor-agent-installed.png)
+
+### Data Collection Rules
+
+![Data Collection Rules](screenshots/day-04/12-both-data-collection-rules.png)
+
+### Heartbeat Validation
+
+![Heartbeat](screenshots/day-04/14-heartbeat-validation.png)
+
+### Windows Security Ingestion
+
+![SecurityEvent](screenshots/day-04/16-security-event-ingestion.png)
+
+### Sysmon Ingestion
+
+![Sysmon](screenshots/day-04/21-sysmon-event-ingestion.png)
+
+### Live PowerShell Validation
+
+![PowerShell](screenshots/day-04/24-live-powershell-validation.png)
+
+### Ingestion Performance
+
+![Ingestion Latency](screenshots/day-04/28-ingestion-latency-measurement.png)
+
+### Project Status
+
+Centralized telemetry validation is documented in
+the Day 04 technical report.
+
+Next phase: KQL fundamentals and security analysis.
+
 
 
 ## Author
