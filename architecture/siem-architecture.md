@@ -45,6 +45,52 @@ flowchart TD
     Incidents --> Analyst["SOC Analyst Investigation"]
 ```
 
+## Centralized Security Telemetry Architecture
+
+```mermaid
+flowchart TD
+
+    subgraph Azure["Azure - RG-SOC-LAB"]
+
+        subgraph VM["SOC-DC01 - Windows Server 2025"]
+            W["Windows Security Events"]
+            S["Sysmon Operational Logs"]
+            A["Azure Monitor Agent"]
+
+            W --> A
+            S --> A
+        end
+
+        D1["DCR-Security-Windows"]
+        D2["DCR-Sysmon-Windows"]
+
+        D1 -. Collection Policy .-> A
+        D2 -. Collection Policy .-> A
+
+        subgraph LAW["LAW-SOC - Log Analytics"]
+            T1["SecurityEvent Table"]
+            T2["Event Table"]
+            T3["Heartbeat Table"]
+        end
+
+        A --> T1
+        A --> T2
+        A --> T3
+
+        T1 --> MS["Microsoft Sentinel"]
+        T2 --> MS
+        T3 --> MS
+
+        MS --> KQL["KQL Query Library"]
+        KQL --> DET["Future Analytics Rules"]
+        DET --> INC["Security Incidents"]
+    end
+
+    KQL --> G["GitHub Portfolio"]
+    INC --> IR["Incident Investigation"]
+```
+
+
 ## 3. Infrastructure Components
 
 | Component | Configuration | Purpose |
