@@ -1,0 +1,23 @@
+union
+(
+    SecurityEvent
+    | where TimeGenerated > ago(24h)
+    | where Computer startswith "SOC-DC01"
+    | where _IsBillable =~ "true"
+    | summarize BillableBytes = sum(_BilledSize)
+    | extend LogSource = "Windows Security"
+),
+(
+    Event
+    | where TimeGenerated > ago(24h)
+    | where Computer startswith "SOC-DC01"
+    | where EventLog == "Microsoft-Windows-Sysmon/Operational"
+    | where _IsBillable =~ "true"
+    | summarize BillableBytes = sum(_BilledSize)
+    | extend LogSource = "Sysmon"
+)
+| extend BillableMB =
+    round(BillableBytes / 1000000.0, 3)
+| extend BillableGB =
+    round(BillableBytes / 1000000000.0, 6)
+| project LogSource, BillableMB, BillableGB
