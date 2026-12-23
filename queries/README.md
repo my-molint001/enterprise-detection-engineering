@@ -40,3 +40,43 @@ These queries establish the foundation for:
 - DET-002: Password Spray Detection
 - DET-003: Suspicious PowerShell Investigation
 - DET-004: Privileged Group Membership Changes
+
+
+## Day 04 - Centralized Security Telemetry
+
+### Agent Health
+
+- [Heartbeat Validation](day04-heartbeat-validation.kql)
+- [Agent Health Monitoring](day04-agent-health.kql)
+
+### Windows Security Events
+
+- [Security Event Ingestion](day04-security-event-ingestion.kql)
+- [Security Event Coverage](day04-security-event-coverage.kql)
+- [Successful Logons](day04-successful-logon-validation.kql)
+- [Failed Logons](day04-failed-logon-validation.kql)
+- [Windows Process Creation](day04-windows-process-validation.kql)
+
+### Sysmon Monitoring
+
+- [Sysmon Ingestion](day04-sysmon-ingestion.kql)
+- [Sysmon Coverage](day04-sysmon-event-coverage.kql)
+- [Sysmon Process Validation](day04-sysmon-process-validation.kql)
+- [Live PowerShell Validation](day04-live-powershell-validation.kql)
+
+### Multi-Source Telemetry
+
+- [Unified Security Telemetry](day04-unified-security-telemetry.kql)
+- [Telemetry Volume](day04-telemetry-volume.kql)
+- [Telemetry Trends](day04-telemetry-trends.kql)
+
+### Performance and Cost
+
+- [Ingestion Latency](day04-ingestion-latency.kql)
+- [Billable Data Volume](day04-billable-data-volume.kql)
+
+### Validation Reports
+
+- [KQL Regression Testing](../test-results/day04-kql-regression-testing.md)
+- [Ingestion Performance](../test-results/day04-ingestion-performance.md)
+
