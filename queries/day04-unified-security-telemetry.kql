@@ -1,0 +1,21 @@
+union
+(
+    SecurityEvent
+    | where TimeGenerated > ago(24h)
+    | where Computer startswith "SOC-DC01"
+    | project TimeGenerated,
+              Computer,
+              EventID,
+              LogSource = "Windows Security"
+),
+(
+    Event
+    | where TimeGenerated > ago(24h)
+    | where Computer startswith "SOC-DC01"
+    | where EventLog == "Microsoft-Windows-Sysmon/Operational"
+    | project TimeGenerated,
+              Computer,
+              EventID,
+              LogSource = "Sysmon"
+)
+| order by TimeGenerated desc
