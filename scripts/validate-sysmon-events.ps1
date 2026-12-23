@@ -65,7 +65,7 @@ $Results = foreach ($EventID in $EventMap.Keys) {
     [PSCustomObject]@{
         Computer = $env:COMPUTERNAME
         EventID = $EventID
-        Description = $EventMap[$EventID]
+        Description = $EventMap[[object]$EventID]
         EventCount = $EventCount
         Status = $Status
     }
