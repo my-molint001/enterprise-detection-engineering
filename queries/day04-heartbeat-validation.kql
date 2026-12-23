@@ -1,0 +1,15 @@
+Heartbeat
+| where TimeGenerated > ago(24h)
+| where Computer startswith "SOC-DC01"
+| summarize
+    LastHeartbeat = max(TimeGenerated),
+    FirstHeartbeat = min(TimeGenerated),
+    TotalHeartbeats = count()
+    by Computer
+| extend MinutesSinceLastHeartbeat =
+    datetime_diff("minute", now(), LastHeartbeat)
+| project Computer,
+          FirstHeartbeat,
+          LastHeartbeat,
+          TotalHeartbeats,
+          MinutesSinceLastHeartbeat
