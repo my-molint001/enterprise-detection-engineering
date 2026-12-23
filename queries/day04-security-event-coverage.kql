@@ -1,0 +1,9 @@
+SecurityEvent
+| where TimeGenerated > ago(24h)
+| where Computer startswith "SOC-DC01"
+| summarize
+    TotalEvents = count(),
+    FirstSeen = min(TimeGenerated),
+    LastSeen = max(TimeGenerated)
+    by EventID, Activity
+| order by TotalEvents desc
