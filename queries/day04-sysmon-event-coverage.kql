@@ -1,0 +1,10 @@
+Event
+| where TimeGenerated > ago(24h)
+| where Computer startswith "SOC-DC01"
+| where EventLog == "Microsoft-Windows-Sysmon/Operational"
+| summarize
+    TotalEvents = count(),
+    FirstSeen = min(TimeGenerated),
+    LastSeen = max(TimeGenerated)
+    by EventID
+| order by TotalEvents desc
