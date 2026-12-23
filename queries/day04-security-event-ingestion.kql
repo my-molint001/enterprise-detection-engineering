@@ -1,0 +1,10 @@
+SecurityEvent
+| where TimeGenerated > ago(24h)
+| where Computer startswith "SOC-DC01"
+| project TimeGenerated,
+          Computer,
+          EventID,
+          Account,
+          Activity
+| order by TimeGenerated desc
+| take 50
