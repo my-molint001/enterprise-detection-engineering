@@ -1,0 +1,13 @@
+SecurityEvent
+| where TimeGenerated > ago(24h)
+| where Computer startswith "SOC-DC01"
+| where EventID == 4625
+| project TimeGenerated,
+          Computer,
+          Account,
+          TargetUserName,
+          LogonType,
+          IpAddress,
+          Status,
+          SubStatus
+| order by TimeGenerated desc
