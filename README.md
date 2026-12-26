@@ -283,6 +283,65 @@ Day 06 - Authentication Analysis and Brute Force
 Detection Prototype.
 
 
+## Day 06 - Authentication Analysis and Brute Force Detection
+
+### Technical Implementation
+
+- Failed authentication analysis by account
+- Failed authentication analysis by source IP
+- Authentication trend visualization
+- Authentication failure rate calculation
+- MITRE ATT&CK-aligned detection development
+- DET-001 brute force detection prototype
+- Positive and negative detection testing
+- Threshold boundary validation
+
+### Detection Engineering
+
+| Attribute | Configuration |
+|---|---|
+| Detection ID | DET-001 |
+| Detection Name | Repeated Failed Windows Logons |
+| Event ID | 4625 |
+| MITRE ATT&CK | T1110.001 |
+| Threshold | 5 failed attempts |
+| Time Bucket | 5 minutes |
+| Severity | Medium |
+| Status | Prototype |
+
+### Technical Documentation
+
+- [Detection Logic](detections/DET-001-brute-force-prototype.kql)
+- [Detection Documentation](detections/brute-force-prototype.md)
+- [Detection Inventory](detections/)
+- [Boundary Tests](tests/DET-001-boundary-test.kql)
+- [Event-Level Tests](tests/DET-001-event-level-test.kql)
+- [Validation Report](test-results/day06-detection-validation.md)
+
+### Authentication Analysis
+
+![Failed Logons](screenshots/day-06/01-failed-logons-by-account.png)
+
+### Authentication Trends
+
+![Authentication Trends](screenshots/day-06/03-authentication-trends.png)
+
+### Detection Prototype
+
+![DET-001 Prototype](screenshots/day-06/05-brute-force-prototype.png)
+
+### Detection Validation
+
+![Boundary Tests](screenshots/day-06/06-brute-force-boundary-test.png)
+
+![Event-Level Tests](screenshots/day-06/07-brute-force-event-level-test.png)
+
+### Next Milestone
+
+Day 07 - Week 1 Telemetry Validation and Portfolio Review.
+
+
+
 
 
 ## Author
