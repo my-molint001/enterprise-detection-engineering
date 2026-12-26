@@ -1,0 +1,6 @@
+SecurityEvent
+| where TimeGenerated > ago(24h)
+| where EventID in (4624, 4625)
+| summarize TotalEvents = count()
+    by bin(TimeGenerated, 1h), EventID
+| render timechart
