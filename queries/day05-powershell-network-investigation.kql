@@ -1,0 +1,22 @@
+Event
+| where TimeGenerated > ago(2h)
+| where Computer startswith "SOC-DC01"
+| where EventLog == "Microsoft-Windows-Sysmon/Operational"
+| where EventID == 3
+| extend Image = extract(
+    @"(?m)^Image:[ \t]*([^\r\n]+)",
+    1, RenderedDescription)
+| extend DestinationIp = extract(
+    @"(?m)^DestinationIp:[ \t]*([^\r\n]+)",
+    1, RenderedDescription)
+| extend DestinationPort = extract(
+    @"(?m)^DestinationPort:[ \t]*([^\r\n]+)",
+    1, RenderedDescription)
+| where Image endswith @"\powershell.exe"
+    or Image endswith @"\pwsh.exe"
+| project TimeGenerated,
+          Computer,
+          Image,
+          DestinationIp,
+          DestinationPort
+| order by TimeGenerated desc
