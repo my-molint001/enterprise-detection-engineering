@@ -1,0 +1,18 @@
+Heartbeat
+| where TimeGenerated > ago(24h)
+| summarize LastSeen = max(TimeGenerated),
+            TotalHeartbeats = count()
+    by Computer
+| extend MinutesSinceLastSeen =
+    datetime_diff("minute", now(), LastSeen)
+| extend AgentStatus = case(
+    MinutesSinceLastSeen <= 5, "Healthy",
+    MinutesSinceLastSeen <= 15, "Warning",
+    "Critical"
+)
+| project Computer,
+          LastSeen,
+          TotalHeartbeats,
+          MinutesSinceLastSeen,
+          AgentStatus
+| order by MinutesSinceLastSeen desc
