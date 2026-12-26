@@ -1,0 +1,59 @@
+let DetectionThreshold = 5;
+let DetectionWindow = 5m;
+let SyntheticEvents =
+    datatable(
+        Computer:string,
+        TargetDomainName:string,
+        TargetUserName:string,
+        EventID:int,
+        EventCount:int
+    )
+    [
+        "LAB-VM", "LAB", "positive-user", 4625, 6,
+        "LAB-VM", "LAB", "negative-user", 4625, 2,
+        "LAB-VM", "LAB", "boundary-user", 4625, 5,
+        "LAB-VM", "LAB", "success-user", 4624, 6
+    ]
+    | extend Sequence = range(1, EventCount, 1)
+    | mv-expand Sequence to typeof(long)
+    | extend TimeGenerated =
+        datetime(2026-01-01 10:00:00)
+        + Sequence * 10s;
+let ActualResults =
+    SyntheticEvents
+    | where EventID == 4625
+    | where isnotempty(TargetUserName)
+    | extend TargetAccount = tolower(
+        strcat(TargetDomainName, "\\", TargetUserName)
+    )
+    | summarize FailedAttempts = count()
+        by Computer,
+           TargetAccount,
+           TimeWindow = bin(
+               TimeGenerated, DetectionWindow
+           )
+    | where FailedAttempts >= DetectionThreshold
+    | summarize ActualDetection = count() > 0
+        by TargetAccount;
+datatable(
+    TargetAccount:string,
+    ExpectedDetection:bool
+)
+[
+    "lab\\positive-user", true,
+    "lab\\negative-user", false,
+    "lab\\boundary-user", true,
+    "lab\\success-user", false
+]
+| join kind=leftouter ActualResults on TargetAccount
+| extend ActualDetection =
+    coalesce(ActualDetection, false)
+| extend TestResult = iff(
+    ActualDetection == ExpectedDetection,
+    "PASS",
+    "FAIL"
+)
+| project TargetAccount,
+          ExpectedDetection,
+          ActualDetection,
+          TestResult
