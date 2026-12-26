@@ -1,0 +1,10 @@
+SecurityEvent
+| where TimeGenerated > ago(24h)
+| where EventID == 4624
+| project TimeGenerated,
+          Computer,
+          TargetUserName,
+          TargetDomainName,
+          LogonType,
+          IpAddress
+| order by TimeGenerated desc
