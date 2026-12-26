@@ -1,0 +1,8 @@
+let LookbackPeriod = 24h;
+let TargetEventID = 4625;
+SecurityEvent
+| where TimeGenerated > ago(LookbackPeriod)
+| where EventID == TargetEventID
+| summarize TotalEvents = count()
+    by Computer, TargetUserName
+| order by TotalEvents desc
