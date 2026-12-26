@@ -231,6 +231,59 @@ the Day 04 technical report.
 Next phase: KQL fundamentals and security analysis.
 
 
+## Day 05 - KQL Fundamentals and Security Analysis
+
+### Technical Implementation
+
+- Windows Security Event analysis
+- Successful and failed authentication monitoring
+- Privileged account monitoring
+- Account creation monitoring
+- Windows and Sysmon process analysis
+- PowerShell field extraction
+- Security telemetry visualization
+- Azure Monitor Agent health monitoring
+- Controlled PowerShell security investigation
+
+### Technical Documentation
+
+- [KQL Fundamentals](docs/kql-fundamentals.md)
+- [KQL Query Library](queries/)
+- [KQL Validation Report](test-results/day05-kql-validation.md)
+- [PowerShell Investigation](incident-reports/LAB-INV-005-powershell-investigation.md)
+- [Day 05 Evidence](screenshots/day-05/)
+
+### Failed Authentication Monitoring
+
+![Failed Authentication](screenshots/day-05/04-failed-logons.png)
+
+### Security Event Distribution
+
+![Event Distribution](screenshots/day-05/05-event-counts.png)
+
+### PowerShell Monitoring
+
+![PowerShell Monitoring](screenshots/day-05/10-powershell-monitoring.png)
+
+### PowerShell Classification
+
+![PowerShell Classification](screenshots/day-05/11-powershell-classification.png)
+
+### Authentication Trends
+
+![Authentication Trends](screenshots/day-05/15-authentication-trends.png)
+
+### Investigation Evidence
+
+![PowerShell Investigation](screenshots/day-05/17-powershell-investigation.png)
+
+### Next Milestone
+
+Day 06 - Authentication Analysis and Brute Force
+Detection Prototype.
+
+
+
 
 ## Author
 
