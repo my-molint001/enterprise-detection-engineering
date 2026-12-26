@@ -143,3 +143,23 @@ These queries establish the foundation for:
 [Day 06 Screenshots](../screenshots/day-06/)
 
 
+## Day 07 - Telemetry Validation and SIEM Performance
+
+| Query | Security Engineering Use Case |
+|---|---|
+| [Agent Health Validation](day07-agent-health-validation.kql) | Verify Azure Monitor Agent connectivity |
+| [15 - Security Event Coverage](15-security-event-coverage.kql) | Identify observed and missing Windows Security Events |
+| [16 - Sysmon Coverage](16-sysmon-coverage.kql) | Validate endpoint security telemetry |
+| [17 - Telemetry Volume](17-telemetry-volume.kql) | Measure collected security event volume |
+| [Billable Ingestion Volume](day07-billable-ingestion-volume.kql) | Measure billable data ingestion |
+| [18 - Ingestion Performance](18-ingestion-performance.kql) | Measure average, median and P95 ingestion delay |
+
+## Week 1 Validation
+
+- [Telemetry Coverage Assessment](../test-results/week01-telemetry-coverage.md)
+- [DET-001 Regression Tests](../test-results/day07-det001-regression-test.md)
+- [Week 1 Validation Report](../docs/week-01-validation-report.md)
+- [Day 07 Technical Evidence](../screenshots/day-07/)
+
+
+
