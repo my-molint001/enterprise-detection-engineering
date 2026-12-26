@@ -1,0 +1,20 @@
+union
+(
+    SecurityEvent
+    | where TimeGenerated > ago(24h)
+    | where Computer startswith "SOC-DC01"
+    | summarize TotalEvents = count()
+    | extend DataSource = "Windows Security"
+),
+(
+    Event
+    | where TimeGenerated > ago(24h)
+    | where Computer startswith "SOC-DC01"
+    | where EventLog ==
+        "Microsoft-Windows-Sysmon/Operational"
+    | summarize TotalEvents = count()
+    | extend DataSource = "Sysmon"
+)
+| project DataSource, TotalEvents
+| order by TotalEvents desc
+| render barchart
