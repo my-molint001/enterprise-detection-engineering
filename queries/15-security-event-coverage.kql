@@ -1,0 +1,39 @@
+let ExpectedEvents = datatable(
+    EventID:int,
+    EventDescription:string
+)
+[
+    4624, "Successful Logon",
+    4625, "Failed Logon",
+    4672, "Special Privileges Assigned",
+    4688, "Process Creation",
+    4720, "User Account Created",
+    4726, "User Account Deleted",
+    4728, "Global Security Group Addition",
+    4732, "Local Security Group Addition",
+    4756, "Universal Security Group Addition"
+];
+let ObservedEvents =
+    SecurityEvent
+    | where TimeGenerated > ago(7d)
+    | where Computer startswith "SOC-DC01"
+    | summarize
+        TotalEvents = count(),
+        FirstSeen = min(TimeGenerated),
+        LastSeen = max(TimeGenerated)
+        by EventID = toint(EventID);
+ExpectedEvents
+| join kind=leftouter ObservedEvents on EventID
+| extend TotalEvents = coalesce(TotalEvents, 0)
+| extend CoverageStatus = iff(
+    TotalEvents > 0,
+    "Observed",
+    "Not Observed"
+)
+| project EventID,
+          EventDescription,
+          TotalEvents,
+          FirstSeen,
+          LastSeen,
+          CoverageStatus
+| order by EventID asc
