@@ -1,0 +1,19 @@
+SecurityEvent
+| where TimeGenerated > ago(24h)
+| where EventID in (4624, 4625)
+| where isnotempty(Account)
+| summarize SuccessfulLogons = countif(EventID == 4624),
+            FailedLogons = countif(EventID == 4625)
+    by Computer, Account
+| extend TotalAttempts =
+    SuccessfulLogons + FailedLogons
+| extend FailureRate = round(
+    100.0 * FailedLogons / TotalAttempts, 2
+)
+| project Computer,
+          Account,
+          SuccessfulLogons,
+          FailedLogons,
+          TotalAttempts,
+          FailureRate
+| order by FailureRate desc
