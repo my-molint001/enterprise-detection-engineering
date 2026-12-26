@@ -119,3 +119,27 @@ These queries establish the foundation for:
 - [Screenshot Evidence](../screenshots/day-05/)
 
 
+## Day 06 - Authentication Analysis
+
+| Query | Security Use Case |
+|---|---|
+| [11 - Failed Logons by Account](11-failed-logons-by-account.kql) | Identify accounts with repeated authentication failures |
+| [12 - Failed Logons by IP](12-failed-logons-by-ip.kql) | Investigate authentication sources and targeted accounts |
+| [13 - Authentication Trends](13-authentication-trends.kql) | Identify authentication spikes and establish baselines |
+| [14 - Authentication Comparison](14-authentication-comparison.kql) | Calculate authentication failure rates |
+
+### Detection Engineering
+
+- [DET-001 Brute Force Prototype](../detections/DET-001-brute-force-prototype.kql)
+- [Detection Documentation](../detections/brute-force-prototype.md)
+
+### Detection Validation
+
+- [Threshold Boundary Test](../tests/DET-001-boundary-test.kql)
+- [Event-Level Detection Test](../tests/DET-001-event-level-test.kql)
+
+### Evidence
+
+[Day 06 Screenshots](../screenshots/day-06/)
+
+
