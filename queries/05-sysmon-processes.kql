@@ -1,0 +1,9 @@
+Event
+| where TimeGenerated > ago(24h)
+| where EventLog == "Microsoft-Windows-Sysmon/Operational"
+| where EventID == 1
+| project TimeGenerated,
+          Computer,
+          EventID,
+          RenderedDescription
+| order by TimeGenerated desc
