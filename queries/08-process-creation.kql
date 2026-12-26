@@ -1,0 +1,9 @@
+SecurityEvent
+| where TimeGenerated > ago(24h)
+| where EventID == 4688
+| project TimeGenerated,
+          Computer,
+          SubjectUserName,
+          NewProcessName,
+          CommandLine
+| order by TimeGenerated desc
