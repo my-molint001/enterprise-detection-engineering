@@ -1,0 +1,8 @@
+SecurityEvent
+| where TimeGenerated > ago(24h)
+| where EventID == 4688
+| where isnotempty(NewProcessName)
+| summarize ExecutionCount = count()
+    by NewProcessName
+| top 10 by ExecutionCount desc
+| render barchart
