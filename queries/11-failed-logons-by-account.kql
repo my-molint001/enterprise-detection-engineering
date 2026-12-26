@@ -1,0 +1,9 @@
+SecurityEvent
+| where TimeGenerated > ago(24h)
+| where EventID == 4625
+| where isnotempty(Account)
+| summarize FailedAttempts = count(),
+            FirstSeen = min(TimeGenerated),
+            LastSeen = max(TimeGenerated)
+    by Computer, Account
+| order by FailedAttempts desc
