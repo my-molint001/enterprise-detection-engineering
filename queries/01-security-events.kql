@@ -1,0 +1,9 @@
+SecurityEvent
+| where TimeGenerated > ago(24h)
+| project TimeGenerated,
+          Computer,
+          EventID,
+          Account,
+          Activity
+| order by TimeGenerated desc
+| take 20
