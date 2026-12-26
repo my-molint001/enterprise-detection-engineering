@@ -1,0 +1,5 @@
+SecurityEvent
+| where TimeGenerated > ago(24h)
+| where EventID == 4624
+| where isnotempty(TargetUserName)
+| distinct Computer, TargetUserName
