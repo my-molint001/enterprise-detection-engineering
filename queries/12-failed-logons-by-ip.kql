@@ -1,0 +1,13 @@
+SecurityEvent
+| where TimeGenerated > ago(24h)
+| where EventID == 4625
+| where isnotempty(IpAddress)
+| where IpAddress !in ("-", "127.0.0.1", "::1")
+| where isnotempty(Account)
+| summarize FailedAttempts = count(),
+            TargetedAccounts = dcount(Account),
+            AccountList = make_set(Account, 50),
+            FirstSeen = min(TimeGenerated),
+            LastSeen = max(TimeGenerated)
+    by IpAddress
+| order by FailedAttempts desc
