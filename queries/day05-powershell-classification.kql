@@ -1,0 +1,25 @@
+Event
+| where TimeGenerated > ago(2h)
+| where EventLog == "Microsoft-Windows-Sysmon/Operational"
+| where EventID == 1
+| extend Image = extract(
+    @"(?m)^Image:[ \t]*([^\r\n]+)",
+    1, RenderedDescription)
+| extend CommandLine = extract(
+    @"(?m)^CommandLine:[ \t]*([^\r\n]+)",
+    1, RenderedDescription)
+| where Image endswith @"\powershell.exe"
+    or Image endswith @"\pwsh.exe"
+| where CommandLine contains "DAY05-NORMAL-PS"
+    or CommandLine contains "DAY05-HIDDEN-PS"
+| extend ActivityClassification = case(
+    CommandLine contains "-WindowStyle Hidden",
+    "Suspicious Indicator",
+    "Normal Activity"
+)
+| project TimeGenerated,
+          Computer,
+          Image,
+          CommandLine,
+          ActivityClassification
+| order by TimeGenerated desc
