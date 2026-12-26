@@ -1,0 +1,25 @@
+// DET-001 Threshold Boundary Test
+
+let DetectionThreshold = 5;
+datatable(
+    TestCase:string,
+    FailedAttempts:long,
+    ExpectedDetection:bool
+)
+[
+    "TC-001-Below-Threshold", 4, false,
+    "TC-002-At-Threshold",    5, true,
+    "TC-003-Above-Threshold", 6, true
+]
+| extend ActualDetection =
+    FailedAttempts >= DetectionThreshold
+| extend TestResult = iff(
+    ActualDetection == ExpectedDetection,
+    "PASS",
+    "FAIL"
+)
+| project TestCase,
+          FailedAttempts,
+          ExpectedDetection,
+          ActualDetection,
+          TestResult
