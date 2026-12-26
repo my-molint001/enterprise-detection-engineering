@@ -1,0 +1,28 @@
+union withsource=SourceTable
+(
+    SecurityEvent
+    | where TimeGenerated > ago(24h)
+    | where Computer startswith "SOC-DC01"
+),
+(
+    Event
+    | where TimeGenerated > ago(24h)
+    | where Computer startswith "SOC-DC01"
+    | where EventLog ==
+        "Microsoft-Windows-Sysmon/Operational"
+)
+| where _IsBillable =~ "true"
+| summarize
+    BillableEvents = count(),
+    BillableBytes = sum(_BilledSize)
+    by SourceTable
+| extend BillableMB = round(
+    BillableBytes / 1000000.0, 3
+)
+| extend BillableGB = round(
+    BillableBytes / 1000000000.0, 6
+)
+| project SourceTable,
+          BillableEvents,
+          BillableMB,
+          BillableGB
