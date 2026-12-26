@@ -1,0 +1,38 @@
+// Detection ID: DET-001
+// Detection Name: Repeated Failed Windows Logons
+// Author: Aziz Ahmed Kamara
+// MITRE ATT&CK: T1110.001
+// Status: Prototype
+
+let LookbackPeriod = 24h;
+let DetectionThreshold = 5;
+let DetectionWindow = 5m;
+SecurityEvent
+| where TimeGenerated > ago(LookbackPeriod)
+| where EventID == 4625
+| where isnotempty(TargetUserName)
+| extend TargetAccount = tolower(
+    strcat(TargetDomainName, "\\", TargetUserName)
+)
+| summarize FailedAttempts = count(),
+            FirstSeen = min(TimeGenerated),
+            LastSeen = max(TimeGenerated),
+            SourceIPs = make_set_if(
+                IpAddress,
+                isnotempty(IpAddress) and IpAddress != "-",
+                50
+            )
+    by Computer,
+       TargetAccount,
+       TimeWindow = bin(TimeGenerated, DetectionWindow)
+| where FailedAttempts >= DetectionThreshold
+| extend TimeGenerated = LastSeen
+| project TimeGenerated,
+          Computer,
+          TargetAccount,
+          FailedAttempts,
+          SourceIPs,
+          FirstSeen,
+          LastSeen,
+          TimeWindow
+| order by FailedAttempts desc
