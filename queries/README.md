@@ -80,3 +80,42 @@ These queries establish the foundation for:
 - [KQL Regression Testing](../test-results/day04-kql-regression-testing.md)
 - [Ingestion Performance](../test-results/day04-ingestion-performance.md)
 
+
+## Day 05 - KQL Fundamentals
+
+### Core Security Monitoring
+
+| Query | Description |
+|---|---|
+| [01 - Security Events](01-security-events.kql) | General Windows Security monitoring |
+| [02 - Successful Logons](02-successful-logons.kql) | Event ID 4624 |
+| [03 - Failed Logons](03-failed-logons.kql) | Event ID 4625 |
+| [04 - Event Counts](04-event-counts.kql) | Telemetry distribution |
+| [05 - Sysmon Processes](05-sysmon-processes.kql) | Sysmon Event ID 1 |
+| [06 - Privileged Logons](06-privileged-logons.kql) | Event ID 4672 |
+| [07 - Account Creation](07-account-creation.kql) | Event ID 4720 |
+| [08 - Process Creation](08-process-creation.kql) | Event ID 4688 |
+| [09 - PowerShell Monitoring](09-powershell-monitoring.kql) | PowerShell field extraction |
+| [10 - Agent Health](10-agent-health.kql) | Heartbeat monitoring |
+
+### Advanced KQL Practice
+
+- [PowerShell Classification](day05-powershell-classification.kql)
+- [Unique Accounts](day05-unique-accounts.kql)
+- [Top Processes](day05-top-processes.kql)
+- [Authentication Trends](day05-authentication-trends.kql)
+- [KQL Variables](day05-kql-variables.kql)
+
+### Security Investigation Queries
+
+- [PowerShell Investigation](day05-powershell-investigation.kql)
+- [Authentication Investigation](day05-authentication-investigation.kql)
+- [Network Investigation](day05-powershell-network-investigation.kql)
+
+### Documentation
+
+- [KQL Fundamentals](../docs/kql-fundamentals.md)
+- [Investigation Report](../incident-reports/LAB-INV-005-powershell-investigation.md)
+- [Screenshot Evidence](../screenshots/day-05/)
+
+
