@@ -341,6 +341,76 @@ Detection Prototype.
 Day 07 - Week 1 Telemetry Validation and Portfolio Review.
 
 
+## Week 01 - SIEM Infrastructure and Detection Engineering
+
+### Project Milestones
+
+- [ ] Day 01 - Azure SIEM Infrastructure
+- [ ] Day 02 - Windows Security Auditing
+- [ ] Day 03 - Sysmon Endpoint Monitoring
+- [ ] Day 04 - Centralized Security Telemetry
+- [ ] Day 05 - KQL Security Analysis
+- [ ] Day 06 - Authentication and Brute Force Detection
+- [ ] Day 07 - Technical Validation and Portfolio Review
+
+### Technical Capabilities
+
+- Azure security monitoring infrastructure
+- Windows advanced audit policy configuration
+- Sysmon endpoint telemetry collection
+- Azure Monitor Agent and data collection rules
+- Microsoft Sentinel and Log Analytics
+- KQL security analytics
+- Authentication behavior analysis
+- MITRE ATT&CK-aligned detection engineering
+- Detection testing and regression validation
+- Security telemetry coverage analysis
+- SIEM ingestion performance measurement
+
+### Week 1 Validation Metrics
+
+| Metric | Result |
+|---|---|
+| Windows Security Event coverage | Pending |
+| Sysmon Event coverage | Pending |
+| Security events collected in 24 hours | Pending |
+| Average ingestion delay | Pending |
+| P95 ingestion delay | Pending |
+| DET-001 synthetic tests passed | Pending |
+| Scheduled analytics rules deployed | Pending Week 2 |
+
+### Technical Documentation
+
+- [SIEM Architecture](architecture/siem-architecture.md)
+- [KQL Query Library](queries/)
+- [Detection Engineering Library](detections/)
+- [Week 1 Validation Report](docs/week-01-validation-report.md)
+- [Telemetry Coverage Assessment](test-results/week01-telemetry-coverage.md)
+- [DET-001 Regression Tests](test-results/day07-det001-regression-test.md)
+- [PowerShell Investigation](incident-reports/LAB-INV-005-powershell-investigation.md)
+
+### Security Telemetry Coverage
+
+![Windows Security Coverage](screenshots/day-07/02-security-event-coverage.png)
+
+![Sysmon Coverage](screenshots/day-07/03-sysmon-coverage.png)
+
+### SIEM Performance
+
+![Ingestion Performance](screenshots/day-07/05-ingestion-performance.png)
+
+### Detection Validation
+
+![DET-001 Tests](screenshots/day-07/06-detection-test-results.png)
+
+### Next Phase
+
+Week 02 - MITRE ATT&CK-Aligned Detection Engineering,
+Microsoft Sentinel Analytics Rules and Security
+Incident Investigation.
+
+
+
 
 
 
