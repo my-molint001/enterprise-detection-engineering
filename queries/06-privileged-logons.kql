@@ -1,0 +1,10 @@
+SecurityEvent
+| where TimeGenerated > ago(24h)
+| where EventID == 4672
+| project TimeGenerated,
+          Computer,
+          SubjectUserName,
+          SubjectDomainName,
+          SubjectLogonId,
+          PrivilegeList
+| order by TimeGenerated desc
