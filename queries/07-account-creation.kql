@@ -1,0 +1,9 @@
+SecurityEvent
+| where TimeGenerated > ago(7d)
+| where EventID == 4720
+| project TimeGenerated,
+          Computer,
+          SubjectUserName,
+          TargetUserName,
+          TargetSid
+| order by TimeGenerated desc
