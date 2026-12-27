@@ -1,25 +1,19 @@
 Event
-| where TimeGenerated > ago(2h)
+| where TimeGenerated > ago(7d)
+| where Computer startswith "SOC-DC01"
 | where EventLog == "Microsoft-Windows-Sysmon/Operational"
 | where EventID == 1
-| extend Image = extract(
-    @"(?m)^Image:[ \t]*([^\r\n]+)",
-    1, RenderedDescription)
-| extend CommandLine = extract(
-    @"(?m)^CommandLine:[ \t]*([^\r\n]+)",
-    1, RenderedDescription)
-| extend ParentImage = extract(
-    @"(?m)^ParentImage:[ \t]*([^\r\n]+)",
-    1, RenderedDescription)
-| extend User = extract(
-    @"(?m)^User:[ \t]*([^\r\n]+)",
-    1, RenderedDescription)
+| extend Image=extract(@"(?m)^Image:[ \t]*([^\r\n]+)",1,RenderedDescription),
+    CommandLine=extract(@"(?m)^CommandLine:[ \t]*([^\r\n]+)",1,RenderedDescription),
+    ParentImage=extract(@"(?m)^ParentImage:[ \t]*([^\r\n]+)",1,RenderedDescription),
+    User=extract(@"(?m)^User:[ \t]*([^\r\n]+)",1,RenderedDescription),
+    ProcessGuid=extract(@"(?m)^ProcessGuid:[ \t]*([^\r\n]+)",1,RenderedDescription)
 | where Image endswith @"\powershell.exe"
     or Image endswith @"\pwsh.exe"
-| where CommandLine contains "DAY05-HIDDEN-PS"
-| project TimeGenerated,
-          Computer,
-          User,
-          Image,
-          CommandLine,
-          ParentImage
+| where CommandLine contains "DAY05-NORMAL-PS"
+    or CommandLine contains "DAY05-HIDDEN-PS"
+| extend TestCase=iff(CommandLine contains "DAY05-HIDDEN-PS",
+    "Hidden marker", "Normal marker")
+| project TimeGenerated, Computer, User, Image,
+    CommandLine, ParentImage, ProcessGuid, TestCase
+| order by TimeGenerated desc
