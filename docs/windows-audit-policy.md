@@ -57,15 +57,18 @@ No unauthorized systems or production accounts are used.
 
 | Event ID | Description | Result |
 |---|---|---|
-| 4624 | Successful logon | Pending |
-| 4625 | Failed logon | Pending |
-| 4672 | Special privileges | Pending |
-| 4688 | Process creation | Pending |
-| 4720 | Account creation | Pending |
-| 4732 | Local group membership | Pending |
-| 4726 | Account deletion | Pending |
-
-Replace Pending with actual verified results.
+| 4624 | Successful logon | Observed |
+| 4625 | Failed logon | Observed |
+| 4672 | Special privileges |Observed |
+| 4688 | Process creation |Observed |
+| 4720 | Account creation | Observed |
+| 4726 | Account deletion | Observed |
+| 4698 | Scheduled task created | Observed |
+| 4719 | Audit policy change | Observed |
+| 4728 | Global group addition | Observed |
+| 4740 | Account lockout | Not observed |
+| 4756 | Security log cleared | Not observed |
+| 4732 | Local group addition | Not observed |
 
 ## 8. Detection Engineering Relevance
 
