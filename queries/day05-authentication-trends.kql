@@ -1,6 +1,9 @@
 SecurityEvent
 | where TimeGenerated > ago(24h)
+| where Computer startswith "SOC-DC01"
 | where EventID in (4624, 4625)
+| extend Outcome = iff(EventID == 4624,
+    "Successful", "Failed")
 | summarize TotalEvents = count()
-    by bin(TimeGenerated, 1h), EventID
-| render timechart
+    by bin(TimeGenerated, 1h), Outcome
+| render timechart with (series=Outcome, ycolumns=TotalEvents)
