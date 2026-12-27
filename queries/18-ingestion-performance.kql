@@ -1,29 +1,30 @@
-union withsource=SourceTable
+union
 (
     SecurityEvent
     | where TimeGenerated > ago(24h)
     | where Computer startswith "SOC-DC01"
+    | project LogSource="Windows Security",
+        TimeGenerated, IngestedAt=ingestion_time(),
+        _BilledSize, _IsBillable
 ),
 (
     Event
     | where TimeGenerated > ago(24h)
     | where Computer startswith "SOC-DC01"
-    | where EventLog ==
-        "Microsoft-Windows-Sysmon/Operational"
+    | where EventLog == "Microsoft-Windows-Sysmon/Operational"
+    | project LogSource="Sysmon",
+        TimeGenerated, IngestedAt=ingestion_time(),
+        _BilledSize, _IsBillable
 )
-| extend IngestedAt = ingestion_time()
-| where isnotnull(IngestedAt)
-| extend DelaySeconds = datetime_diff(
-    "second",
-    IngestedAt,
-    TimeGenerated
-)
-| summarize
-    TotalEvents = count(),
-    AverageDelaySeconds = round(avg(DelaySeconds), 2),
-    MedianDelaySeconds = percentile(DelaySeconds, 50),
-    P95DelaySeconds = percentile(DelaySeconds, 95),
-    MaximumDelaySeconds = max(DelaySeconds),
-    NegativeDelayEvents = countif(DelaySeconds < 0)
-    by SourceTable
-| order by AverageDelaySeconds desc
+| extend DelaySeconds=datetime_diff("second",IngestedAt,TimeGenerated)
+| summarize TotalEvents=count(),
+    DelaySamples=countif(isnotnull(IngestedAt)),
+    AverageDelaySeconds=round(avg(DelaySeconds),2),
+    MedianDelaySeconds=percentile(DelaySeconds,50),
+    P95DelaySeconds=percentile(DelaySeconds,95),
+    MaximumDelaySeconds=max(DelaySeconds),
+    NegativeDelayEvents=countif(DelaySeconds<0),
+    BillableMB=round(sumif(todouble(_BilledSize),
+        _IsBillable =~ "true")/1000000.0,3)
+    by LogSource
+| order by LogSource asc
