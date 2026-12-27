@@ -1,27 +1,33 @@
-# Day 06 - Authentication and Detection Validation Report
+# Day 06 — Authentication and Detection Validation Report
 
-| ID | Test | Result | Observations |
-|---|---|---|---|
-| Q11 | Failed logons by account | Pass | Not recorded |
-| Q12 | Failed logons by source IP | Pass | Not recorded |
-| Q13 | Authentication trends | Pass | Not recorded |
-| Q14 | Authentication comparison | Pass | Not recorded |
-| DET-001 | Live detection prototype | Pass | Not recorded |
-| TC-001 | Four failures — below threshold | Pending | Not recorded |
-| TC-002 | Five failures — at threshold | Pending | Not recorded |
-| TC-003 | Six failures — above threshold | Pass | Not recorded |
-| TC-004 | Event-level positive test | Pass | Not recorded |
-| TC-005 | Event-level negative test | Fail | Not recorded |
-| TC-006 | Event-level boundary test | Pass | Not recorded |
-| TC-007 | Successful logons only | Pass | Not recorded |
+| ID | Test | Expected | Actual | Status |
+|---|---|---|---|---|
+| Q11 | Failed logons by account | Target-account groups | Preflight grouped by host/event ID | Rerun required |
+| Q12 | Failed logons by IP | Source-IP groups | Historical IP analysis shown | Reverify corrected query |
+| Q13 | Authentication trends | Event counts over time | Trend shown | Observed |
+| Q14 | Authentication comparison | Success/failure rates | Historical rates shown | Reverify corrected query |
+| DET-001 | Live detection prototype | Qualifying failure cluster | No qualifying match in capture | Positive test pending |
+| TC-001 | Four failures | No match | No match | Pass |
+| TC-002 | Five failures | Match | Match | Pass |
+| TC-003 | Six failures | Match | Match | Pass |
+| TC-004 | Event-level positive | Match | Match | Pass |
+| TC-005 | Event-level negative | No match | No match | Pass |
+| TC-006 | Event-level boundary | Match | Match | Pass |
+| TC-007 | Successful logons only | No match | No match | Pass |
 
 ## Summary
+- Synthetic test outcomes matched: 7 of 7
+- Captured synthetic outcome pass rate: 100%
+- Live positive detection: Not yet validated
+- Scheduled analytics rule and incident: Not yet validated
 
-- Passed: 9
-- Failed: 1
-- Total checks: 12
-- Pass coverage: 75%
+## Evidence
+- [Threshold test results](../screenshots/day-07/06-detection-test-results.png)
+- [Event-level test results](../screenshots/day-06/07-brute-force-event-level-test.png)
+- [Live prototype capture](../screenshots/day-06/05-brute-force-prototype.png)
 
 ## Limitations
-
-Synthetic tests do not establish end-to-end Sentinel alert generation. Scheduled analytics rule deployment remains pending.
+Historical screenshots do not identify the exact executed
+query revision. Synthetic test outcomes do not prove
+end-to-end Sentinel alert generation. Fixed five-minute
+buckets can split related authentication failures.
