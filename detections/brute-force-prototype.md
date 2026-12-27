@@ -62,15 +62,20 @@ guessing or unauthorized authentication activity.
 
 ## Validation Tests
 
-| Test Case | Expected | Actual |
-|---|---|---|
-| Four failed attempts | Expected | Actual |
-| Five failed attempts | Expected | Actual |
-| Six failed attempts | Expected | Actual |
-| Event-level positive test | Expected | Actual |
-| Event-level negative test | Expected | Actual |
-| Event-level boundary test | Expected | Actual |
-| Successful logons only | Expected |Actual |
+| Test case | Expected | Actual | Status |
+|---|---|---|---|
+| TC-001: Four failures | No match | No match | Pass |
+| TC-002: Five failures | Match | Match | Pass |
+| TC-003: Six failures | Match | Match | Pass |
+| TC-004: Event-level positive | Match | Match | Pass |
+| TC-005: Event-level negative | No match | No match | Pass |
+| TC-006: Event-level boundary | Match | Match | Pass |
+| TC-007: Success only | No match | No match | Pass |
+
+Seven captured synthetic outcomes matched expectations.
+A live positive test and scheduled rule validation remain pending.
+
+[Validation report](../test-results/day06-detection-validation.md)
 
 ## Test Queries
 
