@@ -24,16 +24,17 @@ is consistent with the controlled test.
 
 ## Evidence
 
-| Evidence | Observed Value |
+| Evidence | Observed value |
 |---|---|
-| Host | Pending |
-| User | Pending |
-| Event timestamp (UTC) | Pending |
-| Process image | Pending |
-| Parent process | Pending |
-| Command line | Pending |
-| Authentication activity | Pending |
-| Network activity | Pending |
+| Host | SOC-DC01 (as verified in query) |
+| User | [Actual Sysmon User] |
+| Event timestamp (UTC) | [Actual timestamp] |
+| Process image | [Actual Image] |
+| Parent process | [Actual ParentImage] |
+| Command line | [Actual CommandLine] |
+| ProcessGuid | [Actual ProcessGuid] |
+| Authentication context | [Actual nearby events or none observed] |
+| Network activity | [Actual same-GUID results or none observed] |
 
 ## Investigation Procedure
 
@@ -52,13 +53,18 @@ is consistent with the controlled test.
 
 ## Findings
 
-Pending completion of live telemetry analysis.
+The controlled test was compared against local Sysmon
+Event 1 and centralized LAW-SOC records. [Describe
+whether the GUID, marker, command line and timestamp
+matched. Record actual classification results.]
 
 ## Classification
 
 Expected: Benign Positive - Authorized Laboratory Test.
 
-Final classification: Pending verification.
+[Benign Positive — Authorized Laboratory Test only
+if the matching controlled hidden-marker evidence
+was verified; otherwise Pending verification.]
 
 ## Limitations
 
