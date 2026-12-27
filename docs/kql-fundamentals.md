@@ -69,10 +69,13 @@ Microsoft Sentinel.
 
 ## Validation Results
 
-- Core queries tested: Pending
-- Advanced queries tested: Pending
-- PowerShell test results: Pending
-- Investigation completed: Pending
+## Validation Results
+
+- 18 KQL monitoring and investigation queries published.
+- Historical result evidence available for multiple queries.
+- Authentication chart and controlled PowerShell
+  investigation require individual validation.
+- [Detailed KQL validation results](../test-results/day05-kql-validation.md)
 
 ## Technical Evidence
 
