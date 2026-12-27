@@ -42,6 +42,22 @@ These queries establish the foundation for:
 - DET-004: Privileged Group Membership Changes
 
 
+## Day 03 — Sysmon Endpoint Telemetry Queries
+
+- [day03 powershell monitoring](day03-powershell-monitoring.kql)
+- [day03 suspicious powershell preview](day03-suspicious-powershell-preview.kql)
+- [day03 sysmon dns monitoring](day03-sysmon-dns-monitoring.kql)
+- [day03 sysmon event coverage](day03-sysmon-event-coverage.kql)
+- [day03 sysmon event distribution](day03-sysmon-event-distribution.kql)
+- [day03 sysmon file creation](day03-sysmon-file-creation.kql)
+- [day03 sysmon network connections](day03-sysmon-network-connections.kql)
+- [day03 sysmon process creation](day03-sysmon-process-creation.kql)
+- [day03 sysmon telemetry](day03-sysmon-telemetry.kql)
+
+Validation: local event types observed; cloud
+execution and parsed fields validated separately
+during Day 4.
+
 ## Day 04 - Centralized Security Telemetry
 
 ### Agent Health
