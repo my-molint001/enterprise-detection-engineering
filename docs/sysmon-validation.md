@@ -34,14 +34,29 @@ Implement Microsoft Sysmon on an Azure-hosted Windows Server to establish detail
 
 ## 4. Sysmon Event Coverage
 
-| Event ID | Description | Validation Status |
-|---|---|---|
-| 1 | Process Creation | 328 |
-| 3 | Network Connection | 1332 |
-| 4 | Service State Change | 5 |
-| 11 | File Creation | 5 |
-| 16 | Configuration Change | 4 |
-| 22 | DNS Query | 60 |
+Validation period: December 20, 2026, 17:34:23
+through December 21, 2026, 17:34:23
+(VM local time; timezone not recorded).
+
+| Event ID | Description | Count | Status |
+|---|---|---:|---|
+| 1 | Process Creation | 328 | Observed |
+| 3 | Network Connection | 1332 | Observed |
+| 4 | Service State Change | 5 | Observed |
+| 11 | File Creation | 5 | Observed |
+| 16 | Configuration Change | 4 | Observed |
+| 22 | DNS Query | 60 | Observed |
+
+**Result:** 6/6 event types observed locally.
+Zero query errors were reported.
+
+Counts are taken from the original validation screenshot.
+Event descriptions have been corrected by Event ID.
+
+[Original validation screenshot](../screenshots/day-03/14-sysmon-csv-validation-report.png.png)
+
+Local coverage does not independently establish
+centralized Sentinel ingestion or detection effectiveness.
 
 ## 5. Configuration
 
