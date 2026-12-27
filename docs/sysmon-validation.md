@@ -36,14 +36,12 @@ Implement Microsoft Sysmon on an Azure-hosted Windows Server to establish detail
 
 | Event ID | Description | Validation Status |
 |---|---|---|
-| 1 | Process Creation | Pending |
-| 3 | Network Connection | Pending |
-| 4 | Service State Change | Pending |
-| 11 | File Creation | Pending |
-| 16 | Configuration Change | Pending |
-| 22 | DNS Query | Pending |
-
-Replace Pending with the actual validation results.
+| 1 | Process Creation | 328 |
+| 3 | Network Connection | 1332 |
+| 4 | Service State Change | 5 |
+| 11 | File Creation | 5 |
+| 16 | Configuration Change | 4 |
+| 22 | DNS Query | 60 |
 
 ## 5. Configuration
 
