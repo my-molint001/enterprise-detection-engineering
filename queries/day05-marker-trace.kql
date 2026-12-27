@@ -1,0 +1,12 @@
+Event
+| where TimeGenerated > ago(7d)
+| where Computer startswith "SOC-DC01"
+| where EventLog == "Microsoft-Windows-Sysmon/Operational"
+| where EventID == 1
+| where RenderedDescription contains "DAY05-NORMAL-PS"
+    or RenderedDescription contains "DAY05-HIDDEN-PS"
+    or EventData contains "DAY05-NORMAL-PS"
+    or EventData contains "DAY05-HIDDEN-PS"
+| project TimeGenerated, Computer, EventID,
+    IngestedAt=ingestion_time(), RenderedDescription, EventData
+| order by TimeGenerated desc
