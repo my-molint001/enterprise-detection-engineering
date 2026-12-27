@@ -1,1 +1,8 @@
+"Computer","EventID","Description","EventCount","Status"
+"SOC-DC01","1","Process Creation","328","Observed"
+"SOC-DC01","3","Network Connection","1332","Observed"
+"SOC-DC01","4","Sysmon Service State Change","5","Observed"
+"SOC-DC01","11","File Creation","5","Observed"
+"SOC-DC01","16","Sysmon Configuration Change","4","Observed"
+"SOC-DC01","22","DNS Query","60","Observed"
 
