@@ -195,6 +195,9 @@ investigation and security monitoring.
 - [KQL Regression Testing](test-results/day04-kql-regression-testing.md)
 - [Ingestion Performance](test-results/day04-ingestion-performance.md)
 - [Day 3 Validation Report](test-results/day-03-sysmon-validation.md)
+- [Day 4 Technical Validation](test-results/day04-technical-validation.md)
+- [KQL Regression Testing](test-results/day04-kql-regression-testing.md)
+- [Ingestion Performance](test-results/day04-ingestion-performance.md)
 
 ### Azure Monitor Agent
 
