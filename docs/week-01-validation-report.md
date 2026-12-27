@@ -13,8 +13,8 @@
 | Endpoint | SOC-DC01 |
 | Operating System | Windows Server 2025 |
 | Project Phase | Week 1 |
-| Validation Date | [Enter date] |
-| Overall Status | Pending final verification |
+| Validation Date | December 27, 2026 |
+| Overall Status | Core telemetry observed; remaining investigation, regression and documentation checks pending |
 
 ## 2. Executive Summary
 
@@ -34,15 +34,15 @@ detection prototype.
 
 ## 3. Week 1 Milestones
 
-| Day | Milestone | Status |
+| Day | Milestone | Evidence-based status |
 |---|---|---|
-| 01 | Azure SIEM infrastructure | Pending verification |
-| 02 | Windows Security Auditing | Pending verification |
-| 03 | Sysmon endpoint monitoring | Pending verification |
-| 04 | Centralized telemetry ingestion | Pending verification |
-| 05 | KQL security analysis | Pending verification |
-| 06 | Authentication and brute force detection | Pending verification |
-| 07 | Technical validation and portfolio review | Pending verification |
+| 01 | Azure SIEM infrastructure | Built; confirm actual network associations |
+| 02 | Windows Security Auditing | 10/13 local event types observed |
+| 03 | Sysmon endpoint monitoring | 6/6 local event types observed |
+| 04 | Centralized telemetry ingestion | Windows and Sysmon observed; detailed regression pending |
+| 05 | KQL security analysis | 18 queries published; final investigation validation pending |
+| 06 | Authentication and brute force | 7/7 captured synthetic outcomes matched; live positive pending |
+| 07 | Technical validation | Historical coverage captured; final performance and report review pending |
 
 ## 4. Architecture
 
