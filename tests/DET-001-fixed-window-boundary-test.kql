@@ -1,0 +1,21 @@
+let Samples=datatable(TestCase:string, TimeGenerated:datetime)
+[
+ "Within one bin", datetime(2026-12-27T00:01:00Z),
+ "Within one bin", datetime(2026-12-27T00:01:20Z),
+ "Within one bin", datetime(2026-12-27T00:01:40Z),
+ "Within one bin", datetime(2026-12-27T00:02:00Z),
+ "Within one bin", datetime(2026-12-27T00:02:20Z),
+ "Across two bins", datetime(2026-12-27T00:04:00Z),
+ "Across two bins", datetime(2026-12-27T00:04:20Z),
+ "Across two bins", datetime(2026-12-27T00:04:40Z),
+ "Across two bins", datetime(2026-12-27T00:05:00Z),
+ "Across two bins", datetime(2026-12-27T00:05:20Z)
+];
+Samples
+| summarize Failures=count()
+    by TestCase, Bucket=bin(TimeGenerated,5m)
+| summarize TotalFailures=sum(Failures),
+    MaxFailuresInBin=max(Failures) by TestCase
+| extend ActualMatch=MaxFailuresInBin>=5
+| extend ExpectedMatch=TestCase=="Within one bin"
+| extend TestResult=iff(ActualMatch==ExpectedMatch,"PASS","FAIL")
