@@ -149,19 +149,19 @@ investigation and security monitoring.
 
 ### Process Creation Monitoring
 
-![Process Creation](screenshots/day-03/07-sysmon-event01-process-creation.png)
+![Process Creation](screenshots/day-03/07-sysmon-event01-process-creation.png.png)
 
 ### Network Connection Monitoring
 
-![Network Monitoring](screenshots/day-03/08-sysmon-event03-network-connection.png)
+![Network Monitoring](screenshots/day-03/08-sysmon-event03-network-connection.png.png)
 
 ### Suspicious PowerShell Analysis
 
-![PowerShell Analysis](screenshots/day-03/12-sysmon-suspicious-powershell.png)
+![PowerShell Analysis](screenshots/day-03/12-sysmon-suspicious-powershell.png.png)
 
 ### Automated Telemetry Validation
 
-![Sysmon Coverage](screenshots/day-03/13-sysmon-event-coverage.png)
+![Sysmon Coverage](screenshots/day-03/13-sysmon-event-coverage.png.png)
 
 ### Centralized Ingestion Status
 
@@ -194,6 +194,7 @@ investigation and security monitoring.
 - [Day 04 Screenshots](screenshots/day-04/)
 - [KQL Regression Testing](test-results/day04-kql-regression-testing.md)
 - [Ingestion Performance](test-results/day04-ingestion-performance.md)
+- [Day 3 Validation Report](test-results/day-03-sysmon-validation.md)
 
 ### Azure Monitor Agent
 
