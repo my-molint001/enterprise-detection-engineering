@@ -46,25 +46,28 @@ Agent connectivity is monitored using the Heartbeat table.
 
 ## 6. Validation Results
 
-| Validation Test | Result |
-|---|---|
-| Azure Monitor Agent deployment | Completed |
-| Security DCR association | Completed |
-| Sysmon DCR association | Completed |
-| Heartbeat ingestion | Completed |
-| Windows Security ingestion | Completed |
-| Sysmon ingestion | Completed |
-| Successful logon telemetry | Completed |
-| Failed logon telemetry | Completed |
-| Windows process creation | Completed |
-| Sysmon process creation | Completed |
-| Normal PowerShell test | Completed |
-| Hidden PowerShell test | Completed |
-| Sysmon network telemetry | Completed |
-| Sysmon file telemetry | Completed |
-| Sysmon DNS telemetry | Completed |
+| Validation test | Captured result | Evidence |
+|---|---|---|
+| AMA deployment | Extension folder shown; verify provisioning | [03](../screenshots/day-04/03-azure-monitor-agent-installed.png.png) |
+| Security DCR association | Creation/configuration captured; verify saved association | [05](../screenshots/day-04/05-security-dcr-resource-association.png) |
+| Sysmon DCR association | VM selected; verify saved association | [08](../screenshots/day-04/08-sysmon-dcr-resource-association.png) |
+| Heartbeat ingestion | 117 heartbeat rows; last seen 1 minute before capture | [14](../screenshots/day-04/14-heartbeat-validation.png) |
+| Windows Security ingestion | Event 4688 observed | [16](../screenshots/day-04/16-security-event-ingestion.png) |
+| Successful logon | Event 4624 observed | [18](../screenshots/day-04/18-successful-logon-validation.png) |
+| Failed logon | Failure rows visible; verify full Event ID filter | [19](../screenshots/day-04/19-failed-logon-validation.png) |
+| Windows process creation | Rows visible; command-line fields masked | [20](../screenshots/day-04/20-windows-process-validation.png) |
+| Sysmon ingestion | Event ID 3 observed | [21](../screenshots/day-04/21-sysmon-event-ingestion.png) |
+| Sysmon process creation | 835 Event ID 1 records | [22](../screenshots/day-04/22-sysmon-event-coverage.png) |
+| Sysmon process field extraction | Rows shown; parsed fields need visible evidence | [23](../screenshots/day-04/23-sysmon-process-field-extraction.png) |
+| Normal PowerShell test | Result evidence pending | [24](../screenshots/day-04/24-live-powershell-validation.png) |
+| Hidden PowerShell test | Result evidence pending | [24](../screenshots/day-04/24-live-powershell-validation.png) |
+| Sysmon file creation | Verify Day 4 Event 11 results | Pending |
+| Sysmon DNS query | Verify Day 4 Event 22 results | Pending |
+| Unified telemetry | Windows and Sysmon rows shown | [25](../screenshots/day-04/25-unified-security-telemetry.png) |
 
-Replace each Pending status with the actual verified result.
+These are historical captures, not a live health check.
+Controlled marker validation and exact query revision
+must be recorded separately.
 
 ## 7. Performance Measurements
 
