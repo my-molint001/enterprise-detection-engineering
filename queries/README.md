@@ -202,4 +202,30 @@ MITRE ATT&CK: T1110.003
 - [Investigation Report](../incident-reports/LAB-INV-009-password-spray-investigation.md)
 
 
+## Day 10 - Suspicious PowerShell Detection
+
+| Query | Purpose |
+|---|---|
+| [Query 21 - Sysmon Process Analysis](21-sysmon-process-analysis.kql) | Extract Sysmon process creation fields |
+| [Query 22 - PowerShell Activity Baseline](22-powershell-activity-baseline.kql) | Review normal PowerShell activity |
+| [PowerShell Process Investigation](day10-powershell-process-investigation.kql) | Investigate suspicious process execution |
+| [Parent-Child Process Correlation](day10-parent-child-process-correlation.kql) | Reconstruct process relationships |
+| [PowerShell Network Investigation](day10-powershell-network-investigation.kql) | Correlate process and network telemetry |
+| [Authentication Context](day10-powershell-authentication-context.kql) | Review related Windows authentication activity |
+
+### Detection Use Case
+
+DET-003 - Suspicious PowerShell Execution
+
+MITRE ATT&CK: T1059.001
+
+### Supporting Documentation
+
+- [DET-003 Detection](../detections/DET-003-suspicious-powershell.md)
+- [Synthetic Validation](../test-results/day10-det003-validation.md)
+- [Live Validation](../test-results/day10-det003-live-validation.md)
+- [Investigation Report](../incident-reports/LAB-INV-010-powershell-investigation.md)
+
+
+
 
