@@ -49,3 +49,24 @@ detections developed for Microsoft Sentinel.
 9. Detection tuning
 10. Continuous maintenance
 
+
+## Detection Inventory
+
+| ID | Detection | MITRE ATT&CK | Severity | Status |
+|---|---|---|---|---|
+| DET-001 | [Repeated Failed Windows Logons](DET-001-brute-force.md) | T1110.001 | Medium | Synthetic validation passed |
+| DET-002 | [Windows Password Spraying](DET-002-password-spray.md) | T1110.003 | Medium | Synthetic validation passed |
+| DET-003 | [Suspicious PowerShell Execution](DET-003-suspicious-powershell.md) | T1059.001 | Medium | Synthetic and live telemetry validation passed — deployment pending |
+| DET-004 | Privileged Group Membership Changes | T1098 | High | Planned |
+
+## DET-003 Technical Artifacts
+
+- [Detection KQL](DET-003-suspicious-powershell.kql)
+- [Detection Documentation](DET-003-suspicious-powershell.md)
+- [Synthetic Validation Query](../tests/DET-003-validation.kql)
+- [Synthetic Validation Results](../test-results/day10-det003-validation.md)
+- [Live Validation Query](../tests/DET-003-live-validation.kql)
+- [Live Validation Results](../test-results/day10-det003-live-validation.md)
+- [Investigation Report](../incident-reports/LAB-INV-010-powershell-investigation.md)
+
+
