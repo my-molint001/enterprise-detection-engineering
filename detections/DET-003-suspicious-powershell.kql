@@ -1,0 +1,83 @@
+// Detection ID: DET-003
+// Name: Suspicious PowerShell Execution
+// Author: Aziz Ahmed Kamara
+// Version: 1.0.0
+// MITRE ATT&CK: T1059.001
+// Tactic: Execution
+// Severity: Medium
+
+let LookbackPeriod = 5m;
+
+Event
+| where TimeGenerated > ago(LookbackPeriod)
+| where EventLog ==
+    "Microsoft-Windows-Sysmon/Operational"
+| where EventID == 1
+| extend
+    Image = extract(
+        @"(?m)^Image:[ \t]*([^\r\n]+)",
+        1, RenderedDescription),
+    CommandLine = extract(
+        @"(?m)^CommandLine:[ \t]*([^\r\n]+)",
+        1, RenderedDescription),
+    ParentImage = extract(
+        @"(?m)^ParentImage:[ \t]*([^\r\n]+)",
+        1, RenderedDescription),
+    User = extract(
+        @"(?m)^User:[ \t]*([^\r\n]+)",
+        1, RenderedDescription),
+    ProcessGuid = extract(
+        @"(?m)^ProcessGuid:[ \t]*([^\r\n]+)",
+        1, RenderedDescription),
+    ParentProcessGuid = extract(
+        @"(?m)^ParentProcessGuid:[ \t]*([^\r\n]+)",
+        1, RenderedDescription)
+| where Image endswith @"\powershell.exe"
+    or Image endswith @"\pwsh.exe"
+| extend NormalizedCommand = tolower(CommandLine)
+| extend
+    EncodedCommand = NormalizedCommand matches regex
+        @"(^|\s)-encodedcommand(\s|:|$)",
+    HiddenWindow = NormalizedCommand matches regex
+        @"(^|\s)-windowstyle\s+hidden(\s|$)",
+    PolicyBypass = NormalizedCommand matches regex
+        @"(^|\s)-executionpolicy\s+bypass(\s|$)"
+| where EncodedCommand
+    or HiddenWindow
+    or PolicyBypass
+| extend DetectionReason = strcat(
+    iff(EncodedCommand, "Encoded command; ", ""),
+    iff(HiddenWindow, "Hidden window; ", ""),
+    iff(PolicyBypass, "Execution policy bypass; ", "")
+)
+| extend
+    AccountName = iff(
+        User contains "\\",
+        tostring(split(User, "\\")[1]),
+        User),
+    AccountDomain = iff(
+        User contains "\\",
+        tostring(split(User, "\\")[0]),
+        "")
+| extend
+    DetectionID = "DET-003",
+    DetectionName = "Suspicious PowerShell Execution",
+    Severity = "Medium",
+    MITRETechnique = "T1059.001"
+| project
+    TimeGenerated,
+    DetectionID,
+    DetectionName,
+    Computer,
+    User,
+    AccountName,
+    AccountDomain,
+    Image,
+    CommandLine,
+    ParentImage,
+    ProcessGuid,
+    ParentProcessGuid,
+    DetectionReason,
+    Severity,
+    MITRETechnique
+| order by TimeGenerated desc
