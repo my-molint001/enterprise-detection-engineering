@@ -1,0 +1,46 @@
+Event
+| where TimeGenerated > ago(2h)
+| where Computer startswith "SOC-DC01"
+| where EventLog ==
+    "Microsoft-Windows-Sysmon/Operational"
+| where EventID == 1
+| extend
+    Image = extract(
+        @"(?m)^Image:[ \t]*([^\r\n]+)",
+        1, RenderedDescription),
+    CommandLine = extract(
+        @"(?m)^CommandLine:[ \t]*([^\r\n]+)",
+        1, RenderedDescription),
+    ParentImage = extract(
+        @"(?m)^ParentImage:[ \t]*([^\r\n]+)",
+        1, RenderedDescription),
+    ParentCommandLine = extract(
+        @"(?m)^ParentCommandLine:[ \t]*([^\r\n]+)",
+        1, RenderedDescription),
+    User = extract(
+        @"(?m)^User:[ \t]*([^\r\n]+)",
+        1, RenderedDescription),
+    ProcessGuid = extract(
+        @"(?m)^ProcessGuid:[ \t]*([^\r\n]+)",
+        1, RenderedDescription),
+    ParentProcessGuid = extract(
+        @"(?m)^ParentProcessGuid:[ \t]*([^\r\n]+)",
+        1, RenderedDescription),
+    Hashes = extract(
+        @"(?m)^Hashes:[ \t]*([^\r\n]+)",
+        1, RenderedDescription)
+| where Image endswith @"\powershell.exe"
+    or Image endswith @"\pwsh.exe"
+| where CommandLine contains "DET-003-Positive-Test"
+| project
+    TimeGenerated,
+    Computer,
+    User,
+    Image,
+    CommandLine,
+    ParentImage,
+    ParentCommandLine,
+    ProcessGuid,
+    ParentProcessGuid,
+    Hashes
+| order by TimeGenerated desc
