@@ -11,7 +11,7 @@ let DetectionThreshold = 5;
 let LookbackPeriod = 5m;
 
 SecurityEvent
-| where TimeGenerated > ago(LookbackPeriod)
+| where TimeGenerated >= 5m
 | where EventID == 4625
 | where isnotempty(TargetUserName)
 | summarize
@@ -27,7 +27,7 @@ SecurityEvent
     by Computer,
        TargetUserName,
        TargetDomainName
-| where FailedAttempts >= DetectionThreshold
+| where FailedAttempts >= 5
 | extend
     TimeGenerated = LastSeen,
     DetectionID = "DET-001",
