@@ -19,7 +19,7 @@ SecurityEvent
        TargetUserName,
        TargetDomainName,
        TimeWindow = bin(TimeGenerated, 5m)
-| where FailedAttempts >= DetectionThreshold
+| where FailedAttempts >= 5
 | project
     TimeWindow,
     Computer,
