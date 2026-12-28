@@ -1,0 +1,61 @@
+let DetectionThreshold = 5;
+
+let FailedLogons =
+    SecurityEvent
+    | where TimeGenerated > ago(24h)
+    | where EventID == 4625
+    | where isnotempty(TargetUserName)
+    | summarize
+        FailedAttempts = count(),
+        FirstFailure = min(TimeGenerated),
+        LastFailure = max(TimeGenerated),
+        FailureIPs = make_set_if(
+            IpAddress,
+            isnotempty(IpAddress)
+                and IpAddress != "-",
+            50
+        )
+        by Computer,
+           TargetUserName,
+           TargetDomainName,
+           TimeWindow = bin(TimeGenerated, 5m)
+    | where FailedAttempts >= DetectionThreshold;
+
+let SuccessfulLogons =
+    SecurityEvent
+    | where TimeGenerated > ago(24h)
+    | where EventID == 4624
+    | where isnotempty(TargetUserName)
+    | project
+        Computer,
+        TargetUserName,
+        TargetDomainName,
+        SuccessTime = TimeGenerated,
+        SuccessIP = IpAddress,
+        SuccessLogonType = LogonType;
+
+FailedLogons
+| join kind=inner SuccessfulLogons
+    on Computer,
+       TargetUserName,
+       TargetDomainName
+| where SuccessTime > LastFailure
+| where SuccessTime <= LastFailure + 15m
+| extend MinutesToSuccess = datetime_diff(
+    "minute",
+    SuccessTime,
+    LastFailure
+)
+| project
+    Computer,
+    TargetUserName,
+    TargetDomainName,
+    FailedAttempts,
+    FailureIPs,
+    FirstFailure,
+    LastFailure,
+    SuccessTime,
+    SuccessIP,
+    SuccessLogonType,
+    MinutesToSuccess
+| order by SuccessTime desc
