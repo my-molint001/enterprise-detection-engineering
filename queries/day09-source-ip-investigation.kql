@@ -1,0 +1,22 @@
+let InvestigationIP = "";
+
+SecurityEvent
+| where TimeGenerated > ago(7d)
+| where EventID in (4624, 4625)
+| where IpAddress == InvestigationIP
+| extend AuthenticationResult = iff(
+    EventID == 4624,
+    "Success",
+    "Failure"
+)
+| project
+    TimeGenerated,
+    Computer,
+    TargetUserName,
+    TargetDomainName,
+    IpAddress,
+    LogonType,
+    AuthenticationResult,
+    Status,
+    SubStatus
+| order by TimeGenerated asc
