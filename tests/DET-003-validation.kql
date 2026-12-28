@@ -1,0 +1,116 @@
+let ReferenceTime = now();
+let LookbackPeriod = 5m;
+
+let TestCases = datatable(
+    TestID:string,
+    Image:string,
+    CommandLine:string,
+    EventID:int,
+    AgeMinutes:int,
+    ExpectedDetection:bool
+)
+[
+    "TC-010-01",
+    @"C:\Windows\powershell.exe",
+    "powershell.exe -Command Get-Date",
+    1, 1, false,
+
+    "TC-010-02",
+    @"C:\Windows\powershell.exe",
+    "powershell.exe -WindowStyle Hidden",
+    1, 1, true,
+
+    "TC-010-03",
+    @"C:\Windows\powershell.exe",
+    "powershell.exe -EncodedCommand TEST_DATA",
+    1, 1, true,
+
+    "TC-010-04",
+    @"C:\Windows\powershell.exe",
+    "powershell.exe -ExecutionPolicy Bypass",
+    1, 1, true,
+
+    "TC-010-05",
+    @"C:\Windows\powershell.exe",
+    "powershell.exe -Command Get-Service",
+    1, 1, false,
+
+    "TC-010-06",
+    @"C:\Windows\notepad.exe",
+    "notepad.exe -WindowStyle Hidden",
+    1, 1, false,
+
+    "TC-010-07",
+    @"C:\Program Files\PowerShell\7\pwsh.exe",
+    "pwsh.exe -WindowStyle Hidden",
+    1, 1, true,
+
+    "TC-010-08",
+    @"C:\Windows\PowerShell.EXE",
+    "PowerShell.EXE -WINDOWSTYLE HIDDEN",
+    1, 1, true,
+
+    "TC-010-09",
+    @"C:\Windows\powershell.exe",
+    "powershell.exe -WindowStyle Hidden -EncodedCommand TEST_DATA",
+    1, 1, true,
+
+    "TC-010-10",
+    @"C:\Windows\powershell.exe",
+    "",
+    1, 1, false,
+
+    "TC-010-11",
+    @"C:\Windows\powershell.exe",
+    "powershell.exe -WindowStyle Hidden",
+    1, 20, false,
+
+    "TC-010-12",
+    @"C:\Windows\powershell.exe",
+    "powershell.exe -WindowStyle Hidden",
+    3, 1, false
+];
+
+let DetectionMatches =
+    TestCases
+    | extend TimeGenerated =
+        ReferenceTime - (AgeMinutes * 1m)
+    | where TimeGenerated >
+        ReferenceTime - LookbackPeriod
+    | where EventID == 1
+    | where Image endswith @"\powershell.exe"
+        or Image endswith @"\pwsh.exe"
+    | extend NormalizedCommand =
+        tolower(CommandLine)
+    | extend
+        EncodedCommand =
+            NormalizedCommand matches regex
+            @"(^|\s)-encodedcommand(\s|:|$)",
+        HiddenWindow =
+            NormalizedCommand matches regex
+            @"(^|\s)-windowstyle\s+hidden(\s|$)",
+        PolicyBypass =
+            NormalizedCommand matches regex
+            @"(^|\s)-executionpolicy\s+bypass(\s|$)"
+    | where EncodedCommand
+        or HiddenWindow
+        or PolicyBypass
+    | project TestID, MatchFound = true;
+
+TestCases
+| join kind=leftouter DetectionMatches on TestID
+| extend ActualDetection =
+    coalesce(MatchFound, false)
+| extend TestResult = iff(
+    ActualDetection == ExpectedDetection,
+    "PASS",
+    "FAIL"
+)
+| project
+    TestID,
+    Image,
+    CommandLine,
+    ExpectedDetection,
+    ActualDetection,
+    TestResult
+| order by TestID asc
