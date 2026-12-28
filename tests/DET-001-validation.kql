@@ -57,7 +57,7 @@ let DetectionResults =
            Computer,
            TargetUserName,
            TargetDomainName
-    | where FailedAttempts >= DetectionThreshold
+    | where FailedAttempts >= 5
     | summarize DetectionMatches = count()
         by TestID;
 
