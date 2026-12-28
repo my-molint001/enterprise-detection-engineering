@@ -180,4 +180,26 @@ during Day 4.
 - [Day 07 Technical Evidence](../screenshots/day-07/)
 
 
+## Day 09 - Password Spray Detection and Investigation
+
+| Query | Purpose |
+|---|---|
+| [Authentication Source IP Coverage](authentication-source-ip-coverage.kql) | Evaluate source address availability |
+| [Query 20 - Password Spray Hunting](20-password-spray-hunting.kql) | Identify historical multi-account authentication failure patterns |
+| [Source IP Investigation](day09-source-ip-investigation.kql) | Investigate authentication activity associated with a specific source |
+| [Password Spray Success Correlation](day09-password-spray-success-correlation.kql) | Identify successful authentication involving previously targeted accounts |
+
+### Detection Use Case
+
+DET-002 - Windows Password Spraying
+
+MITRE ATT&CK: T1110.003
+
+### Supporting Documentation
+
+- [DET-002 Detection](../detections/DET-002-password-spray.md)
+- [Validation Results](../test-results/day09-det002-validation.md)
+- [Investigation Report](../incident-reports/LAB-INV-009-password-spray-investigation.md)
+
+
 
