@@ -1,0 +1,34 @@
+Event
+| where TimeGenerated > ago(24h)
+| where EventLog ==
+    "Microsoft-Windows-Sysmon/Operational"
+| where EventID == 1
+| extend
+    Image = extract(
+        @"(?m)^Image:[ \t]*([^\r\n]+)",
+        1, RenderedDescription),
+    CommandLine = extract(
+        @"(?m)^CommandLine:[ \t]*([^\r\n]+)",
+        1, RenderedDescription),
+    ParentImage = extract(
+        @"(?m)^ParentImage:[ \t]*([^\r\n]+)",
+        1, RenderedDescription),
+    User = extract(
+        @"(?m)^User:[ \t]*([^\r\n]+)",
+        1, RenderedDescription),
+    ProcessGuid = extract(
+        @"(?m)^ProcessGuid:[ \t]*([^\r\n]+)",
+        1, RenderedDescription),
+    ParentProcessGuid = extract(
+        @"(?m)^ParentProcessGuid:[ \t]*([^\r\n]+)",
+        1, RenderedDescription)
+| project
+    TimeGenerated,
+    Computer,
+    User,
+    Image,
+    CommandLine,
+    ParentImage,
+    ProcessGuid,
+    ParentProcessGuid
+| order by TimeGenerated desc
