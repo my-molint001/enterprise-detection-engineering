@@ -1,0 +1,82 @@
+let DetectionThreshold = 5;
+let LookbackPeriod = 5m;
+let ReferenceTime = now();
+
+let TestCases = datatable(
+    TestID:string,
+    FailedCount:long,
+    SuccessCount:long,
+    AgeMinutes:long,
+    TargetUserName:string,
+    ComputerCount:long,
+    DomainCount:long,
+    ExpectedDetection:bool
+)
+[
+    "TC-008-01", 4, 0, 1, "testuser", 1, 1, false,
+    "TC-008-02", 5, 0, 1, "testuser", 1, 1, true,
+    "TC-008-03", 6, 0, 1, "testuser", 1, 1, true,
+    "TC-008-04", 2, 0, 1, "testuser", 1, 1, false,
+    "TC-008-05", 0, 6, 1, "testuser", 1, 1, false,
+    "TC-008-06", 5, 2, 1, "testuser", 1, 1, true,
+    "TC-008-07", 6, 0, 10, "testuser", 1, 1, false,
+    "TC-008-08", 6, 0, 1, "", 1, 1, false,
+    "TC-008-09", 6, 0, 1, "testuser", 2, 1, false,
+    "TC-008-10", 6, 0, 1, "testuser", 1, 2, false
+];
+
+let SyntheticEvents =
+    TestCases
+    | extend TotalEvents = FailedCount + SuccessCount
+    | extend EventSequence = range(1, TotalEvents, 1)
+    | mv-expand EventSequence to typeof(long)
+    | extend EventID = iff(
+        EventSequence <= FailedCount,
+        4625,
+        4624
+    )
+    | extend TimeGenerated =
+        ReferenceTime - (AgeMinutes * 1m)
+    | extend Computer = strcat(
+        "LAB-HOST-",
+        tostring(EventSequence % ComputerCount)
+    )
+    | extend TargetDomainName = strcat(
+        "LAB-DOMAIN-",
+        tostring(EventSequence % DomainCount)
+    );
+
+let DetectionResults =
+    SyntheticEvents
+    | where TimeGenerated >
+        ReferenceTime - LookbackPeriod
+    | where EventID == 4625
+    | where isnotempty(TargetUserName)
+    | summarize FailedAttempts = count()
+        by TestID,
+           Computer,
+           TargetUserName,
+           TargetDomainName
+    | where FailedAttempts >= DetectionThreshold
+    | summarize DetectionMatches = count()
+        by TestID;
+
+TestCases
+| join kind=leftouter DetectionResults on TestID
+| extend DetectionMatches =
+    coalesce(DetectionMatches, 0)
+| extend ActualDetection = DetectionMatches > 0
+| extend TestResult = iff(
+    ActualDetection == ExpectedDetection,
+    "PASS",
+    "FAIL"
+)
+| project
+    TestID,
+    FailedCount,
+    SuccessCount,
+    ExpectedDetection,
+    ActualDetection,
+    DetectionMatches,
+    TestResult
+| order by TestID asc
