@@ -1,1 +1,106 @@
+let AccountThreshold = 5;
+let LookbackPeriod = 15m;
+let ReferenceTime = now();
 
+let TestCases = datatable(
+    TestID:string,
+    FailedCount:long,
+    SuccessCount:long,
+    DistinctAccounts:long,
+    SourceAddress:string,
+    SourceCount:long,
+    AgeMinutes:long,
+    EmptyUsername:bool,
+    ExpectedDetection:bool
+)
+[
+    "TC-009-01", 6, 0, 6, "192.0.2.10", 1, 2, false, true,
+    "TC-009-02", 2, 0, 2, "192.0.2.10", 1, 2, false, false,
+    "TC-009-03", 10, 0, 1, "192.0.2.10", 1, 2, false, false,
+    "TC-009-04", 4, 0, 4, "192.0.2.10", 1, 2, false, false,
+    "TC-009-05", 5, 0, 5, "192.0.2.10", 1, 2, false, true,
+    "TC-009-06", 0, 6, 6, "192.0.2.10", 1, 2, false, false,
+    "TC-009-07", 6, 0, 6, "", 1, 2, false, false,
+    "TC-009-08", 6, 0, 6, "127.0.0.1", 1, 2, false, false,
+    "TC-009-09", 6, 0, 6, "192.0.2.10", 1, 30, false, false,
+    "TC-009-10", 6, 0, 6, "192.0.2.10", 2, 2, false, false,
+    "TC-009-11", 5, 2, 5, "192.0.2.10", 1, 2, false, true,
+    "TC-009-12", 6, 0, 6, "192.0.2.10", 1, 2, true, false
+];
+
+let SyntheticEvents =
+    TestCases
+    | extend TotalEvents = FailedCount + SuccessCount
+    | extend EventSequence = range(1, TotalEvents, 1)
+    | mv-expand EventSequence to typeof(long)
+    | extend EventID = iff(
+        EventSequence <= FailedCount,
+        4625,
+        4624
+    )
+    | extend TimeGenerated =
+        ReferenceTime - (AgeMinutes * 1m)
+    | extend TargetUserName = iff(
+        EmptyUsername,
+        "",
+        strcat(
+            "lab-user",
+            tostring(EventSequence % DistinctAccounts)
+        )
+    )
+    | extend TargetDomainName = "LAB"
+    | extend Computer = "SOC-DC01"
+    | extend IpAddress = iff(
+        SourceCount == 1,
+        SourceAddress,
+        strcat(
+            "192.0.2.",
+            tostring(10 + EventSequence % SourceCount)
+        )
+    );
+
+let DetectionResults =
+    SyntheticEvents
+    | where TimeGenerated >
+        ReferenceTime - LookbackPeriod
+    | where EventID == 4625
+    | where isnotempty(TargetUserName)
+    | extend SourceIP = trim(" ", tostring(IpAddress))
+    | where isnotempty(SourceIP)
+    | where SourceIP !in (
+        "-", "127.0.0.1", "::1",
+        "::ffff:127.0.0.1", "0.0.0.0", "::"
+    )
+    | extend TargetAccount = tolower(
+        strcat(TargetDomainName, "\\", TargetUserName)
+    )
+    | summarize
+        FailedAttempts = count(),
+        AccountList = make_set(TargetAccount, 100)
+        by TestID, SourceIP
+    | extend TargetedAccounts =
+        array_length(AccountList)
+    | where TargetedAccounts >= AccountThreshold
+    | summarize DetectionMatches = count()
+        by TestID;
+
+TestCases
+| join kind=leftouter DetectionResults on TestID
+| extend DetectionMatches =
+    coalesce(DetectionMatches, 0)
+| extend ActualDetection = DetectionMatches > 0
+| extend TestResult = iff(
+    ActualDetection == ExpectedDetection,
+    "PASS",
+    "FAIL"
+)
+| project
+    TestID,
+    FailedCount,
+    SuccessCount,
+    DistinctAccounts,
+    ExpectedDetection,
+    ActualDetection,
+    DetectionMatches,
+    TestResult
+| order by TestID asc
