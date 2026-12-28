@@ -14,7 +14,7 @@ The detection is therefore synthetically validated, while live positive detectio
 | Detection ID | DET-002 |
 | Environment | Authorized Azure SOC Laboratory |
 | SIEM | Microsoft Sentinel |
-| Investigation Date | [Actual date] |
+| Investigation Date | December 28,2026 |
 | Status | Pending |
 
 ## Executive Summary
