@@ -281,12 +281,6 @@ Next phase: KQL fundamentals and security analysis.
 
 ![PowerShell Investigation](screenshots/day-05/17-powershell-investigation.png)
 
-### Next Milestone
-
-Day 06 - Authentication Analysis and Brute Force
-Detection Prototype.
-
-
 ## Day 06 - Authentication Analysis and Brute Force Detection
 
 ### Technical Implementation
@@ -520,9 +514,61 @@ source IP address.
 
 ![Investigation Report](screenshots/day-09/17-day09-github-investigation-report.png)
 
+### Day 10 - DET-003 Suspicious PowerShell Execution
+
+Developed a Microsoft Sentinel endpoint detection
+for suspicious PowerShell command-line behavior
+using Sysmon process creation telemetry and KQL.
+
+#### Technical Implementation
+
+- Sysmon Event ID 1 analysis
+- PowerShell process identification
+- Command-line field extraction
+- Suspicious indicator matching
+- Case-normalized command-line analysis
+- MITRE ATT&CK T1059.001 mapping
+- Twelve synthetic validation scenarios
+- Controlled positive and negative endpoint tests
+- Parent-child process GUID correlation
+- Process-level network investigation
+- Windows authentication context analysis
+
+#### Detection Artifacts
+
+- [DET-003 Detection](detections/DET-003-suspicious-powershell.kql)
+- [Detection Documentation](detections/DET-003-suspicious-powershell.md)
+- [Synthetic Validation](test-results/day10-det003-validation.md)
+- [Live Validation](test-results/day10-det003-live-validation.md)
+- [Investigation Report](incident-reports/LAB-INV-010-powershell-investigation.md)
+
+#### Validation Metrics
+
+| Metric | Result |
+|---|---|
+| Synthetic Tests Designed | 12 |
+| Synthetic Tests Passed | Pending |
+| Live Tests Designed | 2 |
+| Live Tests Passed | Pending |
+| Detection Lookback | 5 minutes |
+| Scheduled Deployment | Planned Day 12 |
+
+#### Technical Evidence
+
+![Detection Rule](screenshots/day-10/07-day10-det003-detection-rule.png)
+
+![Synthetic Validation](screenshots/day-10/08-day10-det003-synthetic-validation.png)
+
+![Live Validation](screenshots/day-10/13-day10-det003-live-validation-results.png)
+
+![Process Correlation](screenshots/day-10/15-day10-parent-child-process-correlation.png)
+
+![Investigation Report](screenshots/day-10/18-day10-github-investigation-report.png)
+
 #### Next Milestone
 
-Day 10 - DET-003 Suspicious PowerShell Execution.
+Day 11 - DET-004 Privileged Group Membership Changes.
+
 
 
 
