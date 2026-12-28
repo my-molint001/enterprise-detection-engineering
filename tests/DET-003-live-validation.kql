@@ -1,0 +1,79 @@
+let ExpectedTests = datatable(
+    TestCase:string,
+    ExpectedDetection:bool
+)
+[
+    "Positive", true,
+    "Negative", false
+];
+
+let ObservedEvents =
+    Event
+    | where TimeGenerated > ago(2h)
+    | where Computer startswith "SOC-DC01"
+    | where EventLog ==
+        "Microsoft-Windows-Sysmon/Operational"
+    | where EventID == 1
+    | extend
+        Image = extract(
+            @"(?m)^Image:[ \t]*([^\r\n]+)",
+            1, RenderedDescription),
+        CommandLine = extract(
+            @"(?m)^CommandLine:[ \t]*([^\r\n]+)",
+            1, RenderedDescription)
+    | where Image endswith @"\powershell.exe"
+        or Image endswith @"\pwsh.exe"
+    | extend TestCase = case(
+        CommandLine contains "DET-003-Positive-Test",
+            "Positive",
+        CommandLine contains "DET-003-Negative-Test",
+            "Negative",
+        "Other"
+    )
+    | where TestCase != "Other"
+    | extend NormalizedCommand =
+        tolower(CommandLine)
+    | extend
+        EncodedCommand =
+            NormalizedCommand matches regex
+            @"(^|\s)-encodedcommand(\s|:|$)",
+        HiddenWindow =
+            NormalizedCommand matches regex
+            @"(^|\s)-windowstyle\s+hidden(\s|$)",
+        PolicyBypass =
+            NormalizedCommand matches regex
+            @"(^|\s)-executionpolicy\s+bypass(\s|$)"
+    | extend Detected =
+        EncodedCommand or HiddenWindow or PolicyBypass
+    | summarize
+        ObservedCount = count(),
+        DetectionCount = countif(Detected),
+        NonDetectionCount = countif(not(Detected)),
+        LastSeen = max(TimeGenerated)
+        by TestCase;
+
+ExpectedTests
+| join kind=leftouter ObservedEvents on TestCase
+| extend
+    ObservedCount = coalesce(ObservedCount, 0),
+    DetectionCount = coalesce(DetectionCount, 0),
+    NonDetectionCount = coalesce(NonDetectionCount, 0)
+| extend ActualDetection = DetectionCount > 0
+| extend TestResult = case(
+    ObservedCount == 0, "NO DATA",
+    ExpectedDetection and NonDetectionCount == 0,
+        "PASS",
+    not(ExpectedDetection) and DetectionCount == 0,
+        "PASS",
+    "FAIL"
+)
+| project
+    TestCase,
+    ExpectedDetection,
+    ActualDetection,
+    ObservedCount,
+    DetectionCount,
+    NonDetectionCount,
+    LastSeen,
+    TestResult
+| order by TestCase asc
