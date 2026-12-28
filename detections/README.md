@@ -12,6 +12,22 @@ detections developed for Microsoft Sentinel.
 | DET-003 | Suspicious PowerShell Execution | T1059.001 | Medium | Planned |
 | DET-004 | Privileged Group Membership Changes | T1098 | High | Planned |
 
+| ID | Detection | MITRE ATT&CK | Severity | Status |
+|---|---|---|---|---|
+| DET-001 | [Repeated Failed Windows Logons](DET-001-brute-force.md) | T1110.001 | Medium | Synthetic validation passed |
+| DET-002 | [Windows Password Spraying](DET-002-password-spray.md) | T1110.003 | Medium | Synthetic validation passed — deployment pending|
+| DET-003 | Suspicious PowerShell Execution | T1059.001 | Medium | Planned |
+| DET-004 | Privileged Group Membership Changes | T1098 | High | Planned |
+
+## DET-002 Technical Artifacts
+
+- [Detection KQL](DET-002-password-spray.kql)
+- [Detection Documentation](DET-002-password-spray.md)
+- [Validation Query](../tests/DET-002-validation.kql)
+- [Validation Results](../test-results/day09-det002-validation.md)
+- [Investigation Report](../incident-reports/LAB-INV-009-password-spray-investigation.md)
+- [Historical Hunting](../queries/20-password-spray-hunting.kql)
+
 ## DET-001 Technical Artifacts
 
 - [Detection KQL](DET-001-brute-force.kql)
