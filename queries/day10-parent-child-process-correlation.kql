@@ -1,0 +1,58 @@
+let Processes =
+    Event
+    | where TimeGenerated > ago(24h)
+    | where Computer startswith "SOC-DC01"
+    | where EventLog ==
+        "Microsoft-Windows-Sysmon/Operational"
+    | where EventID == 1
+    | extend
+        Image = extract(
+            @"(?m)^Image:[ \t]*([^\r\n]+)",
+            1, RenderedDescription),
+        CommandLine = extract(
+            @"(?m)^CommandLine:[ \t]*([^\r\n]+)",
+            1, RenderedDescription),
+        ProcessGuid = extract(
+            @"(?m)^ProcessGuid:[ \t]*([^\r\n]+)",
+            1, RenderedDescription),
+        ParentProcessGuid = extract(
+            @"(?m)^ParentProcessGuid:[ \t]*([^\r\n]+)",
+            1, RenderedDescription);
+
+let ChildProcesses =
+    Processes
+    | where Image endswith @"\powershell.exe"
+        or Image endswith @"\pwsh.exe"
+    | where CommandLine contains "DET-003-Positive-Test"
+    | where isnotempty(ParentProcessGuid)
+    | project
+        Computer,
+        ChildTime = TimeGenerated,
+        ChildImage = Image,
+        ChildCommandLine = CommandLine,
+        ChildProcessGuid = ProcessGuid,
+        ParentProcessGuid;
+
+let ParentProcesses =
+    Processes
+    | where isnotempty(ProcessGuid)
+    | project
+        Computer,
+        ParentProcessGuid = ProcessGuid,
+        ParentTime = TimeGenerated,
+        ParentImage = Image,
+        ParentCommandLine = CommandLine;
+
+ChildProcesses
+| join kind=leftouter ParentProcesses
+    on Computer, ParentProcessGuid
+| project
+    Computer,
+    ChildTime,
+    ChildImage,
+    ChildCommandLine,
+    ChildProcessGuid,
+    ParentProcessGuid,
+    ParentTime,
+    ParentImage,
+    ParentCommandLine
