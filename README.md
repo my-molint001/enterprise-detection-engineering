@@ -468,9 +468,62 @@ authentication attempts.
 
 ![Authentication Correlation](screenshots/day-08/10-day08-failed-then-successful-logons.png)
 
-### Next Milestone
+### Day 09 - DET-002 Password Spray Detection
 
-Day 09 - DET-002 Password Spray Detection.
+Developed a Microsoft Sentinel detection for
+failed authentication activity targeting
+multiple distinct accounts from a common
+source IP address.
+
+#### Technical Implementation
+
+- Windows Security Event ID 4625 analysis
+- Authentication source IP coverage assessment
+- Distinct target account aggregation
+- Account and domain normalization
+- Configurable detection threshold
+- Fifteen-minute detection lookback
+- MITRE ATT&CK T1110.003 mapping
+- Twelve synthetic validation scenarios
+- Historical password spray hunting
+- Successful authentication correlation
+- False-positive and detection limitation analysis
+
+#### Detection Artifacts
+
+- [DET-002 Detection Rule](detections/DET-002-password-spray.kql)
+- [Detection Documentation](detections/DET-002-password-spray.md)
+- [Validation Query](tests/DET-002-validation.kql)
+- [Validation Results](test-results/day09-det002-validation.md)
+- [Investigation Report](incident-reports/LAB-INV-009-password-spray-investigation.md)
+- [Historical Hunting Query](queries/20-password-spray-hunting.kql)
+
+#### Validation Metrics
+
+| Metric | Result |
+|---|---|
+| Account threshold | 5 |
+| Detection lookback | 15 minutes |
+| Synthetic tests designed | 12 |
+| Synthetic tests passed | Pending |
+| Source IP coverage | Pending |
+| Live telemetry validation | Pending |
+| Scheduled deployment | Planned Day 12 |
+
+#### Technical Evidence
+
+![DET-002 Detection](screenshots/day-09/06-day09-det002-detection-rule.png)
+
+![Synthetic Validation](screenshots/day-09/07-day09-det002-synthetic-validation.png)
+
+![Historical Hunting](screenshots/day-09/08-day09-historical-password-spray-hunting.png)
+
+![Investigation Report](screenshots/day-09/17-day09-github-investigation-report.png)
+
+#### Next Milestone
+
+Day 10 - DET-003 Suspicious PowerShell Execution.
+
 
 
 
