@@ -133,6 +133,8 @@ during Day 4.
 - [KQL Fundamentals](../docs/kql-fundamentals.md)
 - [Investigation Report](../incident-reports/LAB-INV-005-powershell-investigation.md)
 - [Screenshot Evidence](../screenshots/day-05/)
+- [Validation Report](docs/week-01-validation-report.md)
+- [SIEM Performance Scorecard](test-results/week01-performance-scorecard.md)
 
 
 ## Day 06 - Authentication Analysis
