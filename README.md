@@ -67,7 +67,7 @@ investigation and security monitoring.
 
 | Detection ID | Detection Name | MITRE ATT&CK | Status |
 |---|---|---|---|
-| DET-001 | Brute Force Authentication | T1110.001 | Planned |
+| DET-001 | Brute Force Authentication | T1110.001 | Prototype; 7/7 captured synthetic outcomes matched |
 | DET-002 | Password Spraying | T1110.003 | Planned |
 | DET-003 | Suspicious PowerShell | T1059.001 | Planned |
 | DET-004 | Privileged Group Changes | T1098 | Planned |
@@ -322,6 +322,12 @@ Detection Prototype.
 - [Event-Level Tests](tests/DET-001-event-level-test.kql)
 - [Validation Report](test-results/day06-detection-validation.md)
 
+- [Week 1 Validation Report](docs/week-01-validation-report.md)
+- [Telemetry Coverage Assessment](test-results/week01-telemetry-coverage.md)
+- [Performance Scorecard](test-results/week01-performance-scorecard.md)
+- [DET-001 Regression Tests](test-results/day07-det001-regression-test.md)
+- [Day 7 Technical Evidence](screenshots/day-07/)
+
 ### Authentication Analysis
 
 ![Failed Logons](screenshots/day-06/01-failed-logons-by-account.png)
@@ -349,13 +355,13 @@ Day 07 - Week 1 Telemetry Validation and Portfolio Review.
 
 ### Project Milestones
 
-- [ ] Day 01 - Azure SIEM Infrastructure
-- [ ] Day 02 - Windows Security Auditing
-- [ ] Day 03 - Sysmon Endpoint Monitoring
-- [ ] Day 04 - Centralized Security Telemetry
-- [ ] Day 05 - KQL Security Analysis
-- [ ] Day 06 - Authentication and Brute Force Detection
-- [ ] Day 07 - Technical Validation and Portfolio Review
+- [x] Day 01 - Azure SIEM Infrastructure
+- [x] Day 02 - Windows Security Auditing
+- [x] Day 03 - Sysmon Endpoint Monitoring
+- [x] Day 04 - Centralized Security Telemetry
+- [x] Day 05 - KQL Security Analysis
+- [x] Day 06 - Authentication and Brute Force Detection
+- [x] Day 07 - Technical Validation and Portfolio Review
 
 ### Technical Capabilities
 
@@ -375,13 +381,13 @@ Day 07 - Week 1 Telemetry Validation and Portfolio Review.
 
 | Metric | Result |
 |---|---|
-| Windows Security Event coverage | Pending |
-| Sysmon Event coverage | Pending |
-| Security events collected in 24 hours | Pending |
-| Average ingestion delay | Pending |
-| P95 ingestion delay | Pending |
-| DET-001 synthetic tests passed | Pending |
-| Scheduled analytics rules deployed | Pending Week 2 |
+| Windows Security coverage | 7 target event types observed in historical workspace capture |
+| Sysmon coverage | 4/4 primary target types observed in historical workspace capture |
+| Security events collected in 24 hours | See labeled performance scorecard |
+| Average ingestion delay | See labeled performance scorecard |
+| P95 ingestion delay | See labeled performance scorecard |
+| DET-001 synthetic tests | 7/7 captured outcomes matched |
+| Scheduled analytics rules | Week 2; not yet validated |
 
 ### Technical Documentation
 
