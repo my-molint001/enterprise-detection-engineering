@@ -1,1 +1,22 @@
-
+SecurityEvent
+| where TimeGenerated > ago(7d)
+| where EventID == 4625
+| extend SourceIP = trim(" ", tostring(IpAddress))
+| extend SourceCategory = case(
+    isempty(SourceIP) or SourceIP == "-",
+        "Missing source IP",
+    SourceIP in ("127.0.0.1", "::1", "::ffff:127.0.0.1"),
+        "Loopback source",
+    SourceIP in ("0.0.0.0", "::"),
+        "Unspecified source",
+    "Candidate network source"
+)
+| summarize EventCount = count() by SourceCategory
+| as Coverage
+| extend TotalEvents = toscalar(
+    Coverage | summarize sum(EventCount)
+)
+| extend Percentage = round(
+    100.0 * EventCount / TotalEvents, 2
+)
+| order by EventCount desc
