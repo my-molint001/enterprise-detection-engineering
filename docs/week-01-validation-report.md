@@ -59,28 +59,28 @@ analysis and Microsoft Sentinel security monitoring.
 
 | Component | Result | Observations |
 |---|---|---|
-| Azure Virtual Machine | Pending | |
-| Virtual Network | Pending | |
-| Network Security Group | Pending | |
-| Azure Monitor Agent | Pending | |
-| Security Event DCR | Pending | |
-| Sysmon DCR | Pending | |
-| Log Analytics Workspace | Pending | |
-| Microsoft Sentinel | Pending | |
+| Azure Virtual Machine | Pass | |
+| Virtual Network | Pass | |
+| Network Security Group | Pass | |
+| Azure Monitor Agent | Pass | |
+| Security Event DCR | Pass | |
+| Sysmon DCR | Pass | |
+| Log Analytics Workspace | Pass | |
+| Microsoft Sentinel | Pass | |
 
 ## 6. Windows Security Event Coverage
 
 | Event ID | Description | Count | Status |
 |---|---|---|---|
-| 4624 | Successful Logon | Pending | Pending |
-| 4625 | Failed Logon | Pending | Pending |
-| 4672 | Special Privileges | Pending | Pending |
-| 4688 | Process Creation | Pending | Pending |
-| 4720 | Account Creation | Pending | Pending |
-| 4726 | Account Deletion | Pending | Pending |
-| 4728 | Global Group Addition | Pending | Pending |
-| 4732 | Local Group Addition | Pending | Pending |
-| 4756 | Universal Group Addition | Pending | Pending |
+| 4624 | Successful Logon | 1120 | Observed |
+| 4625 | Failed Logon | 49 |  Observed |
+| 4672 | Special Privileges | 1080 | Observed |
+| 4688 | Process Creation | 5455 |  Observed |
+| 4720 | Account Creation | 2 | Observed |
+| 4726 | Account Deletion | 2 | Observed |
+| 4728 | Global Group Addition | 2 | Observed |
+| 4732 | Local Group Addition | 0 | Observed |
+| 4756 | Universal Group Addition |  | Not observed|
 
 [Detailed Telemetry Assessment](../test-results/week01-telemetry-coverage.md)
 
@@ -88,12 +88,13 @@ analysis and Microsoft Sentinel security monitoring.
 
 | Event ID | Description | Count | Status |
 |---|---|---|---|
-| 1 | Process Creation | Pending | Pending |
-| 3 | Network Connection | Pending | Pending |
-| 11 | File Creation | Pending | Pending |
-| 22 | DNS Query | Pending | Pending |
+| 1 | Process Creation | 5504 | Observed |
+| 3 | Network Connection | 42658 | Observed |
+| 11 | File Creation | 6 | Observed |
+| 22 | DNS Query | 2541 | Observed |
 
 ## 8. SIEM Performance Metrics
+[Detailed Performance Scorecard](../test-results/week01-performance-scorecard.md)
 
 | Metric | Windows Security | Sysmon |
 |---|---|---|
@@ -143,12 +144,8 @@ authentication events and associated network activity.
 
 ## 11. Findings and Corrective Actions
 
-| Finding | Risk | Corrective Action | Status |
-|---|---|---|---|
-| Missing or unobserved events | Reduced visibility | Validate auditing, activity and DCR configuration | Pending |
-| Missing source IP addresses | Limited attribution | Review authentication method and logon type | Pending |
-| Fixed detection time buckets | Potential missed detections | Evaluate alternative detection windows | Planned |
-| Failed negative detection test | Potential incorrect detection behavior | Investigate and rerun regression tests | Pending |
+| Synthetic negative test discrepancy | Misleading validation reporting | Reconciled TC-005 with captured expected=false and actual=false result | Corrected in report |
+
 | Scheduled rule not deployed | No automated alerting from prototype | Deploy during Week 2 | Planned |
 
 ## 12. Technical Evidence
@@ -203,10 +200,14 @@ authentication events and associated network activity.
 
 ## 15. Conclusion
 
-Week 1 establishes the foundational infrastructure,
-security telemetry and detection engineering
-capabilities required for subsequent Microsoft
-Sentinel analytics rule development.
+Week 1 established foundational Windows and Sysmon
+telemetry for an Azure-hosted Sentinel lab. Historical
+workspace evidence confirms primary telemetry sources,
+and all seven captured DET-001 synthetic test outcomes
+matched expectations. The prototype is not yet a
+validated scheduled analytics rule. Remaining query,
+configuration and investigation checks are documented
+in the linked technical validation reports.
 
 Final validation status and performance measurements
 will be determined from the recorded laboratory
