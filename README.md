@@ -420,6 +420,60 @@ Microsoft Sentinel Analytics Rules and Security
 Incident Investigation.
 
 
+## Week 02 - Detection Engineering
+
+### Day 08 - DET-001 Brute Force Detection
+
+Developed a configurable Microsoft Sentinel
+detection for repeated failed Windows
+authentication attempts.
+
+### Technical Implementation
+
+- Windows Security Event ID 4625 analysis
+- Configurable authentication failure threshold
+- Five-minute detection lookback
+- Account, domain and computer grouping
+- Source IP evidence collection
+- MITRE ATT&CK T1110.001 mapping
+- Positive, negative and boundary testing
+- Failed-to-successful authentication correlation
+- False-positive and detection limitation analysis
+
+### Detection Artifacts
+
+- [DET-001 Detection Rule](detections/DET-001-brute-force.kql)
+- [Detection Documentation](detections/DET-001-brute-force.md)
+- [Automated Validation Query](tests/DET-001-validation.kql)
+- [Validation Results](test-results/day08-det001-validation.md)
+- [Investigation Report](incident-reports/LAB-INV-008-brute-force-investigation.md)
+- [Authentication Correlation Query](queries/19-failed-then-successful-logons.kql)
+
+### Validation Metrics
+
+| Metric | Result |
+|---|---|
+| Detection threshold | 5 |
+| Lookback | 5 minutes |
+| Synthetic tests designed | 10 |
+| Synthetic tests passed | Pending |
+| Live telemetry verification | Pending |
+| Scheduled analytics deployment | Planned Day 12 |
+
+### Detection Evidence
+
+![DET-001 Detection](screenshots/day-08/05-day08-det001-detection-rule.png)
+
+![Detection Validation](screenshots/day-08/06-day08-det001-synthetic-validation.png)
+
+![Authentication Correlation](screenshots/day-08/10-day08-failed-then-successful-logons.png)
+
+### Next Milestone
+
+Day 09 - DET-002 Password Spray Detection.
+
+
+
 
 
 
