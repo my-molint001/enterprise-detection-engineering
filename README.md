@@ -68,8 +68,8 @@ investigation and security monitoring.
 | Detection ID | Detection Name | MITRE ATT&CK | Status |
 |---|---|---|---|
 | DET-001 | Brute Force Authentication | T1110.001 | Prototype; 7/7 captured synthetic outcomes matched |
-| DET-002 | Password Spraying | T1110.003 | Planned |
-| DET-003 | Suspicious PowerShell | T1059.001 | Planned |
+| DET-002 | Password Spraying | T1110.003 |  Detection published; synthetic validation documented; deployment pending |
+| DET-003 | Suspicious PowerShell | T1059.001 | 12/12 synthetic outcomes matched; local tests observed; cloud validation pending|
 | DET-004 | Privileged Group Changes | T1098 | Planned |
 
 ## Project Progress
