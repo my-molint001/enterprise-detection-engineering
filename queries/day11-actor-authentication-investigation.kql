@@ -1,0 +1,40 @@
+let ActorChanges =
+    SecurityEvent
+    | where TimeGenerated > ago(2h)
+    | where EventID in (4728, 4732, 4756)
+    | where TargetUserName =~ "DET004-Lab-Users"
+    | where isnotempty(SubjectUserSid)
+    | project
+        Computer,
+        ActorSID = tostring(SubjectUserSid),
+        ActorName = SubjectUserName,
+        ChangeTime = TimeGenerated,
+        GroupName = TargetUserName;
+
+let SuccessfulLogons =
+    SecurityEvent
+    | where TimeGenerated > ago(24h)
+    | where EventID == 4624
+    | where isnotempty(TargetUserSid)
+    | project
+        Computer,
+        ActorSID = tostring(TargetUserSid),
+        LogonTime = TimeGenerated,
+        LogonType,
+        IpAddress;
+
+ActorChanges
+| join kind=inner SuccessfulLogons
+    on Computer, ActorSID
+| where LogonTime <= ChangeTime
+| where LogonTime >= ChangeTime - 24h
+| project
+    ChangeTime,
+    Computer,
+    ActorName,
+    ActorSID,
+    GroupName,
+    LogonTime,
+    LogonType,
+    IpAddress
+| order by LogonTime desc
