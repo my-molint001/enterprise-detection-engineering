@@ -1,0 +1,130 @@
+let ReferenceTime = now();
+let LookbackPeriod = 5m;
+
+let TestCases = datatable(
+    TestID:string,
+    Scenario:string,
+    EventID:int,
+    TargetUserName:string,
+    TargetSid:string,
+    AgeMinutes:int,
+    ExpectedDetection:bool
+)
+[
+    "TC-011-01",
+    "Administrators addition",
+    4732,
+    "Administrators",
+    "S-1-5-32-544",
+    1, true,
+
+    "TC-011-02",
+    "Domain Admins addition",
+    4728,
+    "Domain Admins",
+    "S-1-5-21-100-200-300-512",
+    1, true,
+
+    "TC-011-03",
+    "Enterprise Admins addition",
+    4756,
+    "Enterprise Admins",
+    "S-1-5-21-100-200-300-519",
+    1, true,
+
+    "TC-011-04",
+    "Schema Admins addition",
+    4756,
+    "Schema Admins",
+    "S-1-5-21-100-200-300-518",
+    1, true,
+
+    "TC-011-05",
+    "Built-in Users addition",
+    4732,
+    "Users",
+    "S-1-5-32-545",
+    1, false,
+
+    "TC-011-06",
+    "Domain Users addition",
+    4728,
+    "Domain Users",
+    "S-1-5-21-100-200-300-513",
+    1, false,
+
+    "TC-011-07",
+    "Administrators removal",
+    4733,
+    "Administrators",
+    "S-1-5-32-544",
+    1, false,
+
+    "TC-011-08",
+    "Missing SID",
+    4732,
+    "Administrators",
+    "",
+    1, false,
+
+    "TC-011-09",
+    "Outside lookback",
+    4732,
+    "Administrators",
+    "S-1-5-32-544",
+    20, false,
+
+    "TC-011-10",
+    "Exact lookback boundary",
+    4732,
+    "Administrators",
+    "S-1-5-32-544",
+    5, false,
+
+    "TC-011-11",
+    "Renamed Administrators group",
+    4732,
+    "CustomAdminGroupName",
+    "S-1-5-32-544",
+    1, true,
+
+    "TC-011-12",
+    "Invalid SID suffix",
+    4728,
+    "TestGroup",
+    "INVALID-SID-512",
+    1, false
+];
+
+let DetectionMatches =
+    TestCases
+    | extend TimeGenerated =
+        ReferenceTime - (AgeMinutes * 1m)
+    | where TimeGenerated >
+        ReferenceTime - LookbackPeriod
+    | where EventID in (4728, 4732, 4756)
+    | extend GroupSID = tostring(TargetSid)
+    | where GroupSID == "S-1-5-32-544"
+        or GroupSID matches regex
+            @"^S-1-5-21-\d+-\d+-\d+-(512|518|519)$"
+    | project TestID, MatchFound = true;
+
+TestCases
+| join kind=leftouter DetectionMatches on TestID
+| extend ActualDetection =
+    coalesce(MatchFound, false)
+| extend TestResult = iff(
+    ActualDetection == ExpectedDetection,
+    "PASS",
+    "FAIL"
+)
+| project
+    TestID,
+    Scenario,
+    EventID,
+    TargetUserName,
+    TargetSid,
+    ExpectedDetection,
+    ActualDetection,
+    TestResult
+| order by TestID asc
