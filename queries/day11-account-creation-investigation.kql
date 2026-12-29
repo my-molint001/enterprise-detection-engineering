@@ -1,0 +1,14 @@
+SecurityEvent
+| where TimeGenerated > ago(24h)
+| where EventID == 4720
+| where TargetUserName =~ "day11-testuser"
+| project
+    TimeGenerated,
+    Computer,
+    SubjectUserName,
+    SubjectDomainName,
+    TargetUserName,
+    TargetDomainName,
+    TargetSid,
+    Activity
+| order by TimeGenerated desc
