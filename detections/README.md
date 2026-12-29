@@ -70,3 +70,24 @@ detections developed for Microsoft Sentinel.
 - [Investigation Report](../incident-reports/LAB-INV-010-powershell-investigation.md)
 
 
+## Detection Inventory
+
+| ID | Detection | MITRE ATT&CK | Severity | Status |
+|---|---|---|---|---|
+| DET-001 | [Repeated Failed Windows Logons](DET-001-brute-force.md) | T1110.001 | Medium | Synthetic validation passed |
+| DET-002 | [Windows Password Spraying](DET-002-password-spray.md) | T1110.003 | Medium | Synthetic validation passed |
+| DET-003 | [Suspicious PowerShell Execution](DET-003-suspicious-powershell.md) | T1059.001 | Medium | Synthetic validation passed |
+| DET-004 | [Privileged Group Membership Changes](DET-004-privileged-group-changes.md) | T1098.007 | High |Synthetic positive and negative tests passed; live negative validation passed; scheduled deployment pending.
+
+## DET-004 Technical Artifacts
+
+- [Detection KQL](DET-004-privileged-group-changes.kql)
+- [Detection Documentation](DET-004-privileged-group-changes.md)
+- [Synthetic Validation Query](../tests/DET-004-validation.kql)
+- [Synthetic Validation Results](../test-results/day11-det004-validation.md)
+- [Live Validation Query](../tests/DET-004-live-validation.kql)
+- [Live Validation Results](../test-results/day11-det004-live-validation.md)
+- [Investigation Report](../incident-reports/LAB-INV-011-privileged-group-investigation.md)
+
+
+
