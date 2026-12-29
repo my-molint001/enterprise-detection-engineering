@@ -100,23 +100,31 @@ establish malicious intent.
 
 ## 9. Classification
 
-**Classification: Benign Positive — Authorized Laboratory Testing**
+**Authorized Laboratory Testing — Cloud detection pending.**
 
-The observed PowerShell execution matched the DET-003 detection criteria because its command line contained the hidden-window indicator. Investigation confirmed that the activity originated from an authorized laboratory validation exercise using the DET-003-Positive-Test marker.
-The detection correctly identified the configured suspicious behavior. The activity was classified as benign positive because its execution was intentional and authorized, rather than evidence of a confirmed malicious compromise.
+The local Sysmon positive test contained the hidden-window
+PowerShell indicator and the DET-003-Positive-Test marker.
+This was an authorized laboratory exercise, not evidence
+of confirmed malicious activity. The captured Sentinel
+validation returned NO DATA for both cases. A successful
+cloud detection match has not yet been established.
 
 ## 10. Response
 
-The PowerShell process creation event was reviewed in Microsoft Sentinel, including the executable image, command-line arguments, executing account and parent process information. The observed activity was correlated with the authorized laboratory test marker.
-Process GUID-based network correlation and Windows authentication context were reviewed to assess related activity. Relevant evidence was documented and preserved in the investigation report and GitHub portfolio.
-No containment action was taken against the authorized test process or executing account. The investigation was documented as controlled detection validation, with scheduled analytics deployment and end-to-end alert validation planned for the subsequent project phase.
+Local Sysmon process creation evidence was preserved.
+The original cloud validation query was reviewed and
+returned no observed test events. No containment action
+is documented. The next action is to correlate the exact
+child ProcessGuids in LAW-SOC, verify parsed fields and
+retest the detection logic. Network and authentication
+correlation remain pending unless separately verified.
 
 ## 11. Conclusion
 
-The DET-003 detection was evaluated using synthetic process records and controlled live PowerShell activity. The investigation demonstrated how Sysmon process creation telemetry can support command-line analysis, parent-child process investigation and contextual security analysis in Microsoft Sentinel.
-Synthetic validation results: 12/12.
-Live endpoint validation results: 2/2.
-The authorized positive test was classified according to the observed evidence. Scheduled analytics deployment, alert generation and incident creation remain separate validation milestones.
+Synthetic validation: 12/12 expected outcomes matched.
+Local controlled endpoint events: 2/2 observed.
+Cloud validation: NO DATA for both captured tests.
+Scheduled alert and incident generation: Pending.
 
 ## 12. Recommendations
 
