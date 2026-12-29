@@ -86,10 +86,10 @@ https://attack.mitre.org/techniques/T1059/001/
 | Metric | Actual Result |
 |---|---|
 | Synthetic Tests Designed | 12 |
-| Synthetic Tests Passed | Pending |
-| Synthetic Pass Rate | Pending |
-| Live Positive Test | Pending |
-| Live Negative Test | Pending |
+| Synthetic Tests Passed | 12/12 |
+| Synthetic Pass Rate | 100% of captured fixtures |
+| Live Positive Test | 	Local observed; cloud NO DATA |
+| Live Negative Test | Local observed; cloud NO DATA |
 | Scheduled Analytics Deployment | Pending |
 | Alert Generation | Pending |
 | Incident Generation | Pending |
