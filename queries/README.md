@@ -227,5 +227,33 @@ MITRE ATT&CK: T1059.001
 - [Investigation Report](../incident-reports/LAB-INV-010-powershell-investigation.md)
 
 
+## Day 11 - Privileged Group Membership Detection
+
+| Query | Purpose |
+|---|---|
+| [Query 23 - Group Membership Changes](23-security-group-membership-changes.kql) | Review security group additions |
+| [Query 24 - Privileged Group Additions](24-privileged-group-additions.kql) | Identify selected privileged group changes |
+| [Query 25 - Membership Activity Summary](25-group-membership-activity-summary.kql) | Summarize account management activity |
+| [Group Investigation](day11-group-membership-investigation.kql) | Identify actor, group and affected account |
+| [Account Creation Investigation](day11-account-creation-investigation.kql) | Review recently created accounts |
+| [Account Group Correlation](day11-account-group-correlation.kql) | Correlate account creation and group additions |
+| [Actor Authentication Investigation](day11-actor-authentication-investigation.kql) | Review actor authentication context |
+| [Privileged Logon Context](day11-privileged-logon-context.kql) | Review privileged logon events |
+| [Cleanup Validation](day11-test-account-cleanup-validation.kql) | Verify test resource cleanup |
+
+### Detection Use Case
+
+DET-004 - Privileged Group Membership Changes
+
+MITRE ATT&CK: T1098.007
+
+### Supporting Documentation
+
+- [Detection Rule](../detections/DET-004-privileged-group-changes.md)
+- [Synthetic Validation](../test-results/day11-det004-validation.md)
+- [Live Validation](../test-results/day11-det004-live-validation.md)
+- [Investigation Report](../incident-reports/LAB-INV-011-privileged-group-investigation.md)
+
+
 
 
