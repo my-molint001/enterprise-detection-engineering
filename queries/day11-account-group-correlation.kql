@@ -1,0 +1,49 @@
+let CreatedAccounts =
+    SecurityEvent
+    | where TimeGenerated > ago(24h)
+    | where EventID == 4720
+    | where TargetUserName =~ "day11-testuser"
+    | where isnotempty(TargetSid)
+    | project
+        AccountSID = tostring(TargetSid),
+        AccountName = TargetUserName,
+        AccountCreatedAt = TimeGenerated,
+        CreationComputer = Computer,
+        CreatedBy = SubjectUserName;
+
+let GroupAdditions =
+    SecurityEvent
+    | where TimeGenerated > ago(24h)
+    | where EventID in (4728, 4732, 4756)
+    | where TargetUserName =~ "DET004-Lab-Users"
+    | where isnotempty(MemberSid)
+    | project
+        AccountSID = tostring(MemberSid),
+        GroupAddedAt = TimeGenerated,
+        GroupComputer = Computer,
+        GroupName = TargetUserName,
+        GroupSID = TargetSid,
+        AddedBy = SubjectUserName;
+
+CreatedAccounts
+| join kind=inner GroupAdditions on AccountSID
+| where GroupAddedAt >= AccountCreatedAt
+| where GroupAddedAt <= AccountCreatedAt + 1h
+| extend MinutesBetweenEvents = datetime_diff(
+    "minute",
+    GroupAddedAt,
+    AccountCreatedAt
+)
+| project
+    AccountName,
+    AccountSID,
+    AccountCreatedAt,
+    CreatedBy,
+    CreationComputer,
+    GroupAddedAt,
+    AddedBy,
+    GroupComputer,
+    GroupName,
+    GroupSID,
+    MinutesBetweenEvents
+| order by GroupAddedAt desc
