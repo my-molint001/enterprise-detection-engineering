@@ -1,0 +1,15 @@
+SecurityEvent
+| where TimeGenerated > ago(2h)
+| where EventID in (4726, 4729, 4733, 4757)
+| where TargetUserName =~ "day11-testuser"
+    or TargetUserName =~ "DET004-Lab-Users"
+| project
+    TimeGenerated,
+    Computer,
+    EventID,
+    SubjectUserName,
+    TargetUserName,
+    TargetSid,
+    MemberSid,
+    Activity
+| order by TimeGenerated desc
