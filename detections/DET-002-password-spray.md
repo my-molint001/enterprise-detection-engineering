@@ -1,4 +1,3 @@
-
 # DET-002 - Windows Password Spraying
 
 ## 1. Detection Metadata
@@ -99,9 +98,8 @@ event-level validation scenarios.
 ### Validation Status
 
 - Synthetic tests designed: 12
-- Synthetic tests passed: Pending
-- Live telemetry verification: Pending
-- Source IP coverage: Pending measurement
+- Synthetic tests passed: 12/12 as documented in the validation report
+- Live positive detection: Pending verification
 - Scheduled analytics deployment: Pending
 - Alert generation validation: Pending
 - Incident generation validation: Pending
