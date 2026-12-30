@@ -39,7 +39,6 @@ Configure Windows security auditing to establish the endpoint telemetry required
 ## 4. Process Command-Line Auditing
 
 Process creation auditing is configured to include command-line arguments in Windows Security Event ID 4688.
-
 This provides additional visibility into process execution and supports future endpoint detection engineering.
 
 ## 5. Implementation Scripts
@@ -50,7 +49,6 @@ This provides additional visibility into process execution and supports future e
 ## 6. Validation Methodology
 
 Controlled laboratory activities are used to validate successful authentication, failed authentication, process execution, account creation and nonprivileged group membership changes.
-
 No unauthorized systems or production accounts are used.
 
 ## 7. Validation Results
@@ -67,8 +65,9 @@ No unauthorized systems or production accounts are used.
 | 4719 | Audit policy change | Observed |
 | 4728 | Global group addition | Observed |
 | 4740 | Account lockout | Not observed |
-| 4756 | Security log cleared | Not observed |
-| 4732 | Local group addition | Not observed |
+| 4756 | Universal group addition | Not observed |
+| 4732 | Local group addition | Observed |
+| 1102 | Security log cleared | Not observed |
 
 ## 8. Detection Engineering Relevance
 
