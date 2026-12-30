@@ -201,7 +201,7 @@ investigation and security monitoring.
 
 ### Azure Monitor Agent
 
-![Azure Monitor Agent](screenshots/day-04/03-azure-monitor-agent-installed.png)
+![Azure Monitor Agent](screenshots/day-04/03-azure-monitor-agent-installed.png.png)
 
 ### Data Collection Rules
 
