@@ -14,4 +14,4 @@
 - [12 sysmon suspicious powershell](12-sysmon-suspicious-powershell.png.png)
 - [13 sysmon event coverage](13-sysmon-event-coverage.png.png)
 - [14 sysmon csv validation report](14-sysmon-csv-validation-report.png.png)
-- [Corrected event coverage](15-sysmon-corrected-event-coverage.png)
+- [15 Corrected event coverage](15-sysmon-corrected-event-coverage.png.png)
