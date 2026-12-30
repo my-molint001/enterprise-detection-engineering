@@ -72,12 +72,12 @@ must be recorded separately.
 ## 7. Performance Measurements
 
 | Metric | Windows Security | Sysmon |
-|---|---|---|
-| Total events | Measured | Measured |
-| Average ingestion latency | Measured | Measured |
-| P95 ingestion latency | Measured | Measured |
-| Maximum ingestion latency | Measured | Measured |
-| Billable data volume | Measured | Measured |
+|---|---:|---:|
+| Rows with ingestion timestamps | 1618 | 8872 |
+| Average delay (seconds) | 3227.09 | 1825.33 |
+| P95 delay (seconds) | 678 | 2962 |
+| Maximum delay (seconds) | 76028 | 76014 |
+| Billable volume (MB) | 1.533 | 21.985 |
 
 ## 8. KQL Query Library
 
@@ -113,7 +113,6 @@ must be recorded separately.
 ## 12. Limitations
 
 The presence of centralized telemetry does not independently establish detection effectiveness. Analytics rules must be tested against controlled positive and negative test cases.
-
 The laboratory configuration is not intended to represent a production-scale deployment.
 
 ## 13. Next Steps
