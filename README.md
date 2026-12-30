@@ -565,9 +565,62 @@ using Sysmon process creation telemetry and KQL.
 
 ![Investigation Report](screenshots/day-10/18-day10-github-investigation-report.png)
 
+### Day 11 - DET-004 Privileged Group Membership Changes
+
+Developed an identity-focused detection in
+Microsoft Sentinel to monitor additions to
+selected privileged Windows security groups.
+
+#### Technical Implementation
+
+- Windows Security Event IDs 4728, 4732 and 4756
+- SID-based privileged group identification
+- Actor and affected account entity extraction
+- MITRE ATT&CK T1098.007 mapping
+- Twelve synthetic validation scenarios
+- Controlled nonprivileged live validation
+- Account creation and group membership correlation
+- Actor authentication context investigation
+- Least-privilege laboratory testing
+- Test account and group cleanup
+
+#### Detection Artifacts
+
+- [DET-004 Detection](detections/DET-004-privileged-group-changes.kql)
+- [Detection Documentation](detections/DET-004-privileged-group-changes.md)
+- [Synthetic Validation](test-results/day11-det004-validation.md)
+- [Live Validation](test-results/day11-det004-live-validation.md)
+- [Investigation Report](incident-reports/LAB-INV-011-privileged-group-investigation.md)
+
+#### Validation Metrics
+
+| Metric | Result |
+|---|---|
+| Synthetic Tests Designed | 12 |
+| Synthetic Tests Passed | Pending |
+| Live Negative Test | Pending |
+| Live Privileged Positive Test | Not performed |
+| Detection Severity | High |
+| Detection Lookback | 5 minutes |
+| Scheduled Deployment | Planned Day 12 |
+
+#### Technical Evidence
+
+![Detection Rule](screenshots/day-11/12-day11-det004-detection-rule.png)
+
+![Synthetic Validation](screenshots/day-11/13-day11-det004-synthetic-validation.png)
+
+![Live Validation](screenshots/day-11/15-day11-det004-live-validation-results.png)
+
+![Account Correlation](screenshots/day-11/18-day11-account-group-correlation.png)
+
+![Investigation Report](screenshots/day-11/22-day11-github-investigation-report.png)
+
 #### Next Milestone
 
-Day 11 - DET-004 Privileged Group Membership Changes.
+Day 12 - Microsoft Sentinel Scheduled Analytics
+Rule Deployment for DET-001 through DET-004.
+
 
 
 
