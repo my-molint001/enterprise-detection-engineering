@@ -2,7 +2,7 @@
 
 - [01 day04 local telemetry verification](01-day04-local-telemetry-verification.png.png)
 - [02 vm managed identity](02-vm-managed-identity.png)
-- [Azure Monitor Agent](screenshots/day-04/03-azure-monitor-agent-installed.png.png)
+- [03 Azure Monitor Agent](screenshots/day-04/03-azure-monitor-agent-installed.png.png)
 - [04 windows security events solution](04-windows-security-events-solution.png)
 - [05 security dcr resource association](05-security-dcr-resource-association.png)
 - [06 security dcr xpath configuration](06-security-dcr-xpath-configuration.png)
