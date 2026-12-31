@@ -77,7 +77,30 @@ detections developed for Microsoft Sentinel.
 | DET-001 | [Repeated Failed Windows Logons](DET-001-brute-force.md) | T1110.001 | Medium | Synthetic validation passed |
 | DET-002 | [Windows Password Spraying](DET-002-password-spray.md) | T1110.003 | Medium | Synthetic validation passed |
 | DET-003 | [Suspicious PowerShell Execution](DET-003-suspicious-powershell.md) | T1059.001 | Medium | Synthetic validation passed |
-| DET-004 | [Privileged Group Membership Changes](DET-004-privileged-group-changes.md) | T1098.007 | High |Synthetic positive and negative tests passed; live negative validation passed; scheduled deployment pending.
+| DET-004 | [Privileged Group Membership Changes](DET-004-privileged-group-changes.md) | T1098.007 | High |Synthetic positive and negative tests passed; live negative validation passed; Deployed and enabled.
+
+
+## Detection Engineering Inventory
+
+| ID | Detection | MITRE ATT&CK | Severity | Deployment |
+|---|---|---|---|---|
+| DET-001 | Repeated Failed Windows Logons | T1110.001 | Medium | Deployed and enabled |
+| DET-002 | Windows Password Spraying | T1110.003 | Medium | Deployed and enabled |
+| DET-003 | Suspicious PowerShell Execution | T1059.001 | Medium | Deployed and enabled |
+| DET-004 | Privileged Group Membership Changes | T1098.007 | High | Deployed and enabled |
+
+## Scheduled Analytics Deployment
+
+The four detection rules are configured for
+Microsoft Sentinel scheduled analytics.
+
+Deployment evidence and validation results:
+
+- [Analytics Deployment Documentation](../docs/sentinel-analytics-rules.md)
+- [Analytics Rule Templates](../analytics-rules/)
+- [Deployment Validation](../test-results/day12-analytics-deployment-validation.md)
+- [Technical Screenshots](../screenshots/day-12/)
+
 
 ## DET-004 Technical Artifacts
 
