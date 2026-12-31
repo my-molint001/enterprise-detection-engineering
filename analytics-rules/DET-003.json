@@ -1,0 +1,94 @@
+{
+    "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+        "workspace": {
+            "type": "String"
+        }
+    },
+    "resources": [
+        {
+            "id": "[concat(resourceId('Microsoft.OperationalInsights/workspaces/providers', parameters('workspace'), 'Microsoft.SecurityInsights'),'/alertRules/8066dfb0-90de-4104-b664-667f46414268')]",
+            "name": "[concat(parameters('workspace'),'/Microsoft.SecurityInsights/8066dfb0-90de-4104-b664-667f46414268')]",
+            "type": "Microsoft.OperationalInsights/workspaces/providers/alertRules",
+            "kind": "Scheduled",
+            "apiVersion": "2023-12-01-preview",
+            "properties": {
+                "displayName": "DET-003 - Suspicious PowerShell Execution",
+                "description": "Detects PowerShell process execution containing\nencoded-command, hidden-window or execution-policy\nbypass indicators using Sysmon Event ID 1.",
+                "severity": "Medium",
+                "enabled": true,
+                "query": "// Detection ID: DET-003\r\n// Name: Suspicious PowerShell Execution\r\n// Author: Aziz Ahmed Kamara\r\n// Version: 1.0.0\r\n// MITRE ATT&CK: T1059.001\r\n// Tactic: Execution\r\n// Severity: Medium\r\n\r\nlet LookbackPeriod = 5m;\r\n\r\nEvent\r\n| where TimeGenerated > ago(LookbackPeriod)\r\n| where EventLog ==\r\n    \"Microsoft-Windows-Sysmon/Operational\"\r\n| where EventID == 1\r\n| extend\r\n    Image = extract(\r\n        @\"(?m)^Image:[ \\t]*([^\\r\\n]+)\",\r\n        1, RenderedDescription),\r\n    CommandLine = extract(\r\n        @\"(?m)^CommandLine:[ \\t]*([^\\r\\n]+)\",\r\n        1, RenderedDescription),\r\n    ParentImage = extract(\r\n        @\"(?m)^ParentImage:[ \\t]*([^\\r\\n]+)\",\r\n        1, RenderedDescription),\r\n    User = extract(\r\n        @\"(?m)^User:[ \\t]*([^\\r\\n]+)\",\r\n        1, RenderedDescription),\r\n    ProcessGuid = extract(\r\n        @\"(?m)^ProcessGuid:[ \\t]*([^\\r\\n]+)\",\r\n        1, RenderedDescription),\r\n    ParentProcessGuid = extract(\r\n        @\"(?m)^ParentProcessGuid:[ \\t]*([^\\r\\n]+)\",\r\n        1, RenderedDescription)\r\n| where Image endswith @\"\\powershell.exe\"\r\n    or Image endswith @\"\\pwsh.exe\"\r\n| extend NormalizedCommand = tolower(CommandLine)\r\n| extend\r\n    EncodedCommand = NormalizedCommand matches regex\r\n        @\"(^|\\s)-encodedcommand(\\s|:|$)\",\r\n    HiddenWindow = NormalizedCommand matches regex\r\n        @\"(^|\\s)-windowstyle\\s+hidden(\\s|$)\",\r\n    PolicyBypass = NormalizedCommand matches regex\r\n        @\"(^|\\s)-executionpolicy\\s+bypass(\\s|$)\"\r\n| where EncodedCommand\r\n    or HiddenWindow\r\n    or PolicyBypass\r\n| extend DetectionReason = strcat(\r\n    iff(EncodedCommand, \"Encoded command; \", \"\"),\r\n    iff(HiddenWindow, \"Hidden window; \", \"\"),\r\n    iff(PolicyBypass, \"Execution policy bypass; \", \"\")\r\n)\r\n| extend\r\n    AccountName = iff(\r\n        User contains \"\\\\\",\r\n        tostring(split(User, \"\\\\\")[1]),\r\n        User),\r\n    AccountDomain = iff(\r\n        User contains \"\\\\\",\r\n        tostring(split(User, \"\\\\\")[0]),\r\n        \"\")\r\n| extend\r\n    DetectionID = \"DET-003\",\r\n    DetectionName = \"Suspicious PowerShell Execution\",\r\n    Severity = \"Medium\",\r\n    MITRETechnique = \"T1059.001\"\r\n| project\r\n    TimeGenerated,\r\n    DetectionID,\r\n    DetectionName,\r\n    Computer,\r\n    User,\r\n    AccountName,\r\n    AccountDomain,\r\n    Image,\r\n    CommandLine,\r\n    ParentImage,\r\n    ProcessGuid,\r\n    ParentProcessGuid,\r\n    DetectionReason,\r\n    Severity,\r\n    MITRETechnique\r\n| order by TimeGenerated desc",
+                "queryFrequency": "PT5M",
+                "queryPeriod": "PT5M",
+                "triggerOperator": "GreaterThan",
+                "triggerThreshold": 0,
+                "suppressionDuration": "PT5H",
+                "suppressionEnabled": false,
+                "startTimeUtc": null,
+                "tactics": [
+                    "Execution"
+                ],
+                "techniques": [
+                    "T1059"
+                ],
+                "subTechniques": [
+                    "T1059.001"
+                ],
+                "alertRuleTemplateName": null,
+                "incidentConfiguration": {
+                    "createIncident": true,
+                    "groupingConfiguration": {
+                        "enabled": false,
+                        "reopenClosedIncident": false,
+                        "lookbackDuration": "PT5H",
+                        "matchingMethod": "AllEntities",
+                        "groupByEntities": [],
+                        "groupByAlertDetails": [],
+                        "groupByCustomDetails": []
+                    }
+                },
+                "eventGroupingSettings": {
+                    "aggregationKind": "AlertPerResult"
+                },
+                "alertDetailsOverride": null,
+                "customDetails": {
+                    "DetectionID": "DetectionID",
+                    "Image": "Image",
+                    "CommandLine": "CommandLine",
+                    "ParentImage": "ParentImage",
+                    "ProcessGuid": "ProcessGuid",
+                    "ParentProcessGuid": "ParentProcessGuid",
+                    "DetectionReason": "DetectionReason",
+                    "User": "User"
+                },
+                "entityMappings": [
+                    {
+                        "entityType": "Host",
+                        "fieldMappings": [
+                            {
+                                "identifier": "FullName",
+                                "columnName": "Computer"
+                            }
+                        ]
+                    },
+                    {
+                        "entityType": "Account",
+                        "fieldMappings": [
+                            {
+                                "identifier": "Name",
+                                "columnName": "AccountName"
+                            },
+                            {
+                                "identifier": "NTDomain",
+                                "columnName": "AccountDomain"
+                            }
+                        ]
+                    }
+                ],
+                "sentinelEntitiesMappings": null,
+                "templateVersion": null
+            }
+        }
+    ]
+}
