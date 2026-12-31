@@ -1,0 +1,11 @@
+SentinelHealth
+| where TimeGenerated > ago(24h)
+| where SentinelResourceType contains "Analytics"
+| where SentinelResourceName startswith "DET-"
+| summarize
+    TotalHealthRecords = count(),
+    SuccessfulRecords = countif(Status =~ "Success"),
+    FailedRecords = countif(Status =~ "Failure"),
+    LastSeen = max(TimeGenerated)
+    by SentinelResourceName
+| order by SentinelResourceName asc
