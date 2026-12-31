@@ -616,10 +616,61 @@ selected privileged Windows security groups.
 
 ![Investigation Report](screenshots/day-11/22-day11-github-investigation-report.png)
 
+### Day 12 - Microsoft Sentinel Analytics Deployment
+
+Configured custom scheduled analytics rules
+to transform Windows Security Event and Sysmon
+telemetry into actionable security detections.
+
+#### Technical Implementation
+
+- Four custom scheduled analytics rules
+- MITRE ATT&CK technique mapping
+- Account, host and IP entity mapping
+- Custom alert investigation details
+- Query frequency and lookback configuration
+- Alert thresholds and incident creation
+- Analytics health monitoring
+- Controlled deployment validation
+- ARM template export for detection-as-code
+
+#### Deployment Metrics
+
+| Metric | Actual Result |
+|---|---|
+| Detection Rules Designed | 4 |
+| Scheduled Rules Deployed | Pending |
+| Enabled Rules | Pending |
+| Deployment Checks Passed | Pending |
+| Security Alerts Generated | Pending |
+| Incidents Correlated | Pending |
+| ARM Templates Exported | Pending |
+
+#### Project Artifacts
+
+- [Deployment Documentation](docs/sentinel-analytics-rules.md)
+- [Analytics Rule Templates](analytics-rules/)
+- [Detection Source Code](detections/)
+- [Deployment Validation](test-results/day12-analytics-deployment-validation.md)
+- [Technical Evidence](screenshots/day-12/)
+
+#### Technical Screenshots
+
+![Four Active Rules](screenshots/day-12/27-day12-four-active-analytics-rules.png)
+
+![Entity Mapping](screenshots/day-12/24-day12-det004-entity-mapping.png)
+
+![Analytics Health](screenshots/day-12/28-day12-analytics-rule-health.png)
+
+![Alert Incident Correlation](screenshots/day-12/34-day12-alert-incident-correlation.png)
+
+![Analytics Templates](screenshots/day-12/40-day12-github-analytics-rule-library.png)
+
 #### Next Milestone
 
-Day 12 - Microsoft Sentinel Scheduled Analytics
-Rule Deployment for DET-001 through DET-004.
+Day 13 - End-to-End Detection Validation
+and Security Alert Generation.
+
 
 
 
