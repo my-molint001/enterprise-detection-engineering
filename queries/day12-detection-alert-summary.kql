@@ -1,0 +1,11 @@
+SecurityAlert
+| where TimeGenerated > ago(7d)
+| where AlertName startswith "DET-"
+| summarize arg_max(TimeGenerated, *)
+    by SystemAlertId
+| summarize
+    TotalAlerts = count(),
+    FirstAlert = min(TimeGenerated),
+    LastAlert = max(TimeGenerated)
+    by AlertName, AlertSeverity
+| order by TotalAlerts desc
