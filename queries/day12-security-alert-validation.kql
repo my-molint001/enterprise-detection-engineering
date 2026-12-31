@@ -1,0 +1,14 @@
+SecurityAlert
+| where TimeGenerated > ago(24h)
+| where AlertName startswith "DET-"
+| summarize arg_max(TimeGenerated, *)
+    by SystemAlertId
+| project
+    TimeGenerated,
+    AlertName,
+    AlertSeverity,
+    SystemAlertId,
+    CompromisedEntity,
+    ProviderName,
+    ExtendedProperties
+| order by TimeGenerated desc
