@@ -1,0 +1,40 @@
+Event
+| where TimeGenerated > ago(2h)
+| where EventLog ==
+    "Microsoft-Windows-Sysmon/Operational"
+| where EventID == 1
+| extend
+    Image = extract(
+        @"(?m)^Image:[ \t]*([^\r\n]+)",
+        1, RenderedDescription
+    ),
+    CommandLine = extract(
+        @"(?m)^CommandLine:[ \t]*([^\r\n]+)",
+        1, RenderedDescription
+    )
+| where Image endswith @"\powershell.exe"
+    or Image endswith @"\pwsh.exe"
+| where CommandLine contains "DET-003-DAY12-POSITIVE-TEST"
+    or CommandLine contains "DET-003-DAY12-NEGATIVE-TEST"
+| extend TestCase = case(
+    CommandLine contains "DET-003-DAY12-POSITIVE-TEST"
+        and CommandLine !contains "DET-003-DAY12-NEGATIVE-TEST",
+        "Positive",
+    CommandLine contains "DET-003-DAY12-NEGATIVE-TEST"
+        and CommandLine !contains "DET-003-DAY12-POSITIVE-TEST",
+        "Negative",
+    "Ambiguous"
+)
+| extend DetectionMatch =
+    CommandLine contains "-EncodedCommand"
+    or CommandLine contains "-WindowStyle Hidden"
+    or CommandLine contains "-ExecutionPolicy Bypass"
+| project
+    TimeGenerated,
+    Computer,
+    TestCase,
+    Image,
+    CommandLine,
+    DetectionMatch,
+    IngestedAt = ingestion_time()
+| order by TimeGenerated desc
