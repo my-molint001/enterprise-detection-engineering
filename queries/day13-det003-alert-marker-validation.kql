@@ -1,0 +1,34 @@
+SecurityAlert
+| where TimeGenerated > ago(24h)
+| where AlertName startswith "DET-003"
+| summarize arg_max(TimeGenerated, *)
+    by SystemAlertId
+| extend AlertDetails = strcat(
+    tostring(ExtendedProperties),
+    " ",
+    tostring(Entities),
+    " ",
+    tostring(Description)
+)
+| where AlertDetails contains "DET-003-DAY13"
+| extend TestMarker = case(
+    AlertDetails contains "DET-003-DAY13-POSITIVE-TEST"
+        and AlertDetails contains
+            "DET-003-DAY13-NEGATIVE-TEST",
+    "Ambiguous",
+    AlertDetails contains
+        "DET-003-DAY13-POSITIVE-TEST",
+    "Positive",
+    AlertDetails contains
+        "DET-003-DAY13-NEGATIVE-TEST",
+    "Negative",
+    "Unknown"
+)
+| project
+    TimeGenerated,
+    AlertName,
+    AlertSeverity,
+    SystemAlertId,
+    TestMarker,
+    ExtendedProperties
+| order by TimeGenerated desc
