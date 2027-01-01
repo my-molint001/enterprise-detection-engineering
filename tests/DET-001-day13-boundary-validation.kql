@@ -1,0 +1,27 @@
+let FailureThreshold = 5;
+datatable(
+    TestCase: string,
+    FailedAttempts: long,
+    ExpectedMatch: bool
+)
+[
+    "TC-001-No-Failures", 0, false,
+    "TC-002-Single-Failure", 1, false,
+    "TC-003-Below-Threshold", 4, false,
+    "TC-004-Exact-Threshold", 5, true,
+    "TC-005-Above-Threshold", 6, true,
+    "TC-006-High-Volume", 20, true
+]
+| extend ActualMatch =
+    FailedAttempts >= FailureThreshold
+| extend TestResult = iff(
+    ActualMatch == ExpectedMatch,
+    "PASS",
+    "FAIL"
+)
+| project
+    TestCase,
+    FailedAttempts,
+    ExpectedMatch,
+    ActualMatch,
+    TestResult
