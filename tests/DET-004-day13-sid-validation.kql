@@ -1,0 +1,43 @@
+datatable(
+    TestCase: string,
+    EventID: int,
+    GroupSID: string,
+    ExpectedMatch: bool
+)
+[
+    "Local Administrators", 4732,
+        "S-1-5-32-544", true,
+    "Domain Admins", 4728,
+        "S-1-5-21-111-222-333-512", true,
+    "Schema Admins", 4756,
+        "S-1-5-21-111-222-333-518", true,
+    "Enterprise Admins", 4756,
+        "S-1-5-21-111-222-333-519", true,
+    "Local Users", 4732,
+        "S-1-5-32-545", false,
+    "Domain Users", 4728,
+        "S-1-5-21-111-222-333-513", false,
+    "Group Member Removal", 4733,
+        "S-1-5-32-544", false,
+    "Missing SID", 4732,
+        "", false
+]
+| extend ActualMatch =
+    EventID in (4728, 4732, 4756)
+    and (
+        GroupSID == "S-1-5-32-544"
+        or GroupSID matches regex
+            @"^S-1-5-21-\d+-\d+-\d+-(512|518|519)$"
+    )
+| extend TestResult = iff(
+    ActualMatch == ExpectedMatch,
+    "PASS",
+    "FAIL"
+)
+| project
+    TestCase,
+    EventID,
+    GroupSID,
+    ExpectedMatch,
+    ActualMatch,
+    TestResult
