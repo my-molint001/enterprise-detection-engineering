@@ -1,0 +1,28 @@
+let DetectionAlerts =
+    SecurityAlert
+    | where TimeGenerated > ago(7d)
+    | where AlertName startswith "DET-"
+    | summarize arg_max(TimeGenerated, *)
+        by SystemAlertId
+    | project
+        SystemAlertId,
+        AlertName,
+        AlertSeverity,
+        AlertTime = TimeGenerated;
+SecurityIncident
+| where TimeGenerated > ago(7d)
+| summarize arg_max(TimeGenerated, *)
+    by IncidentNumber
+| mv-expand AlertIds
+| extend SystemAlertId = tostring(AlertIds)
+| join kind=inner DetectionAlerts on SystemAlertId
+| project
+    IncidentNumber,
+    IncidentTitle = Title,
+    IncidentSeverity = Severity,
+    IncidentStatus = Status,
+    AlertName,
+    AlertSeverity,
+    AlertTime,
+    SystemAlertId
+| order by AlertTime desc
