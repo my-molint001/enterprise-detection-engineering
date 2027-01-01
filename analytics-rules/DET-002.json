@@ -8,32 +8,32 @@
     },
     "resources": [
         {
-            "id": "[concat(resourceId('Microsoft.OperationalInsights/workspaces/providers', parameters('workspace'), 'Microsoft.SecurityInsights'),'/alertRules/8a2399f8-cb1d-4a95-87f1-9737fe83027f')]",
-            "name": "[concat(parameters('workspace'),'/Microsoft.SecurityInsights/8a2399f8-cb1d-4a95-87f1-9737fe83027f')]",
+            "id": "[concat(resourceId('Microsoft.OperationalInsights/workspaces/providers', parameters('workspace'), 'Microsoft.SecurityInsights'),'/alertRules/e00ed7d8-e4a1-4fa4-87e9-550208aff8b5')]",
+            "name": "[concat(parameters('workspace'),'/Microsoft.SecurityInsights/e00ed7d8-e4a1-4fa4-87e9-550208aff8b5')]",
             "type": "Microsoft.OperationalInsights/workspaces/providers/alertRules",
             "kind": "Scheduled",
             "apiVersion": "2023-12-01-preview",
             "properties": {
-                "displayName": "DET-004 - Privileged Group Membership Changes",
-                "description": "Detects additions to selected privileged Windows security groups using group security identifiers",
-                "severity": "High",
+                "displayName": "DET-002 - Windows Password Spraying",
+                "description": "Detects failed Windows authentication activity targeting at least five distinct accounts from a common source IP within 15 minutes.",
+                "severity": "Medium",
                 "enabled": true,
-                "query": "// Detection ID: DET-004\r\n// Name: Privileged Group Membership Changes\r\n// Author: Aziz Ahmed Kamara\r\n// Version: 1.0.0\r\n// MITRE ATT&CK: T1098.007\r\n// Severity: High\r\n\r\nlet LookbackPeriod = 5m;\r\n\r\nSecurityEvent\r\n| where TimeGenerated > ago(LookbackPeriod)\r\n| where EventID in (4728, 4732, 4756)\r\n| extend GroupSID = tostring(TargetSid)\r\n| where GroupSID == \"S-1-5-32-544\"\r\n    or GroupSID matches regex\r\n        @\"^S-1-5-21-\\d+-\\d+-\\d+-(512|518|519)$\"\r\n| extend PrivilegedGroup = case(\r\n    GroupSID == \"S-1-5-32-544\",\r\n        \"Administrators\",\r\n    GroupSID endswith \"-512\",\r\n        \"Domain Admins\",\r\n    GroupSID endswith \"-518\",\r\n        \"Schema Admins\",\r\n    GroupSID endswith \"-519\",\r\n        \"Enterprise Admins\",\r\n    \"Other\"\r\n)\r\n| extend GroupScope = case(\r\n    EventID == 4728, \"Global\",\r\n    EventID == 4732, \"Local\",\r\n    EventID == 4756, \"Universal\",\r\n    \"Unknown\"\r\n)\r\n| extend\r\n    DetectionID = \"DET-004\",\r\n    DetectionName = \"Privileged Group Membership Changes\",\r\n    Severity = \"High\",\r\n    MITRETechnique = \"T1098.007\",\r\n    DetectionReason = strcat(\r\n        \"Account added to privileged group: \",\r\n        PrivilegedGroup\r\n    )\r\n| project\r\n    TimeGenerated,\r\n    DetectionID,\r\n    DetectionName,\r\n    Computer,\r\n    EventID,\r\n    SubjectUserName,\r\n    SubjectDomainName,\r\n    SubjectUserSid,\r\n    MemberName,\r\n    MemberSid,\r\n    TargetUserName,\r\n    TargetDomainName,\r\n    GroupSID,\r\n    PrivilegedGroup,\r\n    GroupScope,\r\n    DetectionReason,\r\n    Severity,\r\n    MITRETechnique\r\n| order by TimeGenerated desc",
+                "query": "// DET-002 — Windows Password Spraying\r\n// MITRE ATT&CK: T1110.003\r\nlet AccountThreshold = 5;\r\nlet LookbackPeriod = 15m;\r\nSecurityEvent\r\n| where TimeGenerated > ago(LookbackPeriod)\r\n| where EventID == 4625\r\n| where isnotempty(TargetUserName)\r\n| extend SourceIP = trim(\" \", tostring(IpAddress))\r\n| where isnotempty(SourceIP)\r\n| where SourceIP !in (\r\n    \"-\", \"127.0.0.1\", \"::1\",\r\n    \"::ffff:127.0.0.1\", \"0.0.0.0\", \"::\"\r\n)\r\n| extend TargetAccount = tolower(\r\n    strcat(TargetDomainName, \"\\\\\", TargetUserName))\r\n| summarize FailedAttempts = count(),\r\n    AccountList = make_set(TargetAccount, 100),\r\n    TargetedComputers = make_set(Computer, 50),\r\n    FirstSeen = min(TimeGenerated),\r\n    LastSeen = max(TimeGenerated)\r\n    by SourceIP\r\n| extend TargetedAccounts = array_length(AccountList)\r\n| where TargetedAccounts >= AccountThreshold\r\n| extend TimeGenerated = LastSeen,\r\n    DetectionID = \"DET-002\",\r\n    DetectionName = \"Windows Password Spraying\",\r\n    Severity = \"Medium\",\r\n    MITRETechnique = \"T1110.003\"\r\n| project TimeGenerated, DetectionID, DetectionName,\r\n    SourceIP, FailedAttempts, TargetedAccounts,\r\n    AccountList, TargetedComputers, FirstSeen, LastSeen,\r\n    Severity, MITRETechnique\r\n| order by TargetedAccounts desc",
                 "queryFrequency": "PT5M",
-                "queryPeriod": "PT5M",
+                "queryPeriod": "PT15M",
                 "triggerOperator": "GreaterThan",
                 "triggerThreshold": 0,
                 "suppressionDuration": "PT5H",
                 "suppressionEnabled": false,
                 "startTimeUtc": null,
                 "tactics": [
-                    "PrivilegeEscalation"
+                    "CredentialAccess"
                 ],
                 "techniques": [
-                    "T1098"
+                    "T1110"
                 ],
                 "subTechniques": [
-                    "T1098.007"
+                    "T1110.003"
                 ],
                 "alertRuleTemplateName": null,
                 "incidentConfiguration": {
@@ -54,48 +54,20 @@
                 "alertDetailsOverride": null,
                 "customDetails": {
                     "DetectionID": "DetectionID",
-                    "PrivilegedGroup": "PrivilegedGroup",
-                    "GroupSID": "GroupSID",
-                    "GroupScope": "GroupScope",
-                    "Actor": "SubjectUserName",
-                    "AddedMember": "MemberName",
-                    "AddedMemberSID": "MemberSid",
-                    "EventID": "EventID",
-                    "DetectionReason": "DetectionReason"
+                    "FailedAttempts": "FailedAttempts",
+                    "TargetAccounts": "TargetedAccounts",
+                    "AccountList": "AccountList",
+                    "TargetedComputers": "TargetedComputers",
+                    "FirstSeen": "FirstSeen",
+                    "LastSeen": "LastSeen"
                 },
                 "entityMappings": [
                     {
-                        "entityType": "Account",
+                        "entityType": "IP",
                         "fieldMappings": [
                             {
-                                "identifier": "Name",
-                                "columnName": "SubjectUserName"
-                            },
-                            {
-                                "identifier": "NTDomain",
-                                "columnName": "SubjectDomainName"
-                            },
-                            {
-                                "identifier": "Sid",
-                                "columnName": "SubjectUserSid"
-                            }
-                        ]
-                    },
-                    {
-                        "entityType": "Account",
-                        "fieldMappings": [
-                            {
-                                "identifier": "Sid",
-                                "columnName": "MemberSid"
-                            }
-                        ]
-                    },
-                    {
-                        "entityType": "Host",
-                        "fieldMappings": [
-                            {
-                                "identifier": "FullName",
-                                "columnName": "Computer"
+                                "identifier": "Address",
+                                "columnName": "SourceIP"
                             }
                         ]
                     }
