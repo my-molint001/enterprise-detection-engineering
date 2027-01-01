@@ -1,0 +1,32 @@
+let FailureThreshold = 5;
+SecurityEvent
+| where TimeGenerated > ago(24h)
+| where EventID == 4625
+| where isnotempty(TargetUserName)
+| where TargetUserName != "-"
+| summarize
+    FailedAttempts = count(),
+    FirstSeen = min(TimeGenerated),
+    LastSeen = max(TimeGenerated),
+    SourceIPs = make_set_if(
+        IpAddress,
+        isnotempty(IpAddress) and IpAddress != "-",
+        50
+    )
+    by Computer,
+       TargetUserName,
+       TargetDomainName,
+       TimeWindow = bin(TimeGenerated, 5m)
+| where FailedAttempts >= FailureThreshold
+| extend DetectionID = "DET-001"
+| project
+    DetectionID,
+    TimeWindow,
+    Computer,
+    TargetUserName,
+    TargetDomainName,
+    FailedAttempts,
+    SourceIPs,
+    FirstSeen,
+    LastSeen
+| order by LastSeen desc
