@@ -1,0 +1,34 @@
+let AccountThreshold = 5;
+datatable(
+    TestCase: string,
+    IpAddress: string,
+    TargetAccount: string,
+    ExpectedMatch: bool
+)
+[
+    "Positive", "192.0.2.10", "lab-user01", true,
+    "Positive", "192.0.2.10", "lab-user02", true,
+    "Positive", "192.0.2.10", "lab-user03", true,
+    "Positive", "192.0.2.10", "lab-user04", true,
+    "Positive", "192.0.2.10", "lab-user05", true,
+    "Negative", "192.0.2.20", "lab-user01", false,
+    "Negative", "192.0.2.20", "lab-user02", false,
+    "RepeatedAccount", "192.0.2.30", "lab-user01", false,
+    "RepeatedAccount", "192.0.2.30", "lab-user01", false,
+    "RepeatedAccount", "192.0.2.30", "lab-user01", false,
+    "RepeatedAccount", "192.0.2.30", "lab-user01", false,
+    "RepeatedAccount", "192.0.2.30", "lab-user01", false
+]
+| summarize
+    FailedAttempts = count(),
+    TargetedAccounts = dcount(TargetAccount),
+    AccountList = make_set(TargetAccount)
+    by TestCase, IpAddress, ExpectedMatch
+| extend ActualMatch =
+    TargetedAccounts >= AccountThreshold
+| extend TestResult = iff(
+    ActualMatch == ExpectedMatch,
+    "PASS",
+    "FAIL"
+)
+| order by TestCase asc
