@@ -1,0 +1,28 @@
+let ExpectedRules = datatable(DetectionID: string)
+[
+    "DET-001",
+    "DET-002",
+    "DET-003",
+    "DET-004"
+];
+let ObservedAlerts =
+    SecurityAlert
+    | where TimeGenerated > ago(7d)
+    | where AlertName startswith "DET-"
+    | summarize arg_max(TimeGenerated, *)
+        by SystemAlertId
+    | extend DetectionID =
+        extract(@"^(DET-\d{3})", 1, AlertName)
+    | summarize
+        TotalAlerts = count(),
+        FirstAlert = min(TimeGenerated),
+        LastAlert = max(TimeGenerated)
+        by DetectionID;
+ExpectedRules
+| join kind=leftouter ObservedAlerts on DetectionID
+| project
+    DetectionID,
+    TotalAlerts = coalesce(TotalAlerts, 0),
+    FirstAlert,
+    LastAlert
+| order by DetectionID asc
