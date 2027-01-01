@@ -666,10 +666,64 @@ telemetry into actionable security detections.
 
 ![Analytics Templates](screenshots/day-12/40-day12-github-analytics-rule-library.png)
 
+
+### Day 13 - End-to-End Detection Validation
+
+Evaluated the complete Microsoft Sentinel
+detection pipeline from endpoint telemetry
+generation to scheduled security alert creation
+and incident correlation.
+
+#### Technical Implementation
+
+- Detection logic regression testing
+- Windows authentication telemetry analysis
+- Controlled PowerShell positive and negative tests
+- Sysmon process creation validation
+- Scheduled analytics alert verification
+- Analytics rule health monitoring
+- Alert-to-incident correlation
+- Telemetry ingestion latency assessment
+- End-to-end detection performance measurement
+
+#### Validation Metrics
+
+| Metric | Actual Result |
+|---|---|
+| Scheduled Detection Rules | 4 |
+| Validation Checks | 19 |
+| Validation Checks Passed | Pending |
+| Positive PowerShell Test | Pending |
+| Negative PowerShell Test | Pending |
+| Unique Security Alerts | Pending |
+| Incident Correlation | Pending |
+| Event-to-Alert Latency | Pending |
+
+#### Technical Documentation
+
+- [Day 13 Technical Report](docs/day13-end-to-end-detection-validation.md)
+- [Phase 1 Validation Report](test-results/phase-1-validation.md)
+- [KQL Query Library](queries/)
+- [Detection Test Library](tests/)
+- [Day 13 Evidence](screenshots/day-13/)
+
+#### Technical Evidence
+
+![DET-003 Validation](screenshots/day-13/15-day13-det003-end-to-end-validation.png)
+
+![Security Alert](screenshots/day-13/20-day13-det003-alert-details.png)
+
+![Detection Alert Counts](screenshots/day-13/23-day13-detection-alert-counts.png)
+
+![Analytics Health](screenshots/day-13/26-day13-analytics-rule-health.png)
+
+![Incident Correlation](screenshots/day-13/30-day13-alert-incident-correlation.png)
+
 #### Next Milestone
 
-Day 13 - End-to-End Detection Validation
-and Security Alert Generation.
+Day 14 - Security Incident Investigation
+and Week 2 Portfolio Validation.
+
 
 
 
