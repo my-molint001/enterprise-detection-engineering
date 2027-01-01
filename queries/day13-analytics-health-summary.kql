@@ -1,0 +1,12 @@
+SentinelHealth
+| where TimeGenerated > ago(24h)
+| where SentinelResourceType contains "Analytics"
+| where SentinelResourceName startswith "DET-"
+| summarize
+    TotalRecords = count(),
+    FirstSeen = min(TimeGenerated),
+    LastSeen = max(TimeGenerated)
+    by SentinelResourceName,
+       OperationName,
+       Status
+| order by SentinelResourceName asc
