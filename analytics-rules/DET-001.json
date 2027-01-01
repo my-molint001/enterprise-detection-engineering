@@ -8,17 +8,17 @@
     },
     "resources": [
         {
-            "id": "[concat(resourceId('Microsoft.OperationalInsights/workspaces/providers', parameters('workspace'), 'Microsoft.SecurityInsights'),'/alertRules/8066dfb0-90de-4104-b664-667f46414268')]",
-            "name": "[concat(parameters('workspace'),'/Microsoft.SecurityInsights/8066dfb0-90de-4104-b664-667f46414268')]",
+            "id": "[concat(resourceId('Microsoft.OperationalInsights/workspaces/providers', parameters('workspace'), 'Microsoft.SecurityInsights'),'/alertRules/651fc4e0-d3f3-4d1b-a623-782aade357fa')]",
+            "name": "[concat(parameters('workspace'),'/Microsoft.SecurityInsights/651fc4e0-d3f3-4d1b-a623-782aade357fa')]",
             "type": "Microsoft.OperationalInsights/workspaces/providers/alertRules",
             "kind": "Scheduled",
             "apiVersion": "2023-12-01-preview",
             "properties": {
-                "displayName": "DET-003 - Suspicious PowerShell Execution",
-                "description": "Detects PowerShell process execution containing\nencoded-command, hidden-window or execution-policy\nbypass indicators using Sysmon Event ID 1.",
+                "displayName": "DET-001 - Repeated Failed Windows Logons",
+                "description": "Detects repeated failed Windows authentication attempts targeting the same account and computer",
                 "severity": "Medium",
                 "enabled": true,
-                "query": "// Detection ID: DET-003\r\n// Name: Suspicious PowerShell Execution\r\n// Author: Aziz Ahmed Kamara\r\n// Version: 1.0.0\r\n// MITRE ATT&CK: T1059.001\r\n// Tactic: Execution\r\n// Severity: Medium\r\n\r\nlet LookbackPeriod = 5m;\r\n\r\nEvent\r\n| where TimeGenerated > ago(LookbackPeriod)\r\n| where EventLog ==\r\n    \"Microsoft-Windows-Sysmon/Operational\"\r\n| where EventID == 1\r\n| extend\r\n    Image = extract(\r\n        @\"(?m)^Image:[ \\t]*([^\\r\\n]+)\",\r\n        1, RenderedDescription),\r\n    CommandLine = extract(\r\n        @\"(?m)^CommandLine:[ \\t]*([^\\r\\n]+)\",\r\n        1, RenderedDescription),\r\n    ParentImage = extract(\r\n        @\"(?m)^ParentImage:[ \\t]*([^\\r\\n]+)\",\r\n        1, RenderedDescription),\r\n    User = extract(\r\n        @\"(?m)^User:[ \\t]*([^\\r\\n]+)\",\r\n        1, RenderedDescription),\r\n    ProcessGuid = extract(\r\n        @\"(?m)^ProcessGuid:[ \\t]*([^\\r\\n]+)\",\r\n        1, RenderedDescription),\r\n    ParentProcessGuid = extract(\r\n        @\"(?m)^ParentProcessGuid:[ \\t]*([^\\r\\n]+)\",\r\n        1, RenderedDescription)\r\n| where Image endswith @\"\\powershell.exe\"\r\n    or Image endswith @\"\\pwsh.exe\"\r\n| extend NormalizedCommand = tolower(CommandLine)\r\n| extend\r\n    EncodedCommand = NormalizedCommand matches regex\r\n        @\"(^|\\s)-encodedcommand(\\s|:|$)\",\r\n    HiddenWindow = NormalizedCommand matches regex\r\n        @\"(^|\\s)-windowstyle\\s+hidden(\\s|$)\",\r\n    PolicyBypass = NormalizedCommand matches regex\r\n        @\"(^|\\s)-executionpolicy\\s+bypass(\\s|$)\"\r\n| where EncodedCommand\r\n    or HiddenWindow\r\n    or PolicyBypass\r\n| extend DetectionReason = strcat(\r\n    iff(EncodedCommand, \"Encoded command; \", \"\"),\r\n    iff(HiddenWindow, \"Hidden window; \", \"\"),\r\n    iff(PolicyBypass, \"Execution policy bypass; \", \"\")\r\n)\r\n| extend\r\n    AccountName = iff(\r\n        User contains \"\\\\\",\r\n        tostring(split(User, \"\\\\\")[1]),\r\n        User),\r\n    AccountDomain = iff(\r\n        User contains \"\\\\\",\r\n        tostring(split(User, \"\\\\\")[0]),\r\n        \"\")\r\n| extend\r\n    DetectionID = \"DET-003\",\r\n    DetectionName = \"Suspicious PowerShell Execution\",\r\n    Severity = \"Medium\",\r\n    MITRETechnique = \"T1059.001\"\r\n| project\r\n    TimeGenerated,\r\n    DetectionID,\r\n    DetectionName,\r\n    Computer,\r\n    User,\r\n    AccountName,\r\n    AccountDomain,\r\n    Image,\r\n    CommandLine,\r\n    ParentImage,\r\n    ProcessGuid,\r\n    ParentProcessGuid,\r\n    DetectionReason,\r\n    Severity,\r\n    MITRETechnique\r\n| order by TimeGenerated desc",
+                "query": "// Detection ID: DET-001\r\n// Name: Repeated Failed Windows Logons\r\n// Author: Aziz Ahmed Kamara\r\n// Version: 1.0.0\r\n// MITRE ATT&CK: T1110.001\r\n// Tactic: Credential Access\r\n// Severity: Medium\r\n\r\nlet DetectionThreshold = 5;\r\nlet LookbackPeriod = 5m;\r\nSecurityEvent\r\n| where TimeGenerated >= ago(LookbackPeriod)\r\n| where EventID == 4625\r\n| where isnotempty(TargetUserName)\r\n| summarize\r\n    FailedAttempts = count(),\r\n    FirstSeen = min(TimeGenerated),\r\n    LastSeen = max(TimeGenerated),\r\n    SourceIPs = make_set_if(\r\n        IpAddress,\r\n        isnotempty(IpAddress) and IpAddress != \"-\",\r\n        50\r\n    )\r\n    by Computer, TargetUserName, TargetDomainName\r\n| where FailedAttempts >= DetectionThreshold\r\n| extend\r\n    TimeGenerated = LastSeen,\r\n    DetectionID = \"DET-001\",\r\n    DetectionName = \"Repeated Failed Windows Logons\",\r\n    Severity = \"Medium\",\r\n    MITRETechnique = \"T1110.001\"\r\n| project TimeGenerated, DetectionID, DetectionName,\r\n    Computer, TargetUserName, TargetDomainName,\r\n    FailedAttempts, SourceIPs, FirstSeen, LastSeen,\r\n    Severity, MITRETechnique\r\n| order by FailedAttempts desc",
                 "queryFrequency": "PT5M",
                 "queryPeriod": "PT5M",
                 "triggerOperator": "GreaterThan",
@@ -27,13 +27,13 @@
                 "suppressionEnabled": false,
                 "startTimeUtc": null,
                 "tactics": [
-                    "Execution"
+                    "CredentialAccess"
                 ],
                 "techniques": [
-                    "T1059"
+                    "T1110"
                 ],
                 "subTechniques": [
-                    "T1059.001"
+                    "T1110.001"
                 ],
                 "alertRuleTemplateName": null,
                 "incidentConfiguration": {
@@ -51,37 +51,36 @@
                 "eventGroupingSettings": {
                     "aggregationKind": "AlertPerResult"
                 },
-                "alertDetailsOverride": null,
+                "alertDetailsOverride": {
+                    "alertDynamicProperties": []
+                },
                 "customDetails": {
                     "DetectionID": "DetectionID",
-                    "Image": "Image",
-                    "CommandLine": "CommandLine",
-                    "ParentImage": "ParentImage",
-                    "ProcessGuid": "ProcessGuid",
-                    "ParentProcessGuid": "ParentProcessGuid",
-                    "DetectionReason": "DetectionReason",
-                    "User": "User"
+                    "FailedAttempts": "FailedAttempts",
+                    "FirstSeen": "FirstSeen",
+                    "LastSeen": "LastSeen",
+                    "SourceIPs": "SourceIPs"
                 },
                 "entityMappings": [
+                    {
+                        "entityType": "Account",
+                        "fieldMappings": [
+                            {
+                                "identifier": "Name",
+                                "columnName": "TargetUserName"
+                            },
+                            {
+                                "identifier": "NTDomain",
+                                "columnName": "TargetDomainName"
+                            }
+                        ]
+                    },
                     {
                         "entityType": "Host",
                         "fieldMappings": [
                             {
                                 "identifier": "FullName",
                                 "columnName": "Computer"
-                            }
-                        ]
-                    },
-                    {
-                        "entityType": "Account",
-                        "fieldMappings": [
-                            {
-                                "identifier": "Name",
-                                "columnName": "AccountName"
-                            },
-                            {
-                                "identifier": "NTDomain",
-                                "columnName": "AccountDomain"
                             }
                         ]
                     }
