@@ -1,0 +1,17 @@
+SecurityEvent
+| where TimeGenerated > ago(24h)
+| where EventID == 4625
+| extend ValidSourceIP =
+    isnotempty(IpAddress)
+    and IpAddress !in (
+        "-", "127.0.0.1", "::1",
+        "::ffff:127.0.0.1", "0.0.0.0"
+    )
+| summarize
+    TotalFailures = count(),
+    ValidIPEvents = countif(ValidSourceIP),
+    MissingOrExcludedIPEvents =
+        countif(not(ValidSourceIP))
+    by Computer
+| extend ValidIPPercentage =
+    round(100.0 * ValidIPEvents / TotalFailures, 2)
