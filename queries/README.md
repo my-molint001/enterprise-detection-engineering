@@ -254,6 +254,44 @@ MITRE ATT&CK: T1098.007
 - [Live Validation](../test-results/day11-det004-live-validation.md)
 - [Investigation Report](../incident-reports/LAB-INV-011-privileged-group-investigation.md)
 
+## Day 13 - End-to-End Detection Validation
+
+### Telemetry and Ingestion
+
+- [Agent Health](day13-agent-health.kql)
+- [Ingestion Latency](day13-ingestion-latency-analysis.kql)
+- [Authentication Source IP Coverage](day13-authentication-source-ip-coverage.kql)
+
+### Detection Validation
+
+- [DET-001 Historical Validation](day13-det001-historical-validation.kql)
+- [DET-002 Historical Validation](day13-det002-historical-validation.kql)
+- [DET-003 End-to-End Validation](det003-end-to-end-validation.kql)
+- [DET-004 Group Membership Validation](day13-det004-group-membership-validation.kql)
+
+### Alert Monitoring
+
+- [Security Alert Validation](sentinel-alert-validation.kql)
+- [DET-003 Alert Marker Validation](day13-det003-alert-marker-validation.kql)
+- [Detection Alert Counts](sentinel-alert-counts.kql)
+- [Security Alert Trends](day13-security-alert-trends.kql)
+
+### Analytics Health
+
+- [Analytics Rule Health](sentinel-analytics-rule-health.kql)
+- [Analytics Health Summary](day13-analytics-health-summary.kql)
+- [Analytics Rule Failures](day13-analytics-rule-failures.kql)
+
+### Incident Correlation
+
+- [Alert-to-Incident Correlation](day13-alert-incident-correlation.kql)
+
+### Documentation
+
+- [Day 13 Technical Report](../docs/day13-end-to-end-detection-validation.md)
+- [Phase 1 Validation](../test-results/phase-1-validation.md)
+
+
 
 
 
