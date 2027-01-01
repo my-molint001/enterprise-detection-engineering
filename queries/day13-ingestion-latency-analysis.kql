@@ -1,0 +1,38 @@
+union
+(
+    SecurityEvent
+    | where TimeGenerated > ago(24h)
+    | where Computer startswith "SOC-DC01"
+    | extend LogSource = "Windows Security"
+    | project
+        TimeGenerated,
+        IngestedAt = ingestion_time(),
+        LogSource
+),
+(
+    Event
+    | where TimeGenerated > ago(24h)
+    | where Computer startswith "SOC-DC01"
+    | where EventLog ==
+        "Microsoft-Windows-Sysmon/Operational"
+    | extend LogSource = "Sysmon"
+    | project
+        TimeGenerated,
+        IngestedAt = ingestion_time(),
+        LogSource
+)
+| where isnotnull(IngestedAt)
+| extend DelaySeconds = datetime_diff(
+    "second", IngestedAt, TimeGenerated
+)
+| summarize
+    TotalEvents = count(),
+    AverageDelay = round(avg(DelaySeconds), 2),
+    P50Delay = percentile(DelaySeconds, 50),
+    P95Delay = percentile(DelaySeconds, 95),
+    P99Delay = percentile(DelaySeconds, 99),
+    MaximumDelay = max(DelaySeconds),
+    LateEvents = countif(DelaySeconds > 300)
+    by LogSource
+| extend LateEventPercentage =
+    round(100.0 * LateEvents / TotalEvents, 2)
