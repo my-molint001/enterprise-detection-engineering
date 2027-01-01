@@ -1,0 +1,10 @@
+SecurityAlert
+| where TimeGenerated > ago(7d)
+| where AlertName startswith "DET-"
+| summarize arg_max(TimeGenerated, *)
+    by SystemAlertId
+| extend DetectionID =
+    extract(@"^(DET-\d{3})", 1, AlertName)
+| summarize TotalAlerts = count()
+    by bin(TimeGenerated, 1h), DetectionID
+| render timechart
