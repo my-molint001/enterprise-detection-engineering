@@ -1,0 +1,97 @@
+Event
+| where TimeGenerated > ago(2h)
+| where Computer startswith "SOC-DC01"
+| where EventLog ==
+    "Microsoft-Windows-Sysmon/Operational"
+| where EventID == 1
+| extend
+    Description = tostring(RenderedDescription),
+    RawEventData = tostring(EventData)
+| extend
+    Image = coalesce(
+        extract(
+            @"(?m)^Image:[ \t]*([^\r\n]+)",
+            1, Description
+        ),
+        extract(
+            @"<Data Name=""Image"">([^<]*)</Data>",
+            1, RawEventData
+        )
+    ),
+    CommandLine = coalesce(
+        extract(
+            @"(?m)^CommandLine:[ \t]*([^\r\n]+)",
+            1, Description
+        ),
+        extract(
+            @"<Data Name=""CommandLine"">([^<]*)</Data>",
+            1, RawEventData
+        )
+    ),
+    ProcessGuid = coalesce(
+        extract(
+            @"(?m)^ProcessGuid:[ \t]*([^\r\n]+)",
+            1, Description
+        ),
+        extract(
+            @"<Data Name=""ProcessGuid"">([^<]*)</Data>",
+            1, RawEventData
+        )
+    ),
+    ParentImage = coalesce(
+        extract(
+            @"(?m)^ParentImage:[ \t]*([^\r\n]+)",
+            1, Description
+        ),
+        extract(
+            @"<Data Name=""ParentImage"">([^<]*)</Data>",
+            1, RawEventData
+        )
+    )
+| where Image endswith @"\powershell.exe"
+    or Image endswith @"\pwsh.exe"
+| where CommandLine contains
+    "DET-003-DAY13-POSITIVE-TEST"
+    or CommandLine contains
+    "DET-003-DAY13-NEGATIVE-TEST"
+| extend TestCase = case(
+    CommandLine contains
+        "DET-003-DAY13-POSITIVE-TEST"
+        and CommandLine !contains
+        "DET-003-DAY13-NEGATIVE-TEST",
+    "Positive",
+    CommandLine contains
+        "DET-003-DAY13-NEGATIVE-TEST"
+        and CommandLine !contains
+        "DET-003-DAY13-POSITIVE-TEST",
+    "Negative",
+    "Ambiguous"
+)
+| extend DetectionMatch =
+    CommandLine contains "-EncodedCommand"
+    or CommandLine contains "-WindowStyle Hidden"
+    or CommandLine contains "-ExecutionPolicy Bypass"
+| extend ExpectedMatch = TestCase == "Positive"
+| extend TestResult = case(
+    TestCase == "Ambiguous", "REVIEW",
+    DetectionMatch == ExpectedMatch, "PASS",
+    "FAIL"
+)
+| extend IngestedAt = ingestion_time()
+| extend IngestionDelaySeconds = datetime_diff(
+    "second", IngestedAt, TimeGenerated
+)
+| project
+    TimeGenerated,
+    IngestedAt,
+    IngestionDelaySeconds,
+    Computer,
+    TestCase,
+    ProcessGuid,
+    Image,
+    ParentImage,
+    CommandLine,
+    ExpectedMatch,
+    DetectionMatch,
+    TestResult
+| order by TimeGenerated desc
