@@ -1,0 +1,20 @@
+Heartbeat
+| where TimeGenerated > ago(30m)
+| where Computer startswith "SOC-DC01"
+| summarize
+    LastHeartbeat = max(TimeGenerated),
+    TotalHeartbeats = count()
+    by Computer
+| extend MinutesSinceLastHeartbeat =
+    datetime_diff("minute", now(), LastHeartbeat)
+| extend AgentStatus = case(
+    MinutesSinceLastHeartbeat <= 5, "Healthy",
+    MinutesSinceLastHeartbeat <= 15, "Warning",
+    "Critical"
+)
+| project
+    Computer,
+    LastHeartbeat,
+    TotalHeartbeats,
+    MinutesSinceLastHeartbeat,
+    AgentStatus
