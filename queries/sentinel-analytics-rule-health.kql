@@ -1,0 +1,12 @@
+SentinelHealth
+| where TimeGenerated > ago(24h)
+| where SentinelResourceType contains "Analytics"
+| where SentinelResourceName startswith "DET-"
+| project
+    TimeGenerated,
+    SentinelResourceName,
+    OperationName,
+    Status,
+    Reason,
+    Description
+| order by TimeGenerated desc
