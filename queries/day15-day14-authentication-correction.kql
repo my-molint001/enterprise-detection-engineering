@@ -1,0 +1,19 @@
+let IncidentTime = datetime(2027-01-01T15:00:00Z);
+SecurityEvent
+| where TimeGenerated between (
+    (IncidentTime - 30m) ..
+    (IncidentTime + 30m)
+)
+| where Computer startswith "SOC-DC01"
+| where EventID in (4624, 4625, 4672)
+| extend InvestigationAccount = iff(
+    EventID == 4672,
+    strcat(SubjectDomainName, "\\", SubjectUserName),
+    strcat(TargetDomainName, "\\", TargetUserName)
+)
+| summarize
+    SuccessfulLogons = countif(EventID == 4624),
+    FailedLogons = countif(EventID == 4625),
+    PrivilegedLogons = countif(EventID == 4672)
+    by Computer, InvestigationAccount
+| order by FailedLogons desc
