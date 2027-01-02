@@ -1,0 +1,39 @@
+let InvestigationProcessGuid =
+    "{REPLACE-WITH-ACTUAL-PROCESS-GUID}";
+Event
+| where TimeGenerated > ago(7d)
+| where Computer startswith "SOC-DC01"
+| where EventLog ==
+    "Microsoft-Windows-Sysmon/Operational"
+| where EventID == 3
+| extend
+    ProcessGuid = extract(
+        @"(?m)^ProcessGuid:[ \t]*([^\r\n]+)",
+        1, RenderedDescription
+    ),
+    Image = extract(
+        @"(?m)^Image:[ \t]*([^\r\n]+)",
+        1, RenderedDescription
+    ),
+    DestinationIP = extract(
+        @"(?m)^DestinationIp:[ \t]*([^\r\n]+)",
+        1, RenderedDescription
+    ),
+    DestinationPort = extract(
+        @"(?m)^DestinationPort:[ \t]*([^\r\n]+)",
+        1, RenderedDescription
+    ),
+    DestinationHostname = extract(
+        @"(?m)^DestinationHostname:[ \t]*([^\r\n]+)",
+        1, RenderedDescription
+    )
+| where ProcessGuid =~ InvestigationProcessGuid
+| project
+    TimeGenerated,
+    Computer,
+    ProcessGuid,
+    Image,
+    DestinationIP,
+    DestinationPort,
+    DestinationHostname
+| order by TimeGenerated asc
