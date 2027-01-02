@@ -1,64 +1,60 @@
 // Detection ID: DET-003
 // Name: Suspicious PowerShell Execution
 // Author: Aziz Ahmed Kamara
-// Version: 1.0.0
+// Version: 1.1.0
 // MITRE ATT&CK: T1059.001
 // Tactic: Execution
 // Severity: Medium
-
 let LookbackPeriod = 5m;
-
 Event
 | where TimeGenerated > ago(LookbackPeriod)
-| where EventLog ==
-    "Microsoft-Windows-Sysmon/Operational"
+| where EventLog == "Microsoft-Windows-Sysmon/Operational"
 | where EventID == 1
 | extend
-    Image = extract(
-        @"(?m)^Image:[ \t]*([^\r\n]+)",
-        1, RenderedDescription),
-    CommandLine = extract(
-        @"(?m)^CommandLine:[ \t]*([^\r\n]+)",
-        1, RenderedDescription),
-    ParentImage = extract(
-        @"(?m)^ParentImage:[ \t]*([^\r\n]+)",
-        1, RenderedDescription),
-    User = extract(
-        @"(?m)^User:[ \t]*([^\r\n]+)",
-        1, RenderedDescription),
-    ProcessGuid = extract(
-        @"(?m)^ProcessGuid:[ \t]*([^\r\n]+)",
-        1, RenderedDescription),
-    ParentProcessGuid = extract(
-        @"(?m)^ParentProcessGuid:[ \t]*([^\r\n]+)",
-        1, RenderedDescription)
+    Description = tostring(RenderedDescription),
+    RawData = tostring(EventData)
+| extend
+    Image = coalesce(
+        extract(@"(?i)<Data[^>]*Name=""Image""[^>]*>([^<]*)</Data>", 1, RawData),
+        extract(@"(?mi)^[ \t]*Image:[ \t]*([^\r\n]+)", 1, Description),
+        extract(@"(?i)(?:^|\s)Image:\s*(.+?)(?:\s+FileVersion:|\r?\n|$)", 1, Description)
+    ),
+    CommandLine = coalesce(
+        extract(@"(?i)<Data[^>]*Name=""CommandLine""[^>]*>([^<]*)</Data>", 1, RawData),
+        extract(@"(?mi)^[ \t]*CommandLine:[ \t]*([^\r\n]+)", 1, Description)
+    ),
+    ParentImage = coalesce(
+        extract(@"(?i)<Data[^>]*Name=""ParentImage""[^>]*>([^<]*)</Data>", 1, RawData),
+        extract(@"(?mi)^[ \t]*ParentImage:[ \t]*([^\r\n]+)", 1, Description)
+    ),
+    User = coalesce(
+        extract(@"(?i)<Data[^>]*Name=""User""[^>]*>([^<]*)</Data>", 1, RawData),
+        extract(@"(?mi)^[ \t]*User:[ \t]*([^\r\n]+)", 1, Description)
+    ),
+    ProcessGuid = coalesce(
+        extract(@"(?i)<Data[^>]*Name=""ProcessGuid""[^>]*>([^<]*)</Data>", 1, RawData),
+        extract(@"(?i)\bProcessGuid:\s*(\{[0-9a-f-]+\})", 1, Description)
+    ),
+    ParentProcessGuid = coalesce(
+        extract(@"(?i)<Data[^>]*Name=""ParentProcessGuid""[^>]*>([^<]*)</Data>", 1, RawData),
+        extract(@"(?i)\bParentProcessGuid:\s*(\{[0-9a-f-]+\})", 1, Description)
+    )
 | where Image endswith @"\powershell.exe"
     or Image endswith @"\pwsh.exe"
 | extend NormalizedCommand = tolower(CommandLine)
 | extend
-    EncodedCommand = NormalizedCommand matches regex
-        @"(^|\s)-encodedcommand(\s|:|$)",
-    HiddenWindow = NormalizedCommand matches regex
-        @"(^|\s)-windowstyle\s+hidden(\s|$)",
-    PolicyBypass = NormalizedCommand matches regex
-        @"(^|\s)-executionpolicy\s+bypass(\s|$)"
-| where EncodedCommand
-    or HiddenWindow
-    or PolicyBypass
+    EncodedCommand = NormalizedCommand matches regex @"(^|\s)-encodedcommand(\s|:|$)",
+    HiddenWindow = NormalizedCommand matches regex @"(^|\s)-windowstyle\s+hidden(\s|$)",
+    PolicyBypass = NormalizedCommand matches regex @"(^|\s)-executionpolicy\s+bypass(\s|$)"
+| where EncodedCommand or HiddenWindow or PolicyBypass
 | extend DetectionReason = strcat(
     iff(EncodedCommand, "Encoded command; ", ""),
     iff(HiddenWindow, "Hidden window; ", ""),
     iff(PolicyBypass, "Execution policy bypass; ", "")
 )
 | extend
-    AccountName = iff(
-        User contains "\\",
-        tostring(split(User, "\\")[1]),
-        User),
-    AccountDomain = iff(
-        User contains "\\",
-        tostring(split(User, "\\")[0]),
-        "")
+    AccountName = iff(User contains "\\", tostring(split(User, "\\")[1]), User),
+    AccountDomain = iff(User contains "\\", tostring(split(User, "\\")[0]), "")
 | extend
     DetectionID = "DET-003",
     DetectionName = "Suspicious PowerShell Execution",
