@@ -1,0 +1,76 @@
+Event
+| where TimeGenerated > ago(7d)
+| where Computer startswith "SOC-DC01"
+| where EventLog ==
+    "Microsoft-Windows-Sysmon/Operational"
+| where EventID == 1
+| extend
+    Description = tostring(RenderedDescription),
+    RawData = tostring(EventData)
+| extend
+    Image = coalesce(
+        extract(
+            @"(?m)^Image:[ \t]*([^\r\n]+)",
+            1, Description
+        ),
+        extract(
+            @"<Data Name=""Image"">([^<]*)</Data>",
+            1, RawData
+        )
+    ),
+    CommandLine = coalesce(
+        extract(
+            @"(?m)^CommandLine:[ \t]*([^\r\n]+)",
+            1, Description
+        ),
+        extract(
+            @"<Data Name=""CommandLine"">([^<]*)</Data>",
+            1, RawData
+        )
+    ),
+    ParentImage = coalesce(
+        extract(
+            @"(?m)^ParentImage:[ \t]*([^\r\n]+)",
+            1, Description
+        ),
+        extract(
+            @"<Data Name=""ParentImage"">([^<]*)</Data>",
+            1, RawData
+        )
+    ),
+    User = coalesce(
+        extract(
+            @"(?m)^User:[ \t]*([^\r\n]+)",
+            1, Description
+        ),
+        extract(
+            @"<Data Name=""User"">([^<]*)</Data>",
+            1, RawData
+        )
+    ),
+    ProcessGuid = coalesce(
+        extract(
+            @"(?m)^ProcessGuid:[ \t]*([^\r\n]+)",
+            1, Description
+        ),
+        extract(
+            @"<Data Name=""ProcessGuid"">([^<]*)</Data>",
+            1, RawData
+        )
+    )
+| where Image endswith @"\powershell.exe"
+    or Image endswith @"\pwsh.exe"
+| extend SuspiciousArguments =
+    CommandLine contains "-EncodedCommand"
+    or CommandLine contains "-WindowStyle Hidden"
+    or CommandLine contains "-ExecutionPolicy Bypass"
+| project
+    TimeGenerated,
+    Computer,
+    User,
+    ProcessGuid,
+    Image,
+    ParentImage,
+    CommandLine,
+    SuspiciousArguments
+| order by TimeGenerated desc
