@@ -1,0 +1,58 @@
+let IncidentTime = datetime(2027-01-01T15:00:00Z);
+let StartTime = IncidentTime - 30m;
+let EndTime = IncidentTime + 60m;
+let AuthenticationEvents =
+    SecurityEvent
+    | where TimeGenerated between (StartTime .. EndTime)
+    | where Computer startswith "SOC-DC01"
+    | where EventID in (4624, 4625, 4672)
+    | project
+        TimeGenerated,
+        Source = "Windows Security",
+        Computer,
+        Activity = tostring(Activity),
+        Details = strcat(
+            "Event ID: ", tostring(EventID),
+            " | Account: ", tostring(Account)
+        );
+let PowerShellEvents =
+    Event
+    | where TimeGenerated between (StartTime .. EndTime)
+    | where Computer startswith "SOC-DC01"
+    | where EventLog ==
+        "Microsoft-Windows-Sysmon/Operational"
+    | where EventID == 1
+    | extend Image = extract(
+        @"(?m)^Image:[ \t]*([^\r\n]+)",
+        1, RenderedDescription
+    )
+    | extend CommandLine = extract(
+        @"(?m)^CommandLine:[ \t]*([^\r\n]+)",
+        1, RenderedDescription
+    )
+    | where Image endswith @"\powershell.exe"
+        or Image endswith @"\pwsh.exe"
+    | project
+        TimeGenerated,
+        Source = "Sysmon",
+        Computer,
+        Activity = "PowerShell Process Created",
+        Details = CommandLine;
+let DetectionAlerts =
+    SecurityAlert
+    | where TimeGenerated between (StartTime .. EndTime)
+    | where AlertName startswith "DET-003"
+    | summarize arg_max(TimeGenerated, *)
+        by SystemAlertId
+    | project
+        TimeGenerated,
+        Source = "Microsoft Sentinel",
+        Computer = tostring(CompromisedEntity),
+        Activity = AlertName,
+        Details = strcat(
+            "Alert ID: ", SystemAlertId
+        );
+union AuthenticationEvents,
+      PowerShellEvents,
+      DetectionAlerts
+| order by TimeGenerated asc
