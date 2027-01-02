@@ -1,4 +1,4 @@
-let IncidentTime = datetime(2027-01-01T15:00:00Z);
+let IncidentTime = datetime(2027-01-02T00:36:05.3712754Z);
 SecurityEvent
 | where TimeGenerated between (
     (IncidentTime - 30m) ..
