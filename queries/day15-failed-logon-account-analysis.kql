@@ -1,0 +1,12 @@
+SecurityEvent
+| where TimeGenerated > ago(7d)
+| where Computer startswith "SOC-DC01"
+| where EventID == 4625
+| where isnotempty(TargetUserName)
+| summarize
+    FailedAttempts = count(),
+    SourceIPs = make_set(IpAddress, 50),
+    FirstFailure = min(TimeGenerated),
+    LastFailure = max(TimeGenerated)
+    by Computer, TargetUserName, TargetDomainName
+| order by FailedAttempts desc
