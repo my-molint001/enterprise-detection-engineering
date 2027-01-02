@@ -1,0 +1,31 @@
+let IncidentTime = datetime(2027-01-01T15:00:00Z);
+let InvestigationWindow = 30m;
+SecurityEvent
+| where TimeGenerated between (
+    (IncidentTime - InvestigationWindow) ..
+    (IncidentTime + InvestigationWindow)
+)
+| where Computer startswith "SOC-DC01"
+| where EventID in (4624, 4625, 4672)
+| extend EventDescription = case(
+    EventID == 4624, "Successful Logon",
+    EventID == 4625, "Failed Logon",
+    EventID == 4672, "Special Privileges Assigned",
+    "Other"
+)
+| extend InvestigationAccount = case(
+    EventID == 4672,
+    strcat(SubjectDomainName, "\\", SubjectUserName),
+    strcat(TargetDomainName, "\\", TargetUserName)
+)
+| project
+    TimeGenerated,
+    Computer,
+    EventID,
+    EventDescription,
+    InvestigationAccount,
+    IpAddress,
+    LogonType,
+    Status,
+    SubStatus
+| order by TimeGenerated asc
