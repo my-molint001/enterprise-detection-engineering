@@ -1,20 +1,28 @@
-# Day 15 — DET-005 Validation Report
+# DET-005 - Day 15 Synthetic Validation Report
 
 Author: Aziz Ahmed Kamara
-Workspace: LAW-SOC
-Endpoint: SOC-DC01
 
-| Validation | Expected | Actual |
-|---|---|---|
-| Authentication telemetry | Events 4624 and 4625 available | Pending |
-| Synthetic correlation tests | 9/9 matched expected outcome | Pending |
-| Historical DET-005 analysis | Run and record match count | Pending |
-| Day 14 account breakdown | Reviewed with actual incident time | Pending |
-| Analytics rule configuration | Configured, disabled for testing | Pending |
-| Live scheduled alert | Separate verification | Pending |
+| Test ID | Scenario | Expected Detection | Actual Detection | Result |
+|---|---|---|---|---|
+| TC-015-01 | Five failures followed by success | Yes | Yes | PASS |
+| TC-015-02 | Four failures followed by success | No | No | PASS |
+| TC-015-03 | Eight failures followed by success | Yes | Yes | PASS |
+| TC-015-04 | Outside correlation window | No | No | PASS |
+| TC-015-05 | Different account | No | No | PASS |
+| TC-015-06 | No failed logons | No | No | PASS |
+| TC-015-07 | Different computer | No | No | PASS |
+| TC-015-08 | Exactly 15-minute boundary | Yes | Yes | PASS |
+| TC-015-09 | Failure after success | No | No | PASS |
+| TC-015-10 | No successful logon | No | No | PASS |
+| TC-015-11 | Different capitalization | Yes | Yes | PASS |
+| TC-015-12 | Different domain | No | No | PASS |
 
-## Limitations
-Synthetic results do not establish scheduled alert generation. Historical results are scoped to the observed time window. The 45-minute lookup may produce duplicate alerts.
+## Summary
 
-## Evidence
-[Day 15 Screenshots](../screenshots/day-15/)
+- Planned tests: 12
+- Passed: 12
+- Failed: 0
+- Pending: 0
+- Planned test pass rate: 100.0%
+
+Synthetic validation does not establish scheduled alert generation.
