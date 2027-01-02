@@ -1,0 +1,14 @@
+SecurityAlert
+| where TimeGenerated > ago(7d)
+| where AlertName startswith "DET-003"
+| summarize arg_max(TimeGenerated, *)
+    by SystemAlertId
+| extend AlertProperties =
+    parse_json(ExtendedProperties)
+| project
+    TimeGenerated,
+    AlertName,
+    SystemAlertId,
+    AlertProperties,
+    Entities
+| order by TimeGenerated desc
