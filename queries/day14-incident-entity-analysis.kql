@@ -1,0 +1,17 @@
+SecurityAlert
+| where TimeGenerated > ago(7d)
+| where AlertName startswith "DET-003"
+| summarize arg_max(TimeGenerated, *)
+    by SystemAlertId
+| extend ParsedEntities = parse_json(Entities)
+| mv-expand Entity = ParsedEntities
+| project
+    TimeGenerated,
+    AlertName,
+    SystemAlertId,
+    EntityType = tostring(Entity.Type),
+    EntityName = tostring(Entity.Name),
+    HostName = tostring(Entity.HostName),
+    Address = tostring(Entity.Address),
+    EntityDetails = Entity
+| order by TimeGenerated desc
