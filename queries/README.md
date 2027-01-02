@@ -292,6 +292,36 @@ MITRE ATT&CK: T1098.007
 - [Phase 1 Validation](../test-results/phase-1-validation.md)
 
 
+## Day 14 - Security Incident Investigation
+
+### Alert and Incident Analysis
+
+- [DET-003 Alert Identification](day14-det003-alert-identification.kql)
+- [Alert-Incident Correlation](sentinel-alert-incident-correlation.kql)
+- [Alert Evidence](day14-det003-alert-evidence.kql)
+- [Incident Entity Analysis](day14-incident-entity-analysis.kql)
+
+### Endpoint Investigation
+
+- [Query 21 - PowerShell Investigation](21-powershell-incident-investigation.kql)
+- [Query 22 - Authentication Correlation](22-incident-authentication-correlation.kql)
+- [PowerShell Network Investigation](day14-powershell-network-investigation.kql)
+- [Child Process Analysis](day14-powershell-child-process-analysis.kql)
+- [Privilege Escalation Review](day14-privilege-escalation-review.kql)
+
+### Incident Response
+
+- [Unified Incident Timeline](day14-unified-incident-timeline.kql)
+- [Incident Closure Validation](day14-incident-closure-validation.kql)
+- [Ingestion Performance](day14-ingestion-performance.kql)
+
+### Reports
+
+- [INC-001 Investigation](../incident-reports/INC-001-powershell-investigation.md)
+- [Week 2 Validation](../docs/week-02-validation-report.md)
+- [MITRE ATT&CK Coverage](../docs/mitre-attack-coverage.md)
+
+
 
 
 
