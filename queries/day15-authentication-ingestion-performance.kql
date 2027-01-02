@@ -1,0 +1,21 @@
+SecurityEvent
+| where TimeGenerated > ago(24h)
+| where Computer startswith "SOC-DC01"
+| where EventID in (4624, 4625)
+| extend IngestedAt = ingestion_time()
+| where isnotnull(IngestedAt)
+| extend DelaySeconds = datetime_diff(
+    "second", IngestedAt, TimeGenerated
+)
+| summarize
+    TotalEvents = count(),
+    AverageDelay = round(avg(DelaySeconds), 2),
+    P95Delay = percentile(DelaySeconds, 95),
+    P99Delay = percentile(DelaySeconds, 99),
+    MaximumDelay = max(DelaySeconds),
+    EventsOver5Minutes = countif(DelaySeconds > 300),
+    EventsOver15Minutes = countif(DelaySeconds > 900)
+| extend LateEventPercentage = round(
+    100.0 * EventsOver5Minutes / TotalEvents,
+    2
+)
