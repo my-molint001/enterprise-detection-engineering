@@ -1,0 +1,17 @@
+let InvestigationIncident = 0;
+SecurityIncident
+| where TimeGenerated > ago(7d)
+| where IncidentNumber == InvestigationIncident
+| summarize arg_max(TimeGenerated, *)
+    by IncidentNumber
+| project
+    IncidentNumber,
+    Title,
+    Severity,
+    Status,
+    Classification,
+    ClassificationReason,
+    ClassificationComment,
+    CreatedTime,
+    ClosedTime,
+    LastModifiedTime
