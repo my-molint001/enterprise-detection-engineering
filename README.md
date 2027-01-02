@@ -719,10 +719,74 @@ and incident correlation.
 
 ![Incident Correlation](screenshots/day-13/30-day13-alert-incident-correlation.png)
 
-#### Next Milestone
 
-Day 14 - Security Incident Investigation
-and Week 2 Portfolio Validation.
+## Week 2 - Detection Engineering and Incident Response
+
+### Project Overview
+
+Week 2 focused on designing, testing, deploying
+and investigating custom Microsoft Sentinel
+detections using Windows Security Events,
+Sysmon telemetry and KQL.
+
+### Detection Library
+
+| Detection | Description | MITRE ATT&CK |
+|---|---|---|
+| DET-001 | Repeated Failed Windows Logons | T1110.001 |
+| DET-002 | Windows Password Spraying | T1110.003 |
+| DET-003 | Suspicious PowerShell Execution | T1059.001 |
+| DET-004 | Privileged Group Membership Changes | T1098.007 |
+
+### Technical Accomplishments
+
+- Version-controlled KQL detection development
+- Positive and negative regression testing
+- Scheduled analytics rule deployment
+- Security alert validation
+- Incident triage and investigation
+- Process and authentication correlation
+- Incident timeline reconstruction
+- MITRE ATT&CK coverage mapping
+- Incident classification and response
+- Telemetry ingestion performance analysis
+
+### Validation Metrics
+
+| Metric | Actual Result |
+|---|---|
+| Custom Detection Rules | Pending |
+| Scheduled Analytics Enabled | Pending |
+| Synthetic Tests Passed | Pending |
+| Live Positive Alerts Verified | Pending |
+| Unique Security Alerts | Pending |
+| Incidents Investigated | Pending |
+| Incident Classification | Pending |
+| Week 2 Validation Checks Passed | Pending / 25 |
+
+### Technical Documentation
+
+- [Detection Library](detections/)
+- [KQL Query Library](queries/)
+- [MITRE ATT&CK Coverage](docs/mitre-attack-coverage.md)
+- [Week 2 Validation Report](docs/week-02-validation-report.md)
+- [INC-001 Investigation](incident-reports/INC-001-powershell-investigation.md)
+- [Day 14 Technical Evidence](screenshots/day-14/)
+
+### Technical Evidence
+
+![Incident Overview](screenshots/day-14/06-day14-incident-overview.png)
+
+![PowerShell Investigation](screenshots/day-14/10-day14-powershell-process-investigation.png)
+
+![Incident Timeline](screenshots/day-14/19-day14-unified-incident-timeline.png)
+
+![Incident Closure](screenshots/day-14/23-day14-incident-closure-validation.png)
+
+### Next Milestone
+
+Week 3 - Advanced KQL, Threat Hunting and
+Multi-Event Correlation.
 
 
 
