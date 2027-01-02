@@ -1,53 +1,131 @@
 let ReferenceTime = now();
+let FailureThreshold = 5;
+let CorrelationWindow = 15m;
 let TestCases = datatable(
     TestID:string,
+    Scenario:string,
     FailureCount:int,
     GapMinutes:int,
-    SameAccount:bool,
-    Expected:bool
+    FailureUser:string,
+    SuccessUser:string,
+    FailureDomain:string,
+    SuccessDomain:string,
+    FailureHost:string,
+    SuccessHost:string,
+    HasSuccess:bool,
+    ExpectedDetection:bool
 )
 [
-    "TC-015-01", 5, 2, true, true,
-    "TC-015-02", 4, 2, true, false,
-    "TC-015-03", 8, 5, true, true,
-    "TC-015-04", 5, 20, true, false,
-    "TC-015-05", 5, 2, false, false,
-    "TC-015-06", 0, 2, true, false
+    "TC-015-01", "Five failures",
+    5, 2, "labuser", "labuser",
+    "LAB", "LAB", "HOST01", "HOST01", true, true,
+
+    "TC-015-02", "Four failures",
+    4, 2, "labuser", "labuser",
+    "LAB", "LAB", "HOST01", "HOST01", true, false,
+
+    "TC-015-03", "Eight failures",
+    8, 5, "labuser", "labuser",
+    "LAB", "LAB", "HOST01", "HOST01", true, true,
+
+    "TC-015-04", "Outside correlation window",
+    5, 20, "labuser", "labuser",
+    "LAB", "LAB", "HOST01", "HOST01", true, false,
+
+    "TC-015-05", "Different account",
+    5, 2, "labuser", "otheruser",
+    "LAB", "LAB", "HOST01", "HOST01", true, false,
+
+    "TC-015-06", "No failed logons",
+    0, 2, "labuser", "labuser",
+    "LAB", "LAB", "HOST01", "HOST01", true, false,
+
+    "TC-015-07", "Different computer",
+    5, 2, "labuser", "labuser",
+    "LAB", "LAB", "HOST01", "HOST02", true, false,
+
+    "TC-015-08", "Exactly 15 minutes",
+    5, 15, "labuser", "labuser",
+    "LAB", "LAB", "HOST01", "HOST01", true, true,
+
+    "TC-015-09", "Failure after success",
+    5, -2, "labuser", "labuser",
+    "LAB", "LAB", "HOST01", "HOST01", true, false,
+
+    "TC-015-10", "No successful logon",
+    5, 2, "labuser", "labuser",
+    "LAB", "LAB", "HOST01", "HOST01", false, false,
+
+    "TC-015-11", "Different capitalization",
+    5, 2, "LABUSER", "labuser",
+    "LAB", "lab", "HOST01", "host01", true, true,
+
+    "TC-015-12", "Different domain",
+    5, 2, "labuser", "labuser",
+    "LAB1", "LAB2", "HOST01", "HOST01", true, false
 ];
-let Failures =
+let FailedLogons =
     TestCases
     | where FailureCount > 0
     | mv-expand Attempt =
         range(1, FailureCount, 1)
     | extend
-        Account = "lab-user",
+        HostName = tolower(FailureHost),
+        TargetAccount = tolower(
+            strcat(FailureDomain, "\\", FailureUser)
+        ),
         FailureTime =
             ReferenceTime - (GapMinutes * 1m)
-    | project TestID, Account, FailureTime;
-let Successes =
+    | project
+        TestID,
+        HostName,
+        TargetAccount,
+        FailureTime;
+let SuccessfulLogons =
     TestCases
+    | where HasSuccess == true
     | extend
-        Account = iff(
-            SameAccount, "lab-user", "other-user"
+        HostName = tolower(SuccessHost),
+        TargetAccount = tolower(
+            strcat(SuccessDomain, "\\", SuccessUser)
         ),
         SuccessTime = ReferenceTime
-    | project TestID, Account, SuccessTime;
-let Matches =
-    Successes
-    | join kind=inner Failures on TestID, Account
-    | where FailureTime between (
-        (SuccessTime - 15m) .. SuccessTime
-    )
+    | project
+        TestID,
+        HostName,
+        TargetAccount,
+        SuccessTime;
+let DetectionMatches =
+    SuccessfulLogons
+    | join kind=inner FailedLogons
+        on TestID, HostName, TargetAccount
     | where FailureTime < SuccessTime
-    | summarize Attempts = count() by TestID
-    | where Attempts >= 5
-    | project TestID, Matched = true;
+    | where FailureTime >=
+        SuccessTime - CorrelationWindow
+    | summarize
+        ObservedFailures = count()
+        by TestID
+    | where ObservedFailures >= FailureThreshold
+    | project
+        TestID,
+        ObservedFailures,
+        MatchFound = true;
 TestCases
-| join kind=leftouter Matches on TestID
-| extend Actual = coalesce(Matched, false)
-| extend Result = iff(
-    Actual == Expected, "PASS", "FAIL"
+| join kind=leftouter DetectionMatches on TestID
+| extend
+    ActualDetection = coalesce(MatchFound, false),
+    ObservedFailures = coalesce(ObservedFailures, 0)
+| extend TestResult = iff(
+    ActualDetection == ExpectedDetection,
+    "PASS",
+    "FAIL"
 )
 | project
-    TestID, FailureCount, GapMinutes,
-    SameAccount, Expected, Actual, Result
+    TestID,
+    Scenario,
+    FailureCount,
+    GapMinutes,
+    ExpectedDetection,
+    ActualDetection,
+    TestResult
+| order by TestID asc
