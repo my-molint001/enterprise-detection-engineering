@@ -1,0 +1,13 @@
+| Calculator field | Actual value |
+|---|---:|
+| Valid positive test events observed | **2** |
+| Positive events matching detection | **2** |
+| Valid negative test events observed | **2** |
+| Negative events matching detection | **0** |
+
+| Event time | Test case | Match | Result |
+|---|---|---|---|
+| 19:24:23.710 | Positive | True | PASS |
+| 19:24:37.076 | Negative | False | PASS |
+| 20:27:03.893 | Positive | True | PASS |
+| 20:27:13.205 | Negative | False | PASS |
