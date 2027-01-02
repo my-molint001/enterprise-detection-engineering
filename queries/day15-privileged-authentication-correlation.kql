@@ -1,0 +1,45 @@
+let SuccessfulLogons =
+    SecurityEvent
+    | where TimeGenerated > ago(7d)
+    | where Computer startswith "SOC-DC01"
+    | where EventID == 4624
+    | where isnotempty(TargetLogonId)
+    | project
+        Computer,
+        SessionID = tolower(tostring(TargetLogonId)),
+        LogonTime = TimeGenerated,
+        AccountName = TargetUserName,
+        AccountDomain = TargetDomainName,
+        LogonType,
+        SourceIP = IpAddress;
+let PrivilegedLogons =
+    SecurityEvent
+    | where TimeGenerated > ago(7d)
+    | where Computer startswith "SOC-DC01"
+    | where EventID == 4672
+    | where isnotempty(SubjectLogonId)
+    | project
+        Computer,
+        SessionID = tolower(tostring(SubjectLogonId)),
+        PrivilegeTime = TimeGenerated,
+        PrivilegedAccount = SubjectUserName,
+        PrivilegeList;
+SuccessfulLogons
+| where SessionID !in ("0x0", "0", "-")
+| join kind=inner PrivilegedLogons
+    on Computer, SessionID
+| where PrivilegeTime between (
+    (LogonTime - 1m) .. (LogonTime + 2m)
+)
+| project
+    Computer,
+    AccountName,
+    AccountDomain,
+    SessionID,
+    LogonTime,
+    PrivilegeTime,
+    LogonType,
+    SourceIP,
+    PrivilegedAccount,
+    PrivilegeList
+| order by LogonTime desc
