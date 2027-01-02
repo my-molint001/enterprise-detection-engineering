@@ -1,0 +1,66 @@
+let FailureThreshold = 5;
+let CorrelationWindow = 15m;
+let Lookback = 45m;
+let FailedLogons =
+    SecurityEvent
+    | where TimeGenerated > ago(Lookback)
+    | where EventID == 4625
+    | where isnotempty(TargetUserName)
+    | extend TargetAccount = tolower(
+        strcat(TargetDomainName, "\\", TargetUserName)
+    )
+    | project
+        Computer,
+        TargetAccount,
+        FailureTime = TimeGenerated,
+        FailureIP = IpAddress;
+let SuccessfulLogons =
+    SecurityEvent
+    | where TimeGenerated > ago(Lookback)
+    | where EventID == 4624
+    | where isnotempty(TargetUserName)
+    | extend TargetAccount = tolower(
+        strcat(TargetDomainName, "\\", TargetUserName)
+    )
+    | project
+        Computer,
+        TargetAccount,
+        SuccessTime = TimeGenerated,
+        SuccessIP = IpAddress,
+        SuccessLogonId = TargetLogonId,
+        SuccessLogonType = LogonType;
+SuccessfulLogons
+| join kind=inner FailedLogons
+    on Computer, TargetAccount
+| where FailureTime between (
+    (SuccessTime - CorrelationWindow) .. SuccessTime
+)
+| where FailureTime < SuccessTime
+| summarize
+    FailedAttempts = count(),
+    FirstFailure = min(FailureTime),
+    LastFailure = max(FailureTime),
+    FailureIPs = make_set(FailureIP, 50)
+    by Computer, TargetAccount, SuccessTime,
+       SuccessIP, SuccessLogonId, SuccessLogonType
+| where FailedAttempts >= FailureThreshold
+| extend
+    TimeGenerated = SuccessTime,
+    DetectionID = "DET-005",
+    Severity = "High",
+    MITRETechnique = "T1110.001 / T1078"
+| project
+    TimeGenerated,
+    DetectionID,
+    Computer,
+    TargetAccount,
+    FailedAttempts,
+    FirstFailure,
+    LastFailure,
+    FailureIPs,
+    SuccessIP,
+    SuccessLogonType,
+    SuccessLogonId,
+    Severity,
+    MITRETechnique
+| order by TimeGenerated desc
