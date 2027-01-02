@@ -1,66 +1,96 @@
 let FailureThreshold = 5;
 let CorrelationWindow = 15m;
-let Lookback = 45m;
-let FailedLogons =
+let LookbackPeriod = 45m;
+let AuthenticationEvents = materialize(
     SecurityEvent
-    | where TimeGenerated > ago(Lookback)
-    | where EventID == 4625
+    | where TimeGenerated > ago(LookbackPeriod)
+    | where EventID in (4624, 4625)
     | where isnotempty(TargetUserName)
-    | extend TargetAccount = tolower(
-        strcat(TargetDomainName, "\\", TargetUserName)
+    | extend
+        AccountName = tolower(TargetUserName),
+        AccountDomain = tolower(TargetDomainName),
+        HostName = tolower(Computer)
+    | extend TargetAccount = strcat(
+        AccountDomain, "\\", AccountName
     )
+);
+let FailedLogons =
+    AuthenticationEvents
+    | where EventID == 4625
     | project
-        Computer,
+        HostName,
         TargetAccount,
         FailureTime = TimeGenerated,
-        FailureIP = IpAddress;
+        FailureIP = tostring(IpAddress);
 let SuccessfulLogons =
-    SecurityEvent
-    | where TimeGenerated > ago(Lookback)
+    AuthenticationEvents
     | where EventID == 4624
-    | where isnotempty(TargetUserName)
-    | extend TargetAccount = tolower(
-        strcat(TargetDomainName, "\\", TargetUserName)
-    )
     | project
+        HostName,
         Computer,
         TargetAccount,
+        AccountName,
+        AccountDomain,
         SuccessTime = TimeGenerated,
-        SuccessIP = IpAddress,
-        SuccessLogonId = TargetLogonId,
-        SuccessLogonType = LogonType;
+        SuccessIP = tostring(IpAddress),
+        SuccessLogonType = LogonType,
+        SuccessLogonId = TargetLogonId;
 SuccessfulLogons
 | join kind=inner FailedLogons
-    on Computer, TargetAccount
-| where FailureTime between (
-    (SuccessTime - CorrelationWindow) .. SuccessTime
-)
+    on HostName, TargetAccount
 | where FailureTime < SuccessTime
+| where FailureTime >= SuccessTime - CorrelationWindow
 | summarize
     FailedAttempts = count(),
     FirstFailure = min(FailureTime),
     LastFailure = max(FailureTime),
-    FailureIPs = make_set(FailureIP, 50)
-    by Computer, TargetAccount, SuccessTime,
-       SuccessIP, SuccessLogonId, SuccessLogonType
+    FailureIPs = make_set_if(
+        FailureIP,
+        isnotempty(FailureIP) and FailureIP != "-",
+        50
+    )
+    by Computer,
+       TargetAccount,
+       AccountName,
+       AccountDomain,
+       SuccessTime,
+       SuccessIP,
+       SuccessLogonType,
+       SuccessLogonId
 | where FailedAttempts >= FailureThreshold
 | extend
+    SecondsFromLastFailure = datetime_diff(
+        "second", SuccessTime, LastFailure
+    ),
     TimeGenerated = SuccessTime,
     DetectionID = "DET-005",
+    DetectionName = "Failed Logons Followed by Success",
     Severity = "High",
-    MITRETechnique = "T1110.001 / T1078"
+    MITRETechnique = "T1110.001",
+    RelatedTechnique = "T1078"
+| extend DetectionReason = strcat(
+    FailedAttempts,
+    " failed logons followed by successful authentication"
+)
 | project
     TimeGenerated,
     DetectionID,
+    DetectionName,
     Computer,
     TargetAccount,
+    AccountName,
+    AccountDomain,
     FailedAttempts,
     FirstFailure,
     LastFailure,
+    SuccessTime,
     FailureIPs,
     SuccessIP,
     SuccessLogonType,
     SuccessLogonId,
+    SecondsFromLastFailure,
+    DetectionReason,
     Severity,
-    MITRETechnique
-| order by TimeGenerated desc
+    MITRETechnique,
+    RelatedTechnique
+| order by FailedAttempts desc
