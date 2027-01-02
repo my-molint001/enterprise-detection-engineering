@@ -6,16 +6,16 @@
 | Attribute | Value |
 |---|---|
 | Investigation ID | INC-001 |
-| Sentinel Incident Number | Pending |
+| Sentinel Incident Number | 55 |
 | Analyst | Aziz Ahmed Kamara |
 | Environment | Azure SOC Laboratory |
 | Workspace | LAW-SOC |
 | Endpoint | SOC-DC01 |
 | Detection ID | DET-003 |
-| Severity | Pending |
-| Investigation Date | Pending |
-| Incident Status | Pending |
-| Classification | Pending |
+| Severity | Medium |
+| Investigation Date | 2027-01-01 |
+| Incident Status | Closed |
+| Classification | Benign Positive |
 
 ## 2. Executive Summary
 
@@ -53,7 +53,7 @@ Final investigation outcome: Pending.
 | Command Line | Pending |
 | Event Generation Time | Pending |
 | Event Ingestion Time | Pending |
-| Alert Generation Time | Pending |
+| Alert Generation Time | Pass |
 
 ## 5. Investigation Methodology
 
