@@ -1,0 +1,53 @@
+let ReferenceTime = now();
+let TestCases = datatable(
+    TestID:string,
+    FailureCount:int,
+    GapMinutes:int,
+    SameAccount:bool,
+    Expected:bool
+)
+[
+    "TC-015-01", 5, 2, true, true,
+    "TC-015-02", 4, 2, true, false,
+    "TC-015-03", 8, 5, true, true,
+    "TC-015-04", 5, 20, true, false,
+    "TC-015-05", 5, 2, false, false,
+    "TC-015-06", 0, 2, true, false
+];
+let Failures =
+    TestCases
+    | where FailureCount > 0
+    | mv-expand Attempt =
+        range(1, FailureCount, 1)
+    | extend
+        Account = "lab-user",
+        FailureTime =
+            ReferenceTime - (GapMinutes * 1m)
+    | project TestID, Account, FailureTime;
+let Successes =
+    TestCases
+    | extend
+        Account = iff(
+            SameAccount, "lab-user", "other-user"
+        ),
+        SuccessTime = ReferenceTime
+    | project TestID, Account, SuccessTime;
+let Matches =
+    Successes
+    | join kind=inner Failures on TestID, Account
+    | where FailureTime between (
+        (SuccessTime - 15m) .. SuccessTime
+    )
+    | where FailureTime < SuccessTime
+    | summarize Attempts = count() by TestID
+    | where Attempts >= 5
+    | project TestID, Matched = true;
+TestCases
+| join kind=leftouter Matches on TestID
+| extend Actual = coalesce(Matched, false)
+| extend Result = iff(
+    Actual == Expected, "PASS", "FAIL"
+)
+| project
+    TestID, FailureCount, GapMinutes,
+    SameAccount, Expected, Actual, Result
