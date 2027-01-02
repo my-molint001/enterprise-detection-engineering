@@ -1,0 +1,23 @@
+SecurityEvent
+| where TimeGenerated > ago(24h)
+| where Computer startswith "SOC-DC01"
+| where EventID in (4624, 4625)
+| summarize
+    ObservedEvents = count(),
+    EventsWithAccount = countif(
+        isnotempty(TargetUserName)
+    ),
+    EventsWithDomain = countif(
+        isnotempty(TargetDomainName)
+    ),
+    EventsWithSourceIP = countif(
+        isnotempty(IpAddress)
+        and IpAddress !in ("-", "::", "0.0.0.0")
+    ),
+    LastSeen = max(TimeGenerated)
+    by EventID
+| extend AccountCoverage = round(
+    100.0 * EventsWithAccount / ObservedEvents,
+    2
+)
+| order by EventID asc
